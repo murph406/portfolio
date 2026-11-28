@@ -155,6 +155,25 @@ Resources:
               Bool:
                 aws:SecureTransport: "false"
 
+  WebMaintenanceBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref WebMaintenanceBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Id: !Sub "${Project}-${Stage}-web-maintenance-bucket-policy"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource:
+              - !GetAtt WebMaintenanceBucket.Arn
+              - !Sub "${WebMaintenanceBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
   LambdaEdgeRole:
     Type: "AWS::IAM::Role"
     Metadata:
