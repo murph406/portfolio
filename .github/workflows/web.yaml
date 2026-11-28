@@ -36,6 +36,9 @@ jobs:
       - name: Upload web build
         run: aws s3 sync web/dist/main/ "s3://${{ vars.PROJECT }}-${{ github.ref_name }}-web" --delete
 
+      - name: Upload maintenance build
+        run: aws s3 sync web/dist/maintenance/ "s3://${{ vars.PROJECT }}-${{ github.ref_name }}-web-maintenance" --delete
+
       - name: Get distribution id
         run: |
           DistributionId=$(aws cloudformation describe-stacks \
