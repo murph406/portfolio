@@ -217,6 +217,27 @@ Resources:
         DestinationBucketName: !Ref WebLogsBucket
         LogFilePrefix: !Sub "web/"
 
+  WebMaintenanceBucket:
+    Type: AWS::S3::Bucket
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: store the built maintenance page per stage; private, not served yet
+    Properties:
+      Tags:
+        - Key: Project
+          Value: !Ref Project
+        - Key: Stage
+          Value: !Ref Stage
+      BucketName: !Sub "${Project}-${Stage}-web-maintenance"
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
   WebLogsBucket:
     Type: AWS::S3::Bucket
     Metadata:
