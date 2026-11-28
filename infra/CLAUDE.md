@@ -23,6 +23,8 @@ Logical IDs follow the naming rules in `/CLAUDE.md`.
 - `WebBucket` (`<Project>-<Stage>-web`) and `WebLogsBucket` (`<Project>-<Stage>-web-logs`, log prefix `web/`)
 - `WebLogsBucketPolicy`: allows S3 log delivery, denies non-HTTPS requests
 - `WebBucketPolicy`: `SiteDistribution` can read files (`s3:GetObject`), non-HTTPS requests are denied. No `s3:ListBucket` on purpose, so a missing file returns 403, not 404
+- `WebMaintenanceBucket` (`<Project>-<Stage>-web-maintenance`, no access logs) holds the maintenance build. Not served yet: `SiteDistribution` has no origin for it
+- `WebMaintenanceBucketPolicy`: denies non-HTTPS requests
 - `SiteDistribution`, with `WebCachePolicy`, `WebOriginRequestPolicy` and `WebOriginAccessControl`
 - `WebSpaRewriteFunction` (Lambda@Edge, origin-request) and `LambdaEdgeRole`. CloudFront takes the published version (`.Version`), never `$LATEST` or an alias
 - Parameter `ApiGatewayId`: the API stack's REST API ID, used by `SiteDistribution`'s `ApiOrigin` (origin path `/<Stage>`, HTTPS only, TLSv1.2)
@@ -79,6 +81,7 @@ Writing and editing templates locally is fine. Deploys are CI only.
 
 - `npm run web:build` (from the root) writes two builds: `web/dist/main/` and `web/dist/maintenance/`
 - Replaced files are not kept. `web.yaml` uses `aws s3 sync web/dist/main/ s3://<web-bucket> --delete`, so the bucket matches the new build; don't wipe the bucket first
+- `web.yaml` also syncs `web/dist/maintenance/` to `<Project>-<Stage>-web-maintenance` with `--delete`, so renaming that bucket breaks the web deploy
 - Each web deploy then invalidates `/*`
 - Current caching: `WebCachePolicy` TTL is 300s default and 3600s max, compression is on, and the upload sets no `Cache-Control`
 - TODO: cache strategy (hashed assets long-cache, `index.html` no-cache)
