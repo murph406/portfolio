@@ -34,6 +34,7 @@ CloudFront distribution
 | Infra  | AWS CloudFormation, CloudFront + S3   | `infra/`   | In progress |
 | API    | API Gateway + Lambda (no VPC)         | `api/`     | In progress |
 | Data   | Career source of truth                | `content/` | Not started |
+| Resume | Local resume factory                  | `resume/`  | Planned     |
 
 ## Repo Structure
 
@@ -42,6 +43,7 @@ web/             React SPA
 api/             Serverless API: SAM template, Lambda source, OpenAPI docs and Bruno requests
 infra/           CloudFormation template, Lambda@Edge functions and deploy scripts
 content/         Career data: single source of truth
+resume/          Resume factory: local tool for tailored resume drafts (planned)
 docs/patterns/   Coding conventions per workspace
 .claude/         Claude Code settings, rules and skills
 .github/         GitHub Actions workflows

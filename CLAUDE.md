@@ -31,10 +31,12 @@ Methodology follows [*Job Hunting in the Age of AI* (Jerome Hardaway, master.dev
 /infra/                 CloudFormation stacks                          (see infra/CLAUDE.md)
 /content/               Career source of truth                         (see content/CLAUDE.md)
 /content/private/       gitignored: resume drafts, LinkedIn exports, personal data
+/resume/                Local resume factory (planned, not built)     (see resume/CLAUDE.md)
+/resume/private/        gitignored: gold resume, history files, postings, output
 /shared/                Shared types / API contracts                   (not created)
 /docs/plans/            Feature plans, local only (gitignored)
 /docs/patterns/         My conventions per workspace (web.md so far)
-/.github/workflows/     deploy-all.yaml plus one workflow per part
+/.github/workflows/     deploy-all.yaml, one per part, site-maintenance.yaml
 /.claude/               Skills, rules, settings; hooks and commands planned
 ```
 
@@ -42,7 +44,7 @@ Methodology follows [*Job Hunting in the Age of AI* (Jerome Hardaway, master.dev
 
 Part first, then what it is. The same part word is used in folders, scripts, workflows and AWS.
 
-- Parts: `Web` (browser app, `web/`), `Api` (backend, `api/`), `Site` (shared by everything on the domain, no folder). A new part gets its own word
+- Parts: `Web` (browser app, `web/`), `Api` (backend, `api/`), `Site` (shared by everything on the domain, no folder), `Resume` (local tool, `resume/`; no AWS resources or workflow). A new part gets its own word
 - AWS logical ID: `<Part><Thing>` (`WebCachePolicy`). Physical name: `${Project}-${Stage}-<part>-<thing>`
 - Root script: `<part>:<task>` (`web:build`). Workflow: `<part>.yaml` (`deploy-all.yaml` calls them)
 - A resource tied to no single part keeps a descriptive name (`LambdaEdgeRole`)
@@ -53,8 +55,9 @@ Part first, then what it is. The same part word is used in folders, scripts, wor
 - **Web:** TypeScript, React, Vite SPA. react-router, CSS Modules (see web/CLAUDE.md)
 - **API:** API Gateway + Lambda, TypeScript on Node 24, bundled with esbuild by SAM, one Lambda per route. Only the health check (`GET /api/v1`) so far. Deployed as its own stack and served by the site's CloudFront distribution at `/api/v1*`. Docs are OpenAPI + Swagger UI, served locally and never deployed. Requests are tried with the Bruno collection in `api/bruno/`
 - **Infra:** AWS CloudFormation, CloudFront + S3 for static hosting
+- **Resume (planned):** local CLI that drafts a tailored resume for one job posting, with Zod-checked model output. Not built; tooling undecided (see `resume/CLAUDE.md`)
 - **Monorepo:** npm, no workspaces; root scripts call each package with `npm --prefix`
-- **CI/CD:** GitHub Actions. `deploy-all.yaml` holds the triggers and calls the others for changed parts in the order api, infra, web. `api.yaml` typechecks, lints, builds and deploys the API stack. `web.yaml` lints, builds, uploads the main and maintenance builds to their S3 buckets and invalidates CloudFront; `infra.yaml` creates the SAM CLI bucket if missing, reads the API ID from the API stack's output, then packages and deploys the stack
+- **CI/CD:** GitHub Actions. `deploy-all.yaml` holds the triggers and calls the others for changed parts in the order api, infra, web. `api.yaml` typechecks, lints, builds and deploys the API stack. `web.yaml` lints, builds, uploads the main and maintenance builds to their S3 buckets and invalidates CloudFront; `infra.yaml` creates the SAM CLI bucket if missing, reads the API ID from the API stack's output, then packages and deploys the stack. `site-maintenance.yaml` is run by hand to turn a stage's maintenance page on or off (see `infra/CLAUDE.md`)
 - **CI AWS auth:** access keys in GitHub secrets (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`). This is my chosen standard for now; OIDC may replace it later, so don't switch without asking
 - **Testing:** TODO: unit test framework, e2e, coverage expectations
 - **Lint/format:** ESLint (web, api), `sam validate --lint` (infra, api)
@@ -86,7 +89,7 @@ Part first, then what it is. The same part word is used in folders, scripts, wor
 
 ## Core Principles
 
-- **Sharpen, never invent.** AI improves what is true; it never fabricates experience, metrics, titles, dates or skills. Any career claim must trace back to `/content`. If a fact is missing, ask. Do not fill the gap.
+- **Sharpen, never invent.** AI improves what is true; it never fabricates experience, metrics, titles, dates or skills. Any career claim must trace back to `/content`; in resume factory output, to the history files in `resume/private/`. If a fact is missing, ask. Do not fill the gap.
 - **Ask before acting outside the code.** Proposing is free; deploying, deleting and spending money are not (see Guardrails).
 - **Small, reviewable changes.** One concern per change. Explain the why, not just the what.
 - **Types end to end.** Shared contracts between web and API; no `any` without a comment explaining why.
@@ -113,14 +116,14 @@ Claude must **never** do the following without explicit approval in chat:
 - Run `aws` CLI commands. Default is not to run them at all; if I ask for one, it must be read-only (`describe`, `list`, `get`) and must not reveal secret values. Never a command that writes, changes or deletes anything. `settings.json` currently blocks every `aws` command, so I run read-only ones myself
 - Touch DNS, certificates, IAM or billing
 - Push directly to `main`
-- Commit secrets, `.env` files, or anything from `/content/private`
+- Commit secrets, `.env` files, or anything from `/content/private` or `/resume/private`
 - Fabricate or "enhance" career data (see Core Principles)
 - Create, edit or install any agent or subagent definition, or any agent rule (see Claude Assets)
 
 Enforcement (CLAUDE.md is guidance; these are the hard limits):
 
 - `.claude/settings.json` denies all `aws` Bash commands
-- TODO: hooks (e.g. lint/format after edit, block writes to `/content/private`, secret scan)
+- TODO: hooks (e.g. lint/format after edit, block writes to `/content/private` and `/resume/private`, secret scan)
 
 ## Response Style
 
@@ -165,7 +168,7 @@ A change is done only when:
 
 - [ ] Typecheck and lint pass for every affected workspace
 - [ ] Tests pass and cover new behavior, once a workspace has a test setup (none yet)
-- [ ] No secrets, `/content/private` content or new personal data in the diff
+- [ ] No secrets, `/content/private` or `/resume/private` content, or new personal data in the diff
 - [ ] Relevant CLAUDE.md / docs updated if conventions changed
 
 ## Git Workflow

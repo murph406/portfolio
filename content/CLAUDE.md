@@ -19,7 +19,8 @@
 ## Consumers
 
 - `web`: will render the portfolio
-- TODO: resume generator (output formats?)
+- Resume factory (planned, see `resume/CLAUDE.md`): its history files are private and live in `resume/private/`, not here
+- TODO: how those history files relate to `/content` (which feeds which)
 
 ## Public vs. Private
 

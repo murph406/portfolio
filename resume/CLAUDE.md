@@ -1,0 +1,59 @@
+# CLAUDE.md — resume
+
+> Local tool that drafts a tailored resume (and cover letter) for one job posting.
+> **Planned, not built.** Don't write code here until asked.
+> Root rules in `/CLAUDE.md` apply here too.
+
+## Purpose
+
+Tailoring by hand is slow and one generic resume undersells me. The tool writes the first draft and I proofread it. It is also part of the showcase: a small, guarded AI tool.
+
+## Flow
+
+```
+gold-standard resume  ┐
+history files         ├─► factory ─► tailored resume (.md, fixed template) ─► I proofread
+job posting           ┘
+```
+
+- Gold-standard resume: my best general resume. Sets voice, format, length and the default selection of content
+- History files: one Markdown file per role, project or experience, in full detail. The source of truth the factory selects and sharpens from
+- Job posting: pasted text, saved alongside the output
+- Output: Markdown in the exact shape my pre-made resume template expects. The AI only fills content, not layout or styling
+
+## Privacy
+
+- Everything personal lives in `resume/private/` (gitignored): gold resume, history files, saved postings, generated resumes and cover letters. Never commit any of it
+- Only the tool itself (schema, prompt, renderer) is committed. No real career data in code, examples or fixtures outside `private/`
+- History files describe my own work at resume and interview level: no internal systems, client data or anything confidential
+
+## Design Intent
+
+- A Zod schema defines the resume shape (summary, skills groups, roles with bullets, projects, education)
+- The same schema, converted to JSON Schema, is the model's structured output format
+- The response is parsed with Zod before anything is written. A failed parse is an error, not a retry loop
+- The parsed object is rendered to Markdown in the template's format
+- Every bullet carries a `sourceId` (history file and entry). Any that doesn't resolve to a real entry is flagged
+
+## Guardrails
+
+- Sharpen, never invent: select, reorder, reword and tighten only. No skills, metrics, titles, dates or scope that aren't in the history files
+- No keyword inflation: use the posting's wording only when the underlying fact is true
+- Zod checks shape, not truth, so unsourced claims must stand out
+- Nothing is sent without me reading it
+
+## Scope (v1)
+
+- In: local CLI, one posting in, one resume out, Zod schema, `sourceId` check, Markdown output
+- Out: anything deployed, a "score me" site feature, scraping postings, auto-applying, PDF generation if the template already handles it, agent definitions
+- Cover letter comes second: same inputs, its own small schema
+
+## Open TODOs
+
+Undecided. Ask before settling any of these.
+
+- TODO: history file shape (a heading per entry as the `sourceId`, or frontmatter)
+- TODO: model, API and per-run token limit
+- TODO: whether the gold resume also becomes the data the site renders (see `content/CLAUDE.md`)
+- TODO: where the resume template lives and its exact format
+- TODO: language, tooling, folder layout and commands

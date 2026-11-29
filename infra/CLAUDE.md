@@ -9,6 +9,7 @@
 - `main` only: `ryanmurphy.dev` redirects to `www.ryanmurphy.dev` through a second distribution in front of an S3 redirect bucket (S3 website endpoints are HTTP only, and `.dev` requires HTTPS)
 - The web bucket is read only through CloudFront; viewers are redirected to HTTPS
 - SPA routing: a Lambda@Edge origin-request function rewrites app routes to `index.html`
+- Maintenance switch: the same function serves the maintenance build instead when the stage's flag is `true` (see Maintenance Switch)
 - `develop` only: a Lambda@Edge viewer-request function requires basic auth. `main` is public
 - API: `/api/v1*` goes to API Gateway on the same distribution, uncached. The API is its own stack (`<Project>-<Stage>-api`, `api/template.yaml`). Its raw `execute-api` URL is public on both stages, so it skips develop's basic auth: don't put anything private behind the API without fixing that
 - Stages: `develop` and `main`, each its own stack
@@ -23,10 +24,10 @@ Logical IDs follow the naming rules in `/CLAUDE.md`.
 - `WebBucket` (`<Project>-<Stage>-web`) and `WebLogsBucket` (`<Project>-<Stage>-web-logs`, log prefix `web/`)
 - `WebLogsBucketPolicy`: allows S3 log delivery, denies non-HTTPS requests
 - `WebBucketPolicy`: `SiteDistribution` can read files (`s3:GetObject`), non-HTTPS requests are denied. No `s3:ListBucket` on purpose, so a missing file returns 403, not 404
-- `WebMaintenanceBucket` (`<Project>-<Stage>-web-maintenance`, no access logs) holds the maintenance build. Not served yet: `SiteDistribution` has no origin for it
-- `WebMaintenanceBucketPolicy`: denies non-HTTPS requests
+- `WebMaintenanceBucket` (`<Project>-<Stage>-web-maintenance`, no access logs) holds the maintenance build. It has no origin in `SiteDistribution`; the SPA rewrite function points requests at it
+- `WebMaintenanceBucketPolicy`: `SiteDistribution` can read files (`s3:GetObject`), non-HTTPS requests are denied
 - `SiteDistribution`, with `WebCachePolicy`, `WebOriginRequestPolicy` and `WebOriginAccessControl`
-- `WebSpaRewriteFunction` (Lambda@Edge, origin-request) and `LambdaEdgeRole`. CloudFront takes the published version (`.Version`), never `$LATEST` or an alias
+- `WebSpaRewriteFunction` (Lambda@Edge, origin-request) and `LambdaEdgeRole`. CloudFront takes the published version (`.Version`), never `$LATEST` or an alias. The role can also read the stage's maintenance parameter
 - Parameter `ApiGatewayId`: the API stack's REST API ID, used by `SiteDistribution`'s `ApiOrigin` (origin path `/<Stage>`, HTTPS only, TLSv1.2)
 - `/api/v1*` cache behavior: `GET`, `HEAD` and `OPTIONS` only (a write method needs this changed), managed `CachingDisabled`, `WebOriginRequestPolicy`, and `ApiResponseHeadersPolicy` (security headers)
 - Behind the `IsDevelop` condition: `SiteBasicAuthFunction` (Lambda@Edge, viewer-request) and `SiteBasicAuthRole`, which can read only the basic auth parameter. Each new cache behavior needs this association too, or its path is open on develop
@@ -37,7 +38,7 @@ Logical IDs follow the naming rules in `/CLAUDE.md`.
 ## Layout
 
 - `index.yaml`: the CloudFormation template (uses the SAM transform)
-- `functions/originRequests/webSpaRewrite/`: the SPA rewrite function. A path without a `.` becomes `/index.html`
+- `functions/originRequests/webSpaRewrite/`: the SPA rewrite function. A path without a `.` becomes `/index.html`. Also handles the maintenance switch
 - `functions/originRequests/webSpaSubpathRewrite/`: for showcasing other SPAs (from this repo or not) at one-level subroutes (`/<prefix>`), each from its own S3 origin. Its header comment has the rules. Not in the template yet
 - `functions/viewerRequests/siteBasicAuth/`: basic auth check, attached as viewer-request on the develop distribution only (`SiteBasicAuthFunction`, with its own `SiteBasicAuthRole`)
 - `scripts/`: deploy helper scripts
@@ -59,6 +60,17 @@ Logical IDs follow the naming rules in `/CLAUDE.md`.
 6. Deploys stack `<Project>-<Stage>`
 
 `Project` comes from the `PROJECT` GitHub variable (`rm-portfolio`).
+
+## Maintenance Switch
+
+- Flip it with the `Site maintenance` workflow (`site-maintenance.yaml`): Actions → Run workflow, pick the branch (`develop` or `main`) and `true` or `false`. No deploy needed
+- The workflow writes `/portfolio/<stage>/maintenance`, waits 90s, then invalidates `/*`
+- The SPA rewrite function reads the parameter (cached 60s). When `true`, it swaps the origin from `<Project>-<Stage>-web` to `<Project>-<Stage>-web-maintenance`, so renaming either bucket breaks the switch
+- The function takes the stage from its own name (`...-<stage>-web-spa-rewrite`), so renaming the function breaks the switch
+- If the parameter can't be read, the normal site is served
+- It stays on until flipped back; deploys don't change the parameter
+- It covers only the web files: `/api/v1*` stays live
+- TODO: a kill switch for the entire API, covering both `/api/v1*` and the raw `execute-api` URL
 
 ## Philosophy
 
@@ -85,7 +97,7 @@ Writing and editing templates locally is fine. Deploys are CI only.
 - Each web deploy then invalidates `/*`
 - Current caching: `WebCachePolicy` TTL is 300s default and 3600s max, compression is on, and the upload sets no `Cache-Control`
 - TODO: cache strategy (hashed assets long-cache, `index.html` no-cache)
-- TODO: how the maintenance build is served and how to switch to it
+- The maintenance build is served only while the maintenance switch is on
 
 ## Conventions
 
@@ -101,6 +113,7 @@ Writing and editing templates locally is fine. Deploys are CI only.
 - No secrets, account IDs or credentials in templates or git. This repo is public-facing
 - Secrets live in SSM Parameter Store (see `/CLAUDE.md`)
 - `/portfolio/develop/basic-auth` is created by hand, outside the template (CloudFormation can't create a SecureString): value `Basic <base64 of user:password>`, default `aws/ssm` key, in `us-east-1`. The function caches it while warm, so a change isn't immediate, and returns 401 to everyone if it can't read it
+- `/portfolio/<stage>/maintenance` (String, `us-east-1`, `true` or `false`) is not a secret and is outside the template. The `Site maintenance` workflow writes it
 - `/portfolio/main/certificate-arn` is created by hand (String, `us-east-1`): the ARN of the wildcard ACM certificate. It's kept out of git because it contains the account ID. Both distributions read it with an SSM dynamic reference, so changing the value takes effect only on a later stack update that re-resolves it
 - Buckets: all public access blocked, ACLs disabled, HTTPS only (each bucket policy denies non-HTTPS requests). Exception: `SiteRedirectBucket` has no bucket policy, because CloudFront reaches its website endpoint over HTTP
 - Access logs for the web bucket are permanently deleted after 30 days
