@@ -2,4 +2,4 @@ name: main
 variables:
   - name: baseUrl
     value: https://www.ryanmurphy.dev
-    description: ""
+    description: "The production environment"
