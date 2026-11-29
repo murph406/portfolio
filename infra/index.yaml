@@ -163,6 +163,15 @@ Resources:
         Version: "2012-10-17"
         Id: !Sub "${Project}-${Stage}-web-maintenance-bucket-policy"
         Statement:
+          - Sid: AllowCloudFrontRead
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution.Id}"
+            Action: s3:GetObject
+            Resource: !Sub "${WebMaintenanceBucket.Arn}/*"
           - Sid: DenyInsecureTransport
             Effect: Deny
             Principal: "*"
@@ -197,6 +206,16 @@ Resources:
               Service:
                 - "lambda.amazonaws.com"
                 - "edgelambda.amazonaws.com"
+      Policies:
+        - PolicyName: !Sub "${Project}-${Stage}-web-spa-rewrite-ssm"
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: "AllowReadMaintenanceParameter"
+                Effect: "Allow"
+                Action:
+                  - "ssm:GetParameter"
+                Resource: !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/portfolio/${Stage}/maintenance"
 
   WebOriginAccessControl:
     Type: AWS::CloudFront::OriginAccessControl
