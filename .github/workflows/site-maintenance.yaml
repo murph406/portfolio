@@ -1,0 +1,48 @@
+name: Site maintenance
+
+on:
+  workflow_dispatch:
+    inputs:
+      maintenance:
+        description: Maintenance mode
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+        required: true
+
+jobs:
+  flip:
+    if: github.ref_name == 'develop' || github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name }}
+    steps:
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-region: 'us-east-1'
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
+      - name: Set maintenance parameter
+        run: |
+          aws ssm put-parameter \
+            --name "/portfolio/${{ github.ref_name }}/maintenance" \
+            --value "${{ inputs.maintenance }}" \
+            --type String \
+            --overwrite
+
+      - name: Wait for the function cache to expire
+        run: sleep 90
+
+      - name: Get distribution id
+        run: |
+          DistributionId=$(aws cloudformation describe-stacks \
+            --stack-name "${{ vars.PROJECT }}-${{ github.ref_name }}" \
+            --query "Stacks[0].Outputs[?OutputKey=='SiteDistributionId'].OutputValue" \
+            --output text)
+          echo "DistributionId=$DistributionId" >> "$GITHUB_ENV"
+
+      - name: Invalidate Cloudfront
+        run: |
+          aws cloudfront create-invalidation --distribution-id $DistributionId --paths "/*"
