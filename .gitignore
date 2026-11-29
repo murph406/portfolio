@@ -1,7 +1,6 @@
 node_modules
 dist
 /plans/
-/content/private/
 /resume/private/
 .DS_Store
 .vscode/

@@ -22,10 +22,11 @@
 - Resume factory (planned, see `resume/CLAUDE.md`): its history files are private and live in `resume/private/`, not here
 - TODO: how those history files relate to `/content` (which feeds which)
 
-## Public vs. Private
+## Public Only
 
-- Everything here is public (committed)
-- Raw drafts, exports and anything sensitive go in `/content/private/` (gitignored)
+- Everything here is public (committed). There is no private folder
+- Don't add drafts, exports or anything sensitive
+- TODO: how to handle private content
 - TODO: decide what personal info is OK to publish elsewhere (email? location? phone: no)
 
 ## Temporary Exception

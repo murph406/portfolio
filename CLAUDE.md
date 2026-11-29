@@ -30,7 +30,6 @@ Methodology follows [*Job Hunting in the Age of AI* (Jerome Hardaway, master.dev
 /api/                   API Gateway + Lambda (no VPC), own stack       (see api/CLAUDE.md)
 /infra/                 CloudFormation stacks                          (see infra/CLAUDE.md)
 /content/               Career source of truth                         (see content/CLAUDE.md)
-/content/private/       gitignored: resume drafts, LinkedIn exports, personal data
 /resume/                Local resume factory (planned, not built)     (see resume/CLAUDE.md)
 /resume/private/        gitignored: gold resume, history files, postings, output
 /shared/                Shared types / API contracts                   (not created)
@@ -115,14 +114,14 @@ Claude must **never** do the following without explicit approval in chat:
 - Run `aws` CLI commands. Default is not to run them at all; if I ask for one, it must be read-only (`describe`, `list`, `get`) and must not reveal secret values. Never a command that writes, changes or deletes anything. `settings.json` currently blocks every `aws` command, so I run read-only ones myself
 - Touch DNS, certificates, IAM or billing
 - Push directly to `main`
-- Commit secrets, `.env` files, or anything from `/content/private` or `/resume/private`
+- Commit secrets, `.env` files, or anything from `/resume/private`
 - Fabricate or "enhance" career data (see Core Principles)
 - Create, edit or install any agent or subagent definition, or any agent rule (see Claude Assets)
 
 Enforcement (CLAUDE.md is guidance; these are the hard limits):
 
 - `.claude/settings.json` denies all `aws` Bash commands
-- TODO: hooks (e.g. lint/format after edit, block writes to `/content/private` and `/resume/private`, secret scan)
+- TODO: hooks (e.g. lint/format after edit, block writes to `/resume/private`, secret scan)
 
 ## Response Style
 
@@ -167,7 +166,7 @@ A change is done only when:
 
 - [ ] Typecheck and lint pass for every affected workspace
 - [ ] Tests pass and cover new behavior, once a workspace has a test setup (none yet)
-- [ ] No secrets, `/content/private` or `/resume/private` content, or new personal data in the diff
+- [ ] No secrets, `/resume/private` content, or new personal data in the diff
 - [ ] Relevant CLAUDE.md / docs updated if conventions changed
 
 ## Git Workflow
