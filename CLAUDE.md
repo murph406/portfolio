@@ -18,13 +18,12 @@ This repo is three things at once:
 2. **The toolkit:** pre-built agents that score my website, GitHub, LinkedIn and resume so I can market myself accurately and track improvement over time.
 3. **The meta-layer:** a public demonstration of how I build software with AI: CLAUDE.md files, agents, commands, hooks and workflows are part of the deliverable.
 
-This repo is read by hiring managers. Every file, commit and PR should be something I'd want reviewed.
+This repo is read by hiring managers. Every file and commit should be something I'd want reviewed.
 
 Methodology follows [*Job Hunting in the Age of AI* (Jerome Hardaway, master.dev)](https://github.com/Vets-Who-Code/ai-era-job-kit) and its AI-Era Job Kit: **gather the data, build the artifacts, ship, and measure.**
 
 ## Repo Map
 
-```
 /CLAUDE.md              ← you are here
 /web/                   TypeScript React SPA → S3 + CloudFront        (see web/CLAUDE.md)
 /api/                   API Gateway + Lambda (no VPC), own stack       (see api/CLAUDE.md)
@@ -36,7 +35,6 @@ Methodology follows [*Job Hunting in the Age of AI* (Jerome Hardaway, master.dev
 /plans/                 Feature plans, local only (gitignored)
 /.github/workflows/     deploy-all.yaml, one per part, site-maintenance.yaml
 /.claude/               Skills, rules, settings; hooks and commands planned
-```
 
 ## Naming
 
@@ -171,11 +169,13 @@ A change is done only when:
 
 ## Git Workflow
 
-- Work happens on `develop`, not `main`
-- Branches: `feat/`, `fix/`, `docs/` off `develop`. I create them; Claude never does, only flags a name that breaks the convention
-- Commits: Conventional Commits, e.g. `feat(web): add hero`
-- PRs: one concern each, ideally under ~300 changed lines; description says what, why and how it was verified
-- Only I commit and merge. Claude and any other tool never do either, even with approval; Claude may say when it's a good time to commit
+Solo repo, no PRs required
+
+- Work happens on `develop`; I commit straight to it. `main` only moves by fast-forwarding to a verified `develop`, never by its own commits
+- Branches: none by default. A short-lived `feat/`, `fix/` or `docs/` branch off `develop` is fine for risky work. I create them; Claude never does
+- Commits: small, one concern each, with an imperative message that says what and why (`Add maintenance origin swap to webSpaRewrite`). No `e`, `wip` or `test`. Conventional Commits are not required
+- Before pushing: typecheck and lint pass locally for every affected workspace (see Definition of Done), since no PR check catches them
+- Only I commit and push. Claude and any other tool never do either, even with approval; Claude may say when it's a good time to commit, and flag a commit that mixes concerns
 
 ## Claude Assets (`/.claude`)
 
