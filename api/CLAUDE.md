@@ -20,7 +20,7 @@ CloudFront (`/api/v1*`) → API Gateway → Lambda → `use()` (middleware) → 
 
 ## Conventions
 
-The health check (`src/controllers/health/`) is the reference implementation. No `docs/patterns/api.md` yet: ask before settling a new convention.
+The health check (`src/controllers/health/`) is the reference implementation. No `api/PATTERNS.md` yet: ask before settling a new convention.
 
 - Return responses through `src/lib/response`, so every body has the same shape
 - Export the handler wrapped in `use()`
@@ -72,5 +72,5 @@ Undecided or not built. Ask before settling any of these.
 - TODO: `sam validate --lint` in `api.yaml` (CI doesn't run it)
 - TODO: logging format, alarms and tracing
 - TODO: usage plans
-- TODO: `docs/patterns/api.md`
+- TODO: `api/PATTERNS.md`
 - TODO: `develop` environment in Bruno (`baseUrl`, and how to pass basic auth without committing it)

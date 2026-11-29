@@ -39,12 +39,11 @@ CloudFront distribution
 ## Repo Structure
 
 ```
-web/             React SPA
+web/             React SPA (conventions in PATTERNS.md)
 api/             Serverless API: SAM template, Lambda source, OpenAPI docs and Bruno requests
 infra/           CloudFormation template, Lambda@Edge functions and deploy scripts
 content/         Career data: single source of truth
 resume/          Resume factory: local tool for tailored resume drafts (planned)
-docs/patterns/   Coding conventions per workspace
 .claude/         Claude Code settings, rules and skills
 .github/         GitHub Actions workflows
 ```

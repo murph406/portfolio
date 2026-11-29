@@ -101,7 +101,7 @@ Writing and editing templates locally is fine. Deploys are CI only.
 
 ## Conventions
 
-- No `docs/patterns/infra.md` yet. Ask before settling a convention, don't invent one
+- No `infra/PATTERNS.md` yet. Ask before settling a convention, don't invent one
 - Stack naming is in `/CLAUDE.md`. Parameters are `Project`, `Stage` and `ApiGatewayId`; buckets are tagged with both
 - No S3 versioning on any bucket unless I say otherwise
 - Default region `us-east-1`. Lambda@Edge functions and CloudFront ACM certificates must live there

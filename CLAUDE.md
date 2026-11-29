@@ -1,7 +1,7 @@
 # CLAUDE.md — Portfolio Monorepo (Root)
 
 > Root context for every Claude session in this repo. Keep this file lean (~150 lines max).
-> Workspace-specific rules live in each workspace's own `CLAUDE.md`. Detail lives in `/docs`.
+> Workspace-specific rules live in each workspace's own `CLAUDE.md`. Each stack's patterns live in its own `PATTERNS.md`.
 > When Claude makes the same mistake twice, add a line here.
 >
 > Part 1 is the project: what this repo is and what it runs on. Part 2 is how we work on it.
@@ -34,8 +34,7 @@ Methodology follows [*Job Hunting in the Age of AI* (Jerome Hardaway, master.dev
 /resume/                Local resume factory (planned, not built)     (see resume/CLAUDE.md)
 /resume/private/        gitignored: gold resume, history files, postings, output
 /shared/                Shared types / API contracts                   (not created)
-/docs/plans/            Feature plans, local only (gitignored)
-/docs/patterns/         My conventions per workspace (web.md so far)
+/plans/                 Feature plans, local only (gitignored)
 /.github/workflows/     deploy-all.yaml, one per part, site-maintenance.yaml
 /.claude/               Skills, rules, settings; hooks and commands planned
 ```
@@ -99,7 +98,7 @@ Part first, then what it is. The same part word is used in folders, scripts, wor
 
 Build small and iteratively. Never one-shot a feature or a stack.
 
-1. **Plan:** for any non-trivial feature, write `docs/plans/<feature>.md` before writing code. Each step is numbered, small (one resource, one endpoint, one component), has a concrete verification check (a command, URL, or visible result), and a checkbox.
+1. **Plan:** for any non-trivial feature, write `plans/<feature>.md` before writing code. Each step is numbered, small (one resource, one endpoint, one component), has a concrete verification check (a command, URL, or visible result), and a checkbox.
 2. **Review:** I review and edit the plan before any code is written.
 3. **Build one step:** implement only the step I name.
 4. **Stop and verify:** after each step, stop, state exactly how to verify it, and wait. Do not continue to the next step on your own.
@@ -138,7 +137,7 @@ Enforcement (CLAUDE.md is guidance; these are the hard limits):
 
 ## Patterns
 
-- My conventions for each workspace live in `docs/patterns/<workspace>.md` (extracted from past production projects and reviewed by me).
+- My conventions for each workspace live in `<workspace>/PATTERNS.md` (`web/PATTERNS.md` so far; extracted from past production projects and reviewed by me).
 - Follow the pattern doc for the workspace you're working in. If a pattern doc and existing code disagree, ask.
 - Once a working example exists in the repo (e.g. the first handler or component), treat it as the reference implementation for new work of the same kind.
 - If a pattern doc is missing for what you're doing, say so rather than inventing a convention.
