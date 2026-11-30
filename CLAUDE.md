@@ -143,7 +143,7 @@ Enforcement (CLAUDE.md is guidance; these are the hard limits):
 > Exact commands Claude should run, from the root. Add more as tooling is chosen.
 
 - Install (web): `npm --prefix web install`
-- Dev (web): `npm run web:start:main` (builds the resume first, so it needs the resume install) or `npm run web:start:maintenance`
+- Dev (web): `npm run web:start:main` or `npm run web:start:maintenance` (both build the resume first, so they need the resume install)
 - Build (web): `npm run web:build` (typechecks, then builds `web/dist/main/` and `web/dist/maintenance/`)
 - Typecheck (web): `npm --prefix web run typecheck`
 - Lint (web): `npm run web:lint`

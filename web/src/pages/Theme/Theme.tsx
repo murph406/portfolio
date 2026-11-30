@@ -1,3 +1,5 @@
+import resume from "@/generated/resume.json"
+
 import CheckboxField from "@components/composites/CheckboxField"
 import RadioField from "@components/composites/RadioField"
 import Button from "@components/elements/Button"
@@ -8,7 +10,7 @@ import s from "./Theme.module.css"
 export default function Theme() {
   return (
     <>
-      <title>Theme | Ryan Murphy</title>
+      <title>{`Theme | ${resume.header.name}`}</title>
       <section className={s.themeSection}>
         <div className={s.content}>
           <h1>Heading 1</h1>

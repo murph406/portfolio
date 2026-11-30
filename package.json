@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "web:start:main": "npm run resume:build && npm --prefix web run dev:main",
-    "web:start:maintenance": "npm --prefix web run dev:maintenance",
+    "web:start:maintenance": "npm run resume:build && npm --prefix web run dev:maintenance",
     "web:build": "npm --prefix web run build",
     "web:lint": "npm --prefix web run lint",
     "web:favicons": "npm --prefix web run favicons",
