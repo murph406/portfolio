@@ -1,0 +1,14 @@
+.skills {
+  display: grid;
+  gap: var(--unit);
+  margin: 0;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.items {
+  composes: text from "../Resume.module.css";
+  color: var(--text-2);
+}

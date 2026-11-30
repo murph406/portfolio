@@ -2,56 +2,31 @@
   padding: var(--space-xl) var(--page-inline);
 }
 
-.title,
-.heading,
-.entry,
-.text,
-.meta,
-.skills,
-.items {
-  margin: 0;
-}
-
 .title {
+  margin: 0;
   font-size: clamp(1.75rem, 4vw, 2.25rem);
 }
 
-.block {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-md);
-  margin-top: var(--space-xl);
-  padding-top: var(--space-lg);
-  border-top: 1px solid var(--glass-border);
+/*
+ * Baseline for the blocks inside the resume. Use these classes as they are, or
+ * customize one in a section's own module: `composes: text from "../Resume.module.css"`
+ */
+.entryTitle {
+  margin: 0;
 }
 
-.heading {
+.meta {
+  margin: var(--space-xs) 0 0;
   color: var(--text-2);
-  font-size: 1.125rem;
 }
 
-.text,
-.items,
-.bullets {
+.text {
+  margin: 0;
   line-height: 1.6;
 }
 
-.skills {
-  display: grid;
-  gap: var(--unit);
-}
-
-.label {
-  font-weight: 600;
-}
-
-.items,
-.meta {
-  color: var(--text-2);
-}
-
-.meta {
-  margin-top: var(--space-xs);
+.meta + .text {
+  margin-top: var(--unit);
 }
 
 .bullets {
@@ -59,21 +34,5 @@
   gap: var(--space-sm);
   margin: var(--unit) 0 0;
   padding-left: var(--space-lg);
-}
-
-/* Section headings move to a left column, with the content beside them */
-@media (width >= 48rem) {
-  .block {
-    grid-template-columns: 12rem minmax(0, 1fr);
-    column-gap: var(--space-xl);
-  }
-
-  .block > * {
-    grid-column: 2;
-  }
-
-  .block > .heading {
-    grid-column: 1;
-    grid-row: 1;
-  }
+  line-height: 1.6;
 }

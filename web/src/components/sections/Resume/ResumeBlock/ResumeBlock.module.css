@@ -1,0 +1,31 @@
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--glass-border);
+}
+
+.heading {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 1.125rem;
+}
+
+/* The heading moves to a left column, with the content beside it */
+@media (width >= 48rem) {
+  .block {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    column-gap: var(--space-xl);
+  }
+
+  .block > * {
+    grid-column: 2;
+  }
+
+  .block > .heading {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}

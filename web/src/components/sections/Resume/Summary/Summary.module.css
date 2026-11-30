@@ -1,0 +1,4 @@
+/* Starts from the baseline; summary-only styles go below the composes line */
+.text {
+  composes: text from "../Resume.module.css";
+}
