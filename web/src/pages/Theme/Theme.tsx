@@ -93,11 +93,15 @@ export default function Theme() {
 
           <h2>Button component</h2>
           <div className={s.buttons}>
-            <Button className={s.button}>Themed</Button>
-            <Button className={s.button} disabled>
+            <Button>Primary</Button>
+            <Button disabled>Disabled</Button>
+            <Button className={s.pill}>Class override</Button>
+          </div>
+          <div className={`${s.buttons} ${s.primaryPanel}`}>
+            <Button variant="on-primary">On primary</Button>
+            <Button variant="on-primary" disabled>
               Disabled
             </Button>
-            <Button>Unstyled</Button>
           </div>
         </div>
       </section>

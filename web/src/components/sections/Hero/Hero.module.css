@@ -66,19 +66,7 @@
 }
 
 .download {
-  display: inline-block;
   margin-top: var(--space-lg);
-  padding: var(--unit) var(--space-lg);
-  border-radius: var(--radius);
-  background-color: var(--on-primary);
-  color: var(--primary);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.download:focus-visible {
-  outline: 2px solid var(--on-primary);
-  outline-offset: 2px;
 }
 
 @media (width >= 48rem) {

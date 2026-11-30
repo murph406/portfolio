@@ -5,6 +5,7 @@
 - `entries/<target>/` holds what boots one build: `index.tsx`, plus `router.ts` if it routes. Pages and everything else stay shared in `src/`.
 - `components/elements/` holds the bare control (`Radio`, `Checkbox`).
 - If a component in `elements/` or `composites/` covers an element, use it instead of the raw tag (`Button`, not `<button>`). If it can't do what's needed, ask before extending it.
+- `Button` owns the button look. Pick its color with `variant`: `primary` (green, the default) or `on-primary` (white, only on a `--primary` fill). A passed `className` wins over its styles; use it for placement and one-off changes. With an `href` it renders a link.
 - `components/composites/<Control>Field` holds one control with its label (`RadioField`, `CheckboxField`).
 - `components/layouts/<Name>` holds a route layout that renders its page through `<Outlet />`.
 - `components/sections/<Name>` holds a block of a page or layout (`Header`, `Hero`, `Footer`).
@@ -57,7 +58,7 @@ Reference: `web/src/styles/global/theme.css`.
 
 Components use tokens only, with no theme selectors of their own.
 
-Don't use `--primary` as text color: it's too low in contrast on the dark surface. Use a `--text-*` token. Exception: a button with an `--on-primary` (white) fill on a `--primary` background (reference: the download button in `Hero`).
+Don't use `--primary` as text color: it's too low in contrast on the dark surface. Use a `--text-*` token. Exception: a button with an `--on-primary` (white) fill on a `--primary` background (`Button`'s `on-primary` variant).
 
 ### Tuning
 
