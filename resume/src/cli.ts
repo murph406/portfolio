@@ -1,16 +1,16 @@
-// Usage: npm run resume:build [path/to/resume.md]
+// Usage: npm run resume:build [path/to/resume.yaml]
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
+import { parse } from 'yaml'
 import { z } from 'zod'
 
-import { parseResume } from './parse.ts'
 import { renderDocx } from './render.ts'
 import { resumeSchema } from './schema.ts'
 
 const resumeDir = path.resolve(import.meta.dirname, '..')
 const outputDir = path.resolve(resumeDir, '..', 'web', 'public')
-const resumeFileName = 'gold-resume.md'
+const resumeFileName = 'resume.yaml'
 
 // npm runs scripts from resume/. Through the root resume:build script, a relative path argument is from the repo root
 const inputPath = process.argv[2]
@@ -24,7 +24,9 @@ const check = <T>(schema: z.ZodType<T>, value: unknown, file: string): T => {
 }
 
 const main = async () => {
-  const resume = check(resumeSchema, parseResume(await readFile(inputPath, 'utf8')), inputPath)
+  // The failsafe schema reads every value as a string, so a year such as 2023 doesn't become a number
+  const data: unknown = parse(await readFile(inputPath, 'utf8'), { schema: 'failsafe' })
+  const resume = check(resumeSchema, data, inputPath)
 
   await mkdir(outputDir, { recursive: true })
   const docxPath = path.join(outputDir, 'resume.docx')

@@ -1,7 +1,7 @@
 # Resume shape and format
 
 The structure and formatting of the gold-standard resume. Content changes; these rules do not.
-This file is the home of the shape until a Zod schema exists. Values here are placeholders only.
+The content is `resume.yaml` and the Zod form of these rules is `src/schema.ts`. Values here are placeholders only.
 
 ## Object shape
 
@@ -22,8 +22,7 @@ Bullet = { text, sourceId? }
 
 Every field is required unless marked optional. Strings are trimmed and non-empty, and objects reject unknown keys
 (`z.strictObject`). Values are plain text: no Markdown inside them (bold, italics, code, links or a leading list or
-heading marker). Parentheses in skill items must be matched, and no line may be indented. The Zod form is
-`src/schema.ts`.
+heading marker). Parentheses in skill items must be matched.
 
 | Field | Type | Constraints | Zod |
 |---|---|---|---|
@@ -42,6 +41,15 @@ heading marker). Parentheses in skill items must be matched, and no line may be 
 | `bullets[].text` | string | one sentence, ends with a period | `text.max(n)` |
 | `bullets[].sourceId` | string, optional | will be required once history files have a shape | `text.optional()` |
 
+## Writing the YAML
+
+Every value is read as a string, so years need no quotes.
+
+- Use `>-` for the summary, bullets and descriptions. Lines join with a space, so don't break one after a hyphen
+  inside a word
+- Elsewhere, a space then `#` starts a comment and silently cuts the value, and `: ` in an unquoted value is an error
+- Inside `[...]`, quote a skill item that contains a comma
+
 ## Length limits
 
 | What | Gold resume | Limit |
@@ -57,7 +65,7 @@ heading marker). Parentheses in skill items must be matched, and no line may be 
 
 Per-field limits do not guarantee the page count. Check that on the rendered document.
 
-With no projects, the document leaves out the `PROJECTS` heading. The Markdown still has `## PROJECTS`, left empty.
+With no projects, write `projects: []`; the document leaves out the `PROJECTS` heading.
 
 ## Format
 
@@ -120,6 +128,5 @@ The gold `.docx` is not perfectly consistent. The rules above follow the majorit
 
 ## Not covered
 
-Markdown versions of the resume carry content only. Reproducing this format needs a renderer that either fills a copy
-of the `.docx` or builds the document from these rules. That choice is still open (see `CLAUDE.md`). Calibri is not
-embedded in the `.docx`, so a machine without it will substitute another font.
+`resume.yaml` carries content only; `src/render.ts` builds the document from these rules. Calibri is not embedded in
+the `.docx`, so a machine without it will substitute another font.

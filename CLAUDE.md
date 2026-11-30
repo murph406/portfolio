@@ -29,7 +29,7 @@ Methodology follows [*Job Hunting in the Age of AI* (Jerome Hardaway, master.dev
 /api/                   API Gateway + Lambda (no VPC), own stack       (see api/CLAUDE.md)
 /infra/                 CloudFormation stacks                          (see infra/CLAUDE.md)
 /content/               Career source of truth                         (see content/CLAUDE.md)
-/resume/                Markdown → .docx; tailoring factory planned   (see resume/CLAUDE.md)
+/resume/                YAML → .docx; tailoring factory planned       (see resume/CLAUDE.md)
 /shared/                Shared types / API contracts                   (not created)
 /plans/                 Feature plans, local only (gitignored)
 /.github/workflows/     deploy-all.yaml, one per part, site-maintenance.yaml
@@ -50,7 +50,7 @@ Part first, then what it is. The same part word is used in folders, scripts, wor
 - **Web:** TypeScript, React, Vite SPA. react-router, CSS Modules (see web/CLAUDE.md)
 - **API:** API Gateway + Lambda, TypeScript on Node 24, bundled with esbuild by SAM, one Lambda per route. Only the health check (`GET /api/v1`) so far. Deployed as its own stack and served by the site's CloudFront distribution at `/api/v1*`. Docs are OpenAPI + Swagger UI, served locally and never deployed. Requests are tried with the Bruno collection in `api/bruno/`
 - **Infra:** AWS CloudFormation, CloudFront + S3 for static hosting
-- **Resume:** local TypeScript CLI that builds `web/public/resume.docx` from `resume/gold-resume.md`, checked with Zod. Tailoring a draft to a job posting with a model is planned, not built (see `resume/CLAUDE.md`)
+- **Resume:** local TypeScript CLI that builds `web/public/resume.docx` from `resume/resume.yaml` (the gold-standard resume), checked with Zod. Tailoring a draft to a job posting with a model is planned, not built (see `resume/CLAUDE.md`)
 - **Monorepo:** npm, no workspaces; root scripts call each package with `npm --prefix`
 - **CI/CD:** GitHub Actions. `deploy-all.yaml` holds the triggers and calls the others for changed parts in the order api, infra, web. `api.yaml` typechecks, lints, builds and deploys the API stack. `web.yaml` lints, builds, uploads the main and maintenance builds to their S3 buckets and invalidates CloudFront; `infra.yaml` creates the SAM CLI bucket if missing, reads the API ID from the API stack's output, then packages and deploys the stack. `site-maintenance.yaml` is run by hand to turn a stage's maintenance page on or off (see `infra/CLAUDE.md`)
 - **CI AWS auth:** access keys in GitHub secrets (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`). This is my chosen standard for now; OIDC may replace it later, so don't switch without asking

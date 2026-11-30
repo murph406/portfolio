@@ -1,0 +1,122 @@
+header:
+  name: Ryan Murphy
+  location: Seattle, WA
+  email: ryanmurphy125@gmail.com
+  website: www.ryanmurphy.dev
+
+summary: >-
+  Frontend-focused full stack engineer with 5+ years building and owning production applications across React,
+  TypeScript, Node.js, and AWS. Architected and operated the app for Hoopfest, the largest 3-on-3 basketball
+  tournament in the world, managing client, API, and infrastructure end to end through live event operations.
+  Currently lead architect of a multi-tenant SaaS platform serving multiple government agency clients in
+  production. Proven track record owning features from design through deployment with strong CI/CD and testing
+  discipline. Thrives in collaborative, fast-paced environments where engineers are given real ownership and room
+  to grow.
+
+skills:
+  - label: Frontend
+    items: [React, React Native, Next.js, Vue, Nuxt, TypeScript, JavaScript, CSS/SCSS]
+  - label: Backend
+    items: [Node.js, REST APIs, GraphQL]
+  - label: Infrastructure
+    items: ["AWS (CloudFormation, SAM, Lambda, API Gateway, S3, DynamoDB, CloudFront, Route 53)", Docker, CI/CD Pipelines]
+  - label: Tools
+    items: [Git, Xcode, Android Studio, Figma, Postman, Illustrator]
+
+experience:
+  - title: Senior Frontend Engineer
+    company: Security Camera Warehouse
+    startDate: 2023
+    endDate: 2026
+    bullets:
+      - text: >-
+          Architected and built a multi-tenant SaaS video platform from the ground up — including real-time video
+          playback, timeline scrubbing, event handling, multi-camera grid views, and live streaming across a hybrid
+          VMS and cloud architecture.
+      - text: >-
+          Designed and maintained CI/CD pipelines for frontend deployments across staging and production
+          environments.
+      - text: >-
+          Designed and built a custom component library from scratch, defining platform-wide UI standards and
+          technical conventions.
+
+  - title: Senior Full Stack Engineer
+    company: 14Four
+    startDate: Mar 2022
+    endDate: 2023
+    bullets:
+      - text: >-
+          Developed client-side applications using React (Next.js) and Vue (Nuxt) for brands including General
+          Mills, Pepsi, and Nike.
+      - text: >-
+          Built scalable GraphQL APIs with AWS, Node.js, and Docker serving 50,000+ users across promotional
+          campaigns.
+      - text: >-
+          Wrote integration tests with Jest covering core API functionality across GraphQL endpoints.
+      - text: >-
+          Rapidly provisioned and decommissioned cloud infrastructure and CI/CD pipelines across multiple
+          simultaneous client projects, delivering backend endpoints to frontend teams on tight campaign timelines.
+
+  - title: Frontend Engineer
+    company: Gravity Jack
+    startDate: Feb 2021
+    endDate: Mar 2022
+    bullets:
+      - text: >-
+          Developed mobile-first iOS and Android applications and web apps for multiple clients simultaneously in a
+          fast-paced agency environment.
+      - text: >-
+          Built and deployed AR-focused web applications using 8th Wall for multiple client projects.
+      - text: >-
+          Contributed to front-end delivery across active projects including effort estimates and client-facing
+          status updates.
+
+projects:
+  - name: Hovi
+    descriptor: Case Management Platform — Full Stack
+    startDate: 2023
+    endDate: Present
+    bullets:
+      - text: >-
+          Architected and built a production multi-tenant case management platform serving real government agencies
+          across multiple social service programs (BRS, CPA, LifeSet, and others).
+      - text: >-
+          Designed a horizontally scalable micro-frontend architecture where each program runs as an independent SPA
+          under a shared root, enabling new programs to be onboarded without platform changes.
+      - text: >-
+          Built a shared component library from scratch consumed across all program frontends, balancing shared UI
+          consistency with per-program customization.
+      - text: >-
+          Maintained isolated development, staging, and production environments with independent infrastructure and
+          deployment pipelines.
+      - text: >-
+          Defined all infrastructure as code in AWS CloudFormation — containerizing the API with Docker, deploying
+          through ECR and ECS, and serving each program frontend through independent S3 buckets and CloudFront
+          origins.
+
+  - name: Hoopfest
+    descriptor: Mobile App — Full Stack
+    startDate: 2019
+    endDate: Present
+    bullets:
+      - text: >-
+          Built end-to-end cross-platform mobile app (iOS & Android) for the world's largest 3-on-3 basketball
+          tournament, driving 30K+ iOS downloads in a single event weekend.
+      - text: >-
+          Designed a serverless REST API on AWS (SAM, CloudFormation, API Gateway, Lambda, DynamoDB) with per-route
+          Lambda handlers for isolated, auto-scaling execution during live tournament operations.
+      - text: >-
+          Implemented client-side caching, throttling, and CDNs to maintain performance under heavy load during
+          events.
+
+volunteer:
+  - organization: Camp Make-A-Dream
+    role: Volunteer Cabin Counselor
+    description: >-
+      Montana-based overnight summer camp supporting children, teens, and families affected by cancer.
+
+education:
+  - school: Seattle University
+    degree: B.A. Kinesiology
+    startDate: 2016
+    endDate: 2020
