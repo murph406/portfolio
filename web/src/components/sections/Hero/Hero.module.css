@@ -1,19 +1,18 @@
 .hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100dvh;
+  padding: var(--header-height) var(--page-inline) 0;
+}
+
+.inner {
+  padding: var(--space-xl) var(--space-lg);
+  border-radius: var(--radius);
+  background-color: var(--primary);
+  color: var(--on-primary);
   text-align: center;
 
   p {
     max-width: 750px;
+    margin-inline: auto;
   }
-
-}
-
-.title {
-  color: var(--text-1);
 }
 
 .toggle {

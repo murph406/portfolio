@@ -7,7 +7,7 @@
   right: 0;
   left: 0;
   z-index: 10;
-  height: 6rem;
+  height: var(--header-height);
   /* The box keeps its full height, so don't block clicks below the shrunk bar */
   pointer-events: none;
 }
