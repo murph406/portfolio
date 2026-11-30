@@ -35,6 +35,8 @@ Vite + React SPA. Build-time prerendering can be added later if link previews/SE
 - Favicons: `npm run favicons`
 - Test: TODO
 
+The app imports `src/generated/resume.json`, which is gitignored. On a fresh clone, or after editing `resume/resume.yaml`, run `npm run resume:build` from the root before dev, lint, typecheck or build. The root `web:start:*` and `web:favicons` scripts do it for you; `web:lint`, `web:build` and the commands above don't.
+
 ## Conventions
 
 - Folder layout and component patterns: `web/PATTERNS.md`
@@ -43,8 +45,8 @@ Vite + React SPA. Build-time prerendering can be added later if link previews/SE
 - Scope component styles with CSS Modules. No inline CSS (`style` props or attributes). Global styles belong only in `src/styles/global/`
 - Use theme color tokens, not raw color values
 - No arrow functions in JSX. Declare handlers as hoisted functions and pass them by name
-- Each page sets its own `<title>` as `Page name | Ryan Murphy` (React 19 document metadata; no helmet library)
-- Career content is rendered from `/content`; never hardcode resume facts in components. Exception until `/content` has a format: a short, true bio and tagline
+- Each page sets its own `<title>` as `Page name | <full name>`, with the name from `@lib/Name/fullName` (React 19 document metadata; no helmet library)
+- Never hardcode resume facts in components. They come from `src/generated/resume.json`. Exception: a short, true bio and tagline
 
 ## Quality Bars
 

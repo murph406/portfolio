@@ -2,7 +2,7 @@
 
 > Full stack engineer with a product mindset, building and running apps end to end, from the user experience to the infrastructure behind it.
 
-**LinkedIn:** https://www.linkedin.com/in/ryanmurphy-dev · **Live site:** https://www.ryanmurphy.dev · **Resume:** coming soon
+**LinkedIn:** https://www.linkedin.com/in/ryanmurphy-dev · **Live site:** https://www.ryanmurphy.dev · **Resume:** https://www.ryanmurphy.dev/resume.docx
 
 ---
 
@@ -33,8 +33,7 @@ CloudFront distribution
 | Web    | TypeScript, React, Vite               | `web/`     | In progress |
 | Infra  | AWS CloudFormation, CloudFront + S3   | `infra/`   | In progress |
 | API    | API Gateway + Lambda (no VPC)         | `api/`     | In progress |
-| Data   | Career source of truth                | `content/` | Not started |
-| Resume | Local resume factory                  | `resume/`  | Planned     |
+| Resume | Local TypeScript tool, YAML → `.docx` | `resume/`  | In progress |
 
 ## Repo Structure
 
@@ -42,8 +41,7 @@ CloudFront distribution
 web/             React SPA (conventions in PATTERNS.md)
 api/             Serverless API: SAM template, Lambda source, OpenAPI docs and Bruno requests
 infra/           CloudFormation template, Lambda@Edge functions and deploy scripts
-content/         Career data: single source of truth
-resume/          Resume factory: local tool for tailored resume drafts (planned)
+resume/          Builds the resume from YAML for the download and the site (tailoring with AI is planned)
 .claude/         Claude Code settings, rules and skills
 .github/         GitHub Actions workflows
 ```
@@ -54,6 +52,7 @@ resume/          Resume factory: local tool for tailored resume drafts (planned)
 
 ```bash
 npm --prefix web install
+npm --prefix resume install   # the site is built from the resume data
 npm run web:start:main
 ```
 
@@ -71,6 +70,7 @@ To send requests from [Bruno](https://www.usebruno.com) instead, open the `api/b
 
 | Command                         | What it does                          |
 | ------------------------------- | ------------------------------------- |
+| `npm run resume:build`          | Build the `.docx` and site data       |
 | `npm run web:start:main`        | Run the site locally                  |
 | `npm run web:start:maintenance` | Run the maintenance page locally      |
 | `npm run web:build`             | Typecheck and build both targets      |
@@ -96,7 +96,7 @@ sam validate --lint --template-file api/template.yaml --region us-east-1
 - API: typecheck, lint, build with SAM, then deploy its own stack
 - Infra: each branch deploys its own CloudFormation stack. The custom domain and apex redirect exist only on `main`, basic auth only on `develop`
 - The ACM certificate, Route 53 records and SSM parameters are set up by hand, outside the template
-- Web: lint, build, upload to S3, then invalidate the CloudFront cache
+- Web: build the resume, lint, build, upload to S3, then invalidate the CloudFront cache
 
 ## License
 

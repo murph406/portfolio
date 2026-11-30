@@ -27,6 +27,16 @@
 
 Reference: `web/src/components/sections/Hero/`.
 
+### Shared styles within a section
+
+When a section is split into parts, each part gets its own folder inside the section's folder.
+
+- Styles the parts share live in the section's own `<Name>.module.css`, not in global styles. A part with nothing of its own imports that file and has no module.
+- Wrap the shared classes in `@layer <name>`, so a part's own styles win whatever order the files load in.
+- To customize a shared class, add a module to the part and start the rule with `composes: <class> from "../<Name>.module.css"`.
+
+Reference: `web/src/components/sections/Resume/`.
+
 ## Responsive
 
 - Mobile-first: base styles are the phone layout, and `min-width` queries add to it.
