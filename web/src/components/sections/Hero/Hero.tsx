@@ -25,7 +25,7 @@ export default function Hero() {
             I build it, ship it, and keep it <em>running</em>.
           </h2>
           <Button className={s.download} href="/resume.docx" download={downloadName}>
-            Download resume
+            Download Resume
           </Button>
         </div>
       </div>

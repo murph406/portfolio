@@ -1,0 +1,75 @@
+/* Layered, so a passed className wins whatever order the files load in */
+@layer button {
+  .button {
+    display: inline-block;
+    padding: var(--unit) var(--space-lg);
+    border: 0;
+    border-radius: var(--radius);
+    /* Resting shadow, so the hover lift grows from something instead of appearing */
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--button-shadow, var(--shadow)) 85%, transparent);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  /* Only where a pointer can hover, so the lift doesn't stick after a tap */
+  @media (hover: hover) {
+    .button:hover:not(:disabled) {
+      box-shadow: 0 4px 12px var(--button-shadow, var(--shadow));
+    }
+  }
+
+  /* Press in and out; :active needs no state or handlers. After :hover, so it wins */
+  .button:active:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .button {
+      transition:
+        scale var(--transition),
+        translate var(--transition),
+        box-shadow var(--transition),
+        opacity var(--transition);
+    }
+
+    @media (hover: hover) {
+      .button:hover:not(:disabled) {
+        translate: 0 -1px;
+      }
+    }
+
+    .button:active:not(:disabled) {
+      scale: 0.985;
+    }
+  }
+
+  .button:focus-visible {
+    outline-width: 2px;
+    outline-style: solid;
+    outline-offset: 2px;
+  }
+
+  .button:disabled {
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .primary {
+    background-color: var(--primary);
+    color: var(--on-primary);
+    outline-color: var(--primary);
+  }
+
+  /* For use on a --primary fill */
+  .onPrimary {
+    /* A white button on a green fill needs much less shadow to read as lifted */
+    --button-shadow: color-mix(in srgb, var(--shadow) 50%, transparent);
+
+    background-color: var(--on-primary);
+    color: var(--primary);
+    outline-color: var(--on-primary);
+  }
+}

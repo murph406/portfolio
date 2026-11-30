@@ -33,6 +33,9 @@
   --primary-surface-2: light-dark(hsl(from var(--primary) h s 66%), hsl(from var(--primary) h s 29%));
   --primary-surface-3: light-dark(hsl(from var(--primary) h s 85%), hsl(from var(--primary) h s 15%));
 
+  /* Drop shadow under lifted elements; stronger in dark, where it's harder to see */
+  --shadow: light-dark(hsl(from var(--primary) h 30% 10% / 20%), hsl(from var(--primary) h 30% 2% / 50%));
+
   /* Glass: translucent, for use over a backdrop blur */
   --glass-bg: light-dark(hsl(from var(--primary) h 20% 99% / 60%), hsl(from var(--primary) h 5% 9% / 55%));
   --glass-sheen: light-dark(hsl(from var(--primary) h 20% 100% / 70%), hsl(from var(--primary) h 20% 85% / 8%));
