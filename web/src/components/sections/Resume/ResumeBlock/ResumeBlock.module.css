@@ -18,6 +18,7 @@
   margin: 0;
   color: var(--text-2);
   font-size: 1.125rem;
+  text-transform: capitalize;
 }
 
 /* The heading moves to a left column, with the content beside it */

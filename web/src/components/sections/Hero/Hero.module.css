@@ -44,6 +44,7 @@
 .role {
   margin-top: var(--space-sm);
   color: var(--on-primary-2);
+  text-transform: capitalize;
 }
 
 /* Type treatment from substack.com's hero: tight, balanced, with a serif italic highlight */
