@@ -11,6 +11,9 @@
     "api:build": "npm --prefix api run build",
     "api:lint": "npm --prefix api run lint",
     "api:typecheck": "npm --prefix api run typecheck",
-    "api:docs": "npm --prefix api run docs"
+    "api:docs": "npm --prefix api run docs",
+    "resume:build": "npm --prefix resume run build",
+    "resume:lint": "npm --prefix resume run lint",
+    "resume:typecheck": "npm --prefix resume run typecheck"
   }
 }
