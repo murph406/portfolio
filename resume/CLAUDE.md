@@ -16,20 +16,21 @@ history files         ├─► factory ─► tailored resume (.md, fixed templ
 job posting           ┘
 ```
 
-- Gold-standard resume: my best general resume. Sets voice, format, length and the default selection of content
+- Gold-standard resume: my best general resume. Sets voice, format, length and the default selection of content. The original `.docx` is in `private/`; its content is committed as `gold-resume.md`, and its shape and formatting are in `SCHEMA.md`
 - History files: one Markdown file per role, project or experience, in full detail. The source of truth the factory selects and sharpens from
 - Job posting: pasted text, saved alongside the output
 - Output: Markdown in the exact shape my pre-made resume template expects. The AI only fills content, not layout or styling
 
 ## Privacy
 
-- Everything personal lives in `resume/private/` (gitignored): gold resume, history files, saved postings, generated resumes and cover letters. Never commit any of it
-- Only the tool itself (schema, prompt, renderer) is committed. No real career data in code, examples or fixtures outside `private/`
+- Everything personal lives in `resume/private/` (gitignored): gold resume `.docx`, history files, saved postings, generated resumes and cover letters. Never commit any of it
+- One exception: `resume/gold-resume.md` is committed, without the phone number
+- Otherwise only the tool itself (schema, prompt, renderer) is committed. No real career data in code, examples or fixtures
 - History files describe my own work at resume and interview level: no internal systems, client data or anything confidential
 
 ## Design Intent
 
-- A Zod schema defines the resume shape (summary, skills groups, roles with bullets, projects, education)
+- A Zod schema defines the resume shape (summary, skills groups, roles with bullets, projects, education). Until it exists, `SCHEMA.md` is the home of the shape
 - The same schema, converted to JSON Schema, is the model's structured output format
 - The response is parsed with Zod before anything is written. A failed parse is an error, not a retry loop
 - The parsed object is rendered to Markdown in the template's format
@@ -55,5 +56,5 @@ Undecided. Ask before settling any of these.
 - TODO: history file shape (a heading per entry as the `sourceId`, or frontmatter)
 - TODO: model, API and per-run token limit
 - TODO: whether the gold resume also becomes the data the site renders (see `content/CLAUDE.md`)
-- TODO: where the resume template lives and its exact format
+- TODO: where the resume template lives and how it is rendered (the format is in `SCHEMA.md`)
 - TODO: language, tooling, folder layout and commands
