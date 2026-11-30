@@ -6,9 +6,9 @@
 
 ## What Exists
 
-- `npm run resume:build [path/to/resume.yaml]` reads the YAML (default `resume.yaml`), checks it with Zod and writes `web/public/resume.docx`
-- Every build overwrites that file, including one from another path. It is gitignored; never commit it
-- The web pipeline typechecks, lints and builds the `.docx` from `resume.yaml` before the web build, and the site serves it. After editing `resume.yaml`, commit only the YAML
+- `npm run resume:build [path/to/resume.yaml]` reads the YAML (default `resume.yaml`), checks it with Zod and writes `web/public/resume.docx` and `web/src/generated/resume.json`
+- Every build overwrites both files, including a build from another path. They are gitignored; never commit them
+- The web pipeline typechecks, lints and builds both from `resume.yaml` before the web build. The site serves the `.docx`; nothing imports the JSON yet. After editing `resume.yaml`, commit only the YAML
 - TypeScript run directly by Node, with `docx`, `yaml` and `zod`, in `src/`. Check with `npm run resume:typecheck` and `npm run resume:lint`
 
 The rest of this file describes the planned factory.
@@ -32,8 +32,8 @@ job posting           ┘
 
 ## Privacy
 
-- `resume.yaml` and `web/public/resume.docx` are public, email included
-- No phone number anywhere: not in the YAML, the `.docx` or the schema
+- `resume.yaml`, `web/public/resume.docx` and `web/src/generated/resume.json` are public, email included
+- No phone number anywhere: not in the YAML, the `.docx`, the JSON or the schema
 - No real career data in code, examples or fixtures
 - History files, saved postings, tailored resumes and cover letters have no home yet (see Open TODOs). Don't create or commit any until one is decided
 - History files describe my own work at resume and interview level: no internal systems, client data or anything confidential

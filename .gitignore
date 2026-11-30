@@ -4,3 +4,4 @@ dist
 .DS_Store
 .vscode/
 /web/public/resume.docx
+/web/src/generated/

@@ -9,7 +9,9 @@ import { renderDocx } from './render.ts'
 import { resumeSchema } from './schema.ts'
 
 const resumeDir = path.resolve(import.meta.dirname, '..')
-const outputDir = path.resolve(resumeDir, '..', 'web', 'public')
+const webDir = path.resolve(resumeDir, '..', 'web')
+const docxPath = path.join(webDir, 'public', 'resume.docx')
+const jsonPath = path.join(webDir, 'src', 'generated', 'resume.json')
 const resumeFileName = 'resume.yaml'
 
 // npm runs scripts from resume/. Through the root resume:build script, a relative path argument is from the repo root
@@ -28,10 +30,13 @@ const main = async () => {
   const data: unknown = parse(await readFile(inputPath, 'utf8'), { schema: 'failsafe' })
   const resume = check(resumeSchema, data, inputPath)
 
-  await mkdir(outputDir, { recursive: true })
-  const docxPath = path.join(outputDir, 'resume.docx')
+  await mkdir(path.dirname(docxPath), { recursive: true })
   await writeFile(docxPath, await renderDocx(resume))
   console.log(`Wrote ${docxPath}`)
+
+  await mkdir(path.dirname(jsonPath), { recursive: true })
+  await writeFile(jsonPath, `${JSON.stringify(resume, null, 2)}\n`)
+  console.log(`Wrote ${jsonPath}`)
 }
 
 main().catch((error: unknown) => {
