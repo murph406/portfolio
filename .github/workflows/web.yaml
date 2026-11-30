@@ -32,6 +32,9 @@ jobs:
       - name: Install resume dependencies
         run: npm --prefix resume ci
 
+      - name: Build resume
+        run: npm run resume:build
+
       - name: Lint
         run: npm run web:lint
 
@@ -40,9 +43,6 @@ jobs:
 
       - name: Lint resume
         run: npm run resume:lint
-
-      - name: Build resume
-        run: npm run resume:build
 
       - name: Build
         run: npm run web:build
