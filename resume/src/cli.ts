@@ -1,14 +1,16 @@
 // Usage: npm run resume:build [path/to/resume.md]
-import { readFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { z } from 'zod'
 
 import { parseResume } from './parse.ts'
+import { renderDocx } from './render.ts'
 import { contactSchema, resumeSchema } from './schema.ts'
 
 const resumeDir = path.resolve(import.meta.dirname, '..')
 const contactPath = path.join(resumeDir, 'private', 'contact.json')
+const outputDir = path.join(resumeDir, 'private', 'output')
 
 // npm runs scripts from resume/. Through the root resume:build script, a relative path argument is from the repo root
 const inputPath = process.argv[2]
@@ -38,12 +40,10 @@ const main = async () => {
   const contact = await readContact()
   const resume = check(resumeSchema, { ...parsed, header: { ...parsed.header, ...contact } }, inputPath)
 
-  const bulletCount = [...resume.experience, ...resume.projects].flatMap((entry) => entry.bullets).length
-  console.log(
-    `Valid: ${resume.skills.length} skill groups, ${resume.experience.length} experience, ` +
-    `${resume.projects.length} projects, ${bulletCount} bullets, ${resume.volunteer.length} volunteer, ` +
-    `${resume.education.length} education`
-  )
+  await mkdir(outputDir, { recursive: true })
+  const docxPath = path.join(outputDir, `${path.parse(inputPath).name}.docx`)
+  await writeFile(docxPath, await renderDocx(resume))
+  console.log(`Wrote ${docxPath}`)
 }
 
 main().catch((error: unknown) => {

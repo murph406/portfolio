@@ -1,0 +1,133 @@
+// Builds the .docx from the format rules in ../SCHEMA.md.
+// Units: font sizes are half-points; spacing, indents and page sizes are twips (1440 per inch)
+import { AlignmentType, BorderStyle, Document, LevelFormat, Packer, Paragraph, TextRun } from 'docx'
+import type { IParagraphOptions } from 'docx'
+
+import type { Resume } from './schema.ts'
+
+const FONT = 'Calibri'
+const BLACK = '000000'
+const DARK = '222222'
+const GRAY = '555555'
+const GREEN = '1d7a4e'
+
+const SIZE = { name: 40, contact: 18, heading: 22, large: 22, body: 20 }
+
+const BULLETS = 'bullets'
+const SEPARATOR = '  |  '
+
+const run = (text: string, color = BLACK, size = SIZE.body, bold = false) =>
+  new TextRun({ text, color, size, bold })
+
+const paragraph = (before: number, after: number, children: TextRun[], options: IParagraphOptions = {}) =>
+  new Paragraph({ ...options, spacing: { before, after }, children })
+
+const heading = (title: string) =>
+  paragraph(320, 80, [run(title, GREEN, SIZE.heading, true)], {
+    border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: GREEN, space: 0 } }
+  })
+
+const bulletList = (bullets: { text: string }[]) =>
+  bullets.map((bullet, index) =>
+    paragraph(index === 0 ? 40 : 0, index === bullets.length - 1 ? 40 : 0, [run(bullet.text, DARK)], {
+      numbering: { reference: BULLETS, level: 0 }
+    })
+  )
+
+const dates = ({ startDate, endDate }: { startDate: string, endDate: string }) => `${startDate} – ${endDate}`
+
+const body = ({ header, summary, skills, experience, projects, volunteer, education }: Resume) => [
+  paragraph(0, 40, [run(header.name, DARK, SIZE.name, true)]),
+  paragraph(0, 20, [run(
+    [header.location, header.phone, header.email, header.website].filter(Boolean).join(SEPARATOR),
+    GRAY,
+    SIZE.contact
+  )]),
+
+  heading('SUMMARY'),
+  paragraph(0, 0, [run(summary)]),
+
+  heading('TECHNICAL SKILLS'),
+  ...skills.map(({ label, items }, index) =>
+    paragraph(index === 0 ? 80 : 40, 40, [
+      run(`${label}:  `, DARK, SIZE.body, true),
+      run(items.join(', '), DARK)
+    ])
+  ),
+
+  heading('EXPERIENCE'),
+  ...experience.flatMap((job) => [
+    paragraph(200, 40, [
+      run(job.title, BLACK, SIZE.body, true),
+      run(SEPARATOR + job.company + SEPARATOR + dates(job), GRAY)
+    ]),
+    ...bulletList(job.bullets)
+  ]),
+
+  heading('PROJECTS'),
+  ...projects.flatMap((project) => [
+    paragraph(200, 40, [
+      run(project.name, DARK, SIZE.large, true),
+      run(SEPARATOR + project.descriptor + SEPARATOR + dates(project), GRAY)
+    ]),
+    ...bulletList(project.bullets)
+  ]),
+
+  heading('VOLUNTEER'),
+  ...volunteer.map(({ organization, role, description }) =>
+    paragraph(80, 0, [
+      run(organization, BLACK, SIZE.body, true),
+      run(` | ${role} — ${description}`)
+    ])
+  ),
+
+  heading('EDUCATION'),
+  ...education.map((entry) =>
+    paragraph(80, 0, [
+      run(entry.school, DARK, SIZE.large, true),
+      run(SEPARATOR + entry.degree + SEPARATOR + dates(entry), GRAY)
+    ])
+  )
+]
+
+export const renderDocx = (resume: Resume): Promise<Buffer> => {
+  const document = new Document({
+    title: `${resume.header.name} Resume`,
+    creator: resume.header.name,
+    lastModifiedBy: resume.header.name,
+    styles: {
+      default: {
+        document: {
+          run: { font: FONT, size: SIZE.body },
+          paragraph: { spacing: { line: 240, lineRule: 'auto' } }
+        }
+      }
+    },
+    numbering: {
+      config: [{
+        reference: BULLETS,
+        levels: [{
+          level: 0,
+          format: LevelFormat.BULLET,
+          text: '●',
+          alignment: AlignmentType.LEFT,
+          style: {
+            paragraph: { indent: { left: 720, hanging: 360 } },
+            run: { font: FONT, size: SIZE.body, color: DARK }
+          }
+        }]
+      }]
+    },
+    sections: [{
+      properties: {
+        page: {
+          size: { width: 12240, height: 15840 },
+          margin: { top: 1080, bottom: 1080, left: 1260, right: 1260, header: 708, footer: 708 }
+        }
+      },
+      children: body(resume)
+    }]
+  })
+
+  return Packer.toBuffer(document)
+}
