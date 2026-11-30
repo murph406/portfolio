@@ -54,7 +54,7 @@ Part first, then what it is. The same part word is used in folders, scripts, wor
 - **CI/CD:** GitHub Actions. `deploy-all.yaml` holds the triggers and calls the others for changed parts in the order api, infra, web. `api.yaml` typechecks, lints, builds and deploys the API stack. `web.yaml` builds `resume.docx` and `resume.json`, lints the web app, typechecks and lints the resume tool, builds the web app, uploads the main and maintenance builds to their S3 buckets and invalidates CloudFront; `infra.yaml` creates the SAM CLI bucket if missing, reads the API ID from the API stack's output, then packages and deploys the stack. `site-maintenance.yaml` is run by hand to turn a stage's maintenance page on or off (see `infra/CLAUDE.md`)
 - **CI AWS auth:** access keys in GitHub secrets (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`). This is my chosen standard for now; OIDC may replace it later, so don't switch without asking
 - **Testing:** TODO: unit test framework, e2e, coverage expectations
-- **Lint/format:** ESLint (web, api), `sam validate --lint` (infra, api)
+- **Lint/format:** ESLint (web, api, resume), `sam validate --lint` (infra, api)
 
 ## Environments & Secrets
 

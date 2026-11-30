@@ -48,7 +48,7 @@ Logical IDs follow the naming rules in `/CLAUDE.md`.
 
 ## Pipeline
 
-`/.github/workflows/deploy-all.yaml` runs on pushes to `develop` or `main`. In order, it calls `api.yaml` when `api/**`, the root `package.json` or `api.yaml` changed; `infra.yaml` when `infra/**` or `infra.yaml` changed; and `web.yaml` when `web/**`, the root `package.json` or `web.yaml` changed. A failure stops the parts after it. A manual run deploys all three.
+`/.github/workflows/deploy-all.yaml` runs on pushes to `develop` or `main`. In order, it calls `api.yaml` when `api/**`, the root `package.json` or `api.yaml` changed; `infra.yaml` when `infra/**` or `infra.yaml` changed; and `web.yaml` when `web/**`, `resume/**`, the root `package.json` or `web.yaml` changed. A failure stops the parts after it. A manual run deploys all three.
 
 `infra.yaml`:
 

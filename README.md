@@ -71,6 +71,8 @@ To send requests from [Bruno](https://www.usebruno.com) instead, open the `api/b
 | Command                         | What it does                          |
 | ------------------------------- | ------------------------------------- |
 | `npm run resume:build`          | Build the `.docx` and site data       |
+| `npm run resume:typecheck`      | Typecheck the resume tool             |
+| `npm run resume:lint`           | Lint the resume tool                  |
 | `npm run web:start:main`        | Run the site locally                  |
 | `npm run web:start:maintenance` | Run the maintenance page locally      |
 | `npm run web:build`             | Typecheck and build both targets      |
@@ -96,7 +98,7 @@ sam validate --lint --template-file api/template.yaml --region us-east-1
 - API: typecheck, lint, build with SAM, then deploy its own stack
 - Infra: each branch deploys its own CloudFormation stack. The custom domain and apex redirect exist only on `main`, basic auth only on `develop`
 - The ACM certificate, Route 53 records and SSM parameters are set up by hand, outside the template
-- Web: build the resume, lint, build, upload to S3, then invalidate the CloudFront cache
+- Web: build the resume, lint the web app, typecheck and lint the resume tool, build, upload to S3, then invalidate the CloudFront cache
 
 ## License
 

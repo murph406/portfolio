@@ -15,7 +15,7 @@ CloudFront (`/api/v1*`) → API Gateway → Lambda → `use()` (middleware) → 
 - `src/lib/response/`: response helpers (`ok`, `badRequest`, ...) and the `ApiResponse<T>` envelope
 - `src/lib/vars/`: values read from the environment
 - `openapi/openapi.yaml`: hand-written API docs, shown by `docs/index.html` (local only, never deployed)
-- `bruno/`: Bruno request collection in OpenCollection YAML (`opencollection.yml`, one `.yml` file per request). Environments are in `bruno/environments/`: `local` (port 8000), `main` (`www.ryanmurphy.dev`) and `develop` (no `baseUrl` yet). These files are committed, so never put a secret or develop's basic auth login in them
+- `bruno/`: Bruno request collection in OpenCollection YAML (`opencollection.yml`, one `.yml` file per request). Environments are in `bruno/environments/`: `local` (port 8000), `main` (`www.ryanmurphy.dev`) and `develop` (its cloudfront.net URL; basic auth isn't set up in Bruno). These files are committed, so never put a secret or develop's basic auth login in them
 - `samconfig.toml`: local build and `start-api` settings
 
 ## Conventions
@@ -74,4 +74,4 @@ Undecided or not built. Ask before settling any of these.
 - TODO: logging format, alarms and tracing
 - TODO: usage plans
 - TODO: `api/PATTERNS.md`
-- TODO: `develop` environment in Bruno (`baseUrl`, and how to pass basic auth without committing it)
+- TODO: how to pass develop's basic auth in Bruno without committing it

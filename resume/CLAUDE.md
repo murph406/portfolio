@@ -16,7 +16,7 @@ These apply to `resume.yaml`, today's source of career facts.
 
 - `npm run resume:build [path/to/resume.yaml]` reads the YAML (default `resume.yaml`), checks it with Zod and writes `web/public/resume.docx` and `web/src/generated/resume.json`
 - Every build overwrites both files, including a build from another path. They are gitignored; never commit them
-- The web pipeline builds both from `resume.yaml` before linting and building the web app, and typechecks and lints this tool. The site serves the `.docx` and renders from the JSON: the home page's resume blocks, the Hero, the name in page titles and the logo initials. A change to the shape in `src/schema.ts` can break the web build. After editing `resume.yaml`, commit only the YAML
+- The web pipeline builds both from `resume.yaml` before linting and building the web app, and typechecks and lints this tool. The site serves the `.docx` and renders from the JSON: the home page's resume blocks, the Hero, the footer, the name in page titles and the logo initials. A change to the shape in `src/schema.ts` can break the web build. After editing `resume.yaml`, commit only the YAML
 - TypeScript run directly by Node, with `docx`, `yaml` and `zod`, in `src/`. Check with `npm run resume:typecheck` and `npm run resume:lint`
 
 The rest of this file describes the planned factory.
@@ -48,7 +48,7 @@ job posting           ┘
 
 ## Design Intent
 
-- The Zod schema in `src/schema.ts` defines the resume shape (summary, skills groups, roles with bullets, projects, education); `SCHEMA.md` describes it
+- The Zod schema in `src/schema.ts` defines the resume shape (header, summary, skills groups, roles with bullets, projects, volunteer, education); `SCHEMA.md` describes it
 - The same schema, converted to JSON Schema, is the model's structured output format
 - The response is parsed with Zod before anything is written. A failed parse is an error, not a retry loop
 - The parsed object is written as YAML for me to proofread, then built like `resume.yaml`

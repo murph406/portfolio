@@ -3,7 +3,7 @@
 ## Components
 
 - `entries/<target>/` holds what boots one build: `index.tsx`, plus `router.ts` if it routes. Pages and everything else stay shared in `src/`.
-- `components/elements/` holds the bare control (`Radio`, `Checkbox`, `TextInput`, `TextArea`, `Select`).
+- `components/elements/` holds single building blocks: bare controls (`Radio`, `Checkbox`, `TextInput`, `TextArea`, `Select`), `Button`, content blocks (`Table`, `List`, `CodeBlock`, `Blockquote`) and `Logo`.
 - If a component in `elements/` or `composites/` covers an element, use it instead of the raw tag (`Button`, not `<button>`). If it can't do what's needed, ask before extending it.
 - `Button` owns the button look. Pick its look with `variant`: `primary` (green, the default) or `on-primary` (white, only on a `--primary` fill), each with an `-outline` form (no fill) for a secondary action. A passed `className` wins over its styles; use it for placement and one-off changes. With an `href` it renders a link.
 - `Radio` and `Checkbox` take `className` and the `primary` and `on-primary` variants, like `Button`; they have no outline forms. `RadioField` and `CheckboxField` are for page surfaces only: their labels use `--text-1`.
@@ -17,6 +17,7 @@
 - `CodeBlock` shows a block of code passed as children; long lines scroll. Inline code stays a plain `<code>`.
 - `Blockquote` takes the quoted content as children and an optional `source`.
 - `components/composites/<Control>Field` holds one control with its label (`RadioField`, `CheckboxField`, `TextInputField`, `TextAreaField`, `SelectField`). `composites/Field` is the label and footer the text and select fields share; use it for a new field of that kind.
+- `composites/LogoField` is the `Logo` with its "portfolio" caption, used by the header, footer and maintenance page.
 - `components/layouts/<Name>` holds a route layout that renders its page through `<Outlet />`.
 - `components/sections/<Name>` holds a block of a page or layout (`Header`, `Hero`, `Footer`).
 - `pages/<Name>` holds a route's page, and `hooks/<useName>` holds a shared hook.

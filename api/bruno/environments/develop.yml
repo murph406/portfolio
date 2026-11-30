@@ -1,4 +1,5 @@
 name: develop
-value: https://d3v121rmjekm48.cloudfront.net
-description: "The testing environment"
-
+variables:
+  - name: baseUrl
+    value: https://d3v121rmjekm48.cloudfront.net
+    description: "The testing environment"
