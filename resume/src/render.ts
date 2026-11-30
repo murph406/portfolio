@@ -39,7 +39,7 @@ const dates = ({ startDate, endDate }: { startDate: string, endDate: string }) =
 const body = ({ header, summary, skills, experience, projects, volunteer, education }: Resume) => [
   paragraph(0, 40, [run(header.name, DARK, SIZE.name, true)]),
   paragraph(0, 20, [run(
-    [header.location, header.phone, header.email, header.website].filter(Boolean).join(SEPARATOR),
+    [header.location, header.email, header.website].join(SEPARATOR),
     GRAY,
     SIZE.contact
   )]),

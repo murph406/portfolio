@@ -7,7 +7,7 @@ This file is the home of the shape until a Zod schema exists. Values here are pl
 
 ```
 Resume
-  header:     { name, location, phone?, email, website }
+  header:     { name, location, email, website }
   summary:    string
   skills:     [{ label, items: string[] }]
   experience: [{ title, company, startDate, endDate, bullets: Bullet[] }]
@@ -28,8 +28,7 @@ heading marker). Parentheses in skill items must be matched, and no line may be 
 | Field | Type | Constraints | Zod |
 |---|---|---|---|
 | `header.name`, `header.location` | string | | `z.string().trim().min(1)` (`text` below) |
-| `header.phone` | string, optional | from the contact file | `text.optional()` |
-| `header.email` | string | email address, from the contact file | `z.email()` |
+| `header.email` | string | email address | `z.email()` |
 | `header.website` | string | host name, no protocol (`www.example.com`) | `text` |
 | `summary` | string | one paragraph, no line breaks | `text.max(n)` |
 | `skills[].label` | string | no trailing colon | `text` |
@@ -42,15 +41,6 @@ heading marker). Parentheses in skill items must be matched, and no line may be 
 | `endDate` | string | `YYYY`, `Mon YYYY` or `Present` | `z.string().regex(...)` |
 | `bullets[].text` | string | one sentence, ends with a period | `text.max(n)` |
 | `bullets[].sourceId` | string, optional | will be required once history files have a shape | `text.optional()` |
-
-### Contact file
-
-`email` and `phone` are never written in the Markdown. They live in the gitignored `resume/private/contact.json` and
-are added to the header when the resume is generated. The Markdown contact line is `{location}␣␣|␣␣{website}`.
-
-```json
-{ "email": "name@example.com", "phone": "555-555-5555" }
-```
 
 ## Length limits
 
@@ -111,14 +101,12 @@ Spacing is before / after the paragraph.
 
 | Line | Pattern |
 |---|---|
-| Contact (generated document) | `{location}␣␣\|␣␣{phone}␣␣\|␣␣{email}␣␣\|␣␣{website}` |
+| Contact | `{location}␣␣\|␣␣{email}␣␣\|␣␣{website}` |
 | Skill | `{label}:␣␣{items joined by ", "}` |
 | Job | `{title}␣␣\|␣␣{company}␣␣\|␣␣{startDate} – {endDate}` |
 | Project | `{name}␣␣\|␣␣{descriptor}␣␣\|␣␣{startDate} – {endDate}` |
 | Volunteer | `{organization} \| {role} — {description}` |
 | Education | `{school}␣␣\|␣␣{degree}␣␣\|␣␣{startDate} – {endDate}` |
-
-Without a phone number, the contact line drops that part and its separator.
 
 ## Differences from the original document
 

@@ -1,6 +1,6 @@
 # Ryan Murphy
 
-Seattle, WA  |  www.ryanmurphy.dev
+Seattle, WA  |  ryanmurphy125@gmail.com  |  www.ryanmurphy.dev
 
 ## SUMMARY
 

@@ -29,8 +29,7 @@ Methodology follows [*Job Hunting in the Age of AI* (Jerome Hardaway, master.dev
 /api/                   API Gateway + Lambda (no VPC), own stack       (see api/CLAUDE.md)
 /infra/                 CloudFormation stacks                          (see infra/CLAUDE.md)
 /content/               Career source of truth                         (see content/CLAUDE.md)
-/resume/                Local resume factory (planned, not built)     (see resume/CLAUDE.md)
-/resume/private/        gitignored: gold resume, history files, postings, output
+/resume/                Markdown → .docx; tailoring factory planned   (see resume/CLAUDE.md)
 /shared/                Shared types / API contracts                   (not created)
 /plans/                 Feature plans, local only (gitignored)
 /.github/workflows/     deploy-all.yaml, one per part, site-maintenance.yaml
@@ -51,7 +50,7 @@ Part first, then what it is. The same part word is used in folders, scripts, wor
 - **Web:** TypeScript, React, Vite SPA. react-router, CSS Modules (see web/CLAUDE.md)
 - **API:** API Gateway + Lambda, TypeScript on Node 24, bundled with esbuild by SAM, one Lambda per route. Only the health check (`GET /api/v1`) so far. Deployed as its own stack and served by the site's CloudFront distribution at `/api/v1*`. Docs are OpenAPI + Swagger UI, served locally and never deployed. Requests are tried with the Bruno collection in `api/bruno/`
 - **Infra:** AWS CloudFormation, CloudFront + S3 for static hosting
-- **Resume (planned):** local CLI that drafts a tailored resume for one job posting, with Zod-checked model output. Not built; tooling undecided (see `resume/CLAUDE.md`)
+- **Resume:** local TypeScript CLI that builds `web/public/resume.docx` from `resume/gold-resume.md`, checked with Zod. Tailoring a draft to a job posting with a model is planned, not built (see `resume/CLAUDE.md`)
 - **Monorepo:** npm, no workspaces; root scripts call each package with `npm --prefix`
 - **CI/CD:** GitHub Actions. `deploy-all.yaml` holds the triggers and calls the others for changed parts in the order api, infra, web. `api.yaml` typechecks, lints, builds and deploys the API stack. `web.yaml` lints, builds, uploads the main and maintenance builds to their S3 buckets and invalidates CloudFront; `infra.yaml` creates the SAM CLI bucket if missing, reads the API ID from the API stack's output, then packages and deploys the stack. `site-maintenance.yaml` is run by hand to turn a stage's maintenance page on or off (see `infra/CLAUDE.md`)
 - **CI AWS auth:** access keys in GitHub secrets (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`). This is my chosen standard for now; OIDC may replace it later, so don't switch without asking
@@ -85,7 +84,7 @@ Part first, then what it is. The same part word is used in folders, scripts, wor
 
 ## Core Principles
 
-- **Sharpen, never invent.** AI improves what is true; it never fabricates experience, metrics, titles, dates or skills. Any career claim must trace back to `/content`; in resume factory output, to the history files in `resume/private/`. If a fact is missing, ask. Do not fill the gap.
+- **Sharpen, never invent.** AI improves what is true; it never fabricates experience, metrics, titles, dates or skills. Any career claim must trace back to `/content`; in resume factory output, to the history files (location undecided). If a fact is missing, ask. Do not fill the gap.
 - **Ask before acting outside the code.** Proposing is free; deploying, deleting and spending money are not (see Guardrails).
 - **Small, reviewable changes.** One concern per change. Explain the why, not just the what.
 - **Types end to end.** Shared contracts between web and API; no `any` without a comment explaining why.
@@ -112,14 +111,14 @@ Claude must **never** do the following without explicit approval in chat:
 - Run `aws` CLI commands. Default is not to run them at all; if I ask for one, it must be read-only (`describe`, `list`, `get`) and must not reveal secret values. Never a command that writes, changes or deletes anything. `settings.json` currently blocks every `aws` command, so I run read-only ones myself
 - Touch DNS, certificates, IAM or billing
 - Push directly to `main`
-- Commit secrets, `.env` files, or anything from `/resume/private`
+- Commit secrets or `.env` files, or put my phone number anywhere in the repo
 - Fabricate or "enhance" career data (see Core Principles)
 - Create, edit or install any agent or subagent definition, or any agent rule (see Claude Assets)
 
 Enforcement (CLAUDE.md is guidance; these are the hard limits):
 
 - `.claude/settings.json` denies all `aws` Bash commands
-- TODO: hooks (e.g. lint/format after edit, block writes to `/resume/private`, secret scan)
+- TODO: hooks (e.g. lint/format after edit, secret scan)
 
 ## Response Style
 
@@ -144,7 +143,7 @@ Enforcement (CLAUDE.md is guidance; these are the hard limits):
 > Exact commands Claude should run, from the root. Add more as tooling is chosen.
 
 - Install (web): `npm --prefix web install`
-- Dev (web): `npm run web:start:main` or `npm run web:start:maintenance`
+- Dev (web): `npm run web:start:main` (builds the resume first, so it needs the resume install) or `npm run web:start:maintenance`
 - Build (web): `npm run web:build` (typechecks, then builds `web/dist/main/` and `web/dist/maintenance/`)
 - Typecheck (web): `npm --prefix web run typecheck`
 - Lint (web): `npm run web:lint`
@@ -156,6 +155,10 @@ Enforcement (CLAUDE.md is guidance; these are the hard limits):
 - Build (api): `npm run api:build`
 - Typecheck (api): `npm run api:typecheck`
 - Lint (api): `npm run api:lint`, and `sam validate --lint --template-file api/template.yaml --region us-east-1`
+- Install (resume): `npm --prefix resume install`
+- Build (resume): `npm run resume:build` (writes `web/public/resume.docx`)
+- Typecheck (resume): `npm run resume:typecheck`
+- Lint (resume): `npm run resume:lint`
 - Deploy: CI only. Pushing to `develop` or `main` runs `deploy-all.yaml` (changed parts only; a manual run deploys all three). No local deploy command
 
 ## Definition of Done
@@ -164,7 +167,7 @@ A change is done only when:
 
 - [ ] Typecheck and lint pass for every affected workspace
 - [ ] Tests pass and cover new behavior, once a workspace has a test setup (none yet)
-- [ ] No secrets, `/resume/private` content, or new personal data in the diff
+- [ ] No secrets, phone number or new personal data in the diff
 - [ ] Relevant CLAUDE.md / docs updated if conventions changed
 
 ## Git Workflow

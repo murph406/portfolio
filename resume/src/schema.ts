@@ -35,16 +35,10 @@ const skill = z.strictObject({ label, items: z.array(item).min(1) }).refine(
   `skill line is over ${MAX_SKILL_LINE} characters`
 )
 
-export const contactSchema = z.strictObject({
-  email: z.email(),
-  phone: text.optional()
-})
-
 export const resumeSchema = z.strictObject({
   header: z.strictObject({
     name: text,
     location: text,
-    phone: text.optional(),
     email: z.email(),
     website
   }),

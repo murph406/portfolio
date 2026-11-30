@@ -19,7 +19,7 @@
 ## Consumers
 
 - `web`: will render the portfolio
-- Resume factory (planned, see `resume/CLAUDE.md`): its history files are private and live in `resume/private/`, not here
+- Resume factory (planned, see `resume/CLAUDE.md`): where its history files live is undecided
 - TODO: how those history files relate to `/content` (which feeds which)
 
 ## Public Only
@@ -27,7 +27,7 @@
 - Everything here is public (committed). There is no private folder
 - Don't add drafts, exports or anything sensitive
 - TODO: how to handle private content
-- TODO: decide what personal info is OK to publish elsewhere (email? location? phone: no)
+- Email and location are OK to publish (the public resume has both). Phone: no
 
 ## Temporary Exception
 

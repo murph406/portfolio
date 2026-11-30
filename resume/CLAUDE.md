@@ -1,8 +1,17 @@
 # CLAUDE.md — resume
 
-> Local tool that drafts a tailored resume (and cover letter) for one job posting.
-> **Planned, not built.** Don't write code here until asked.
+> Local resume tool. Today it builds the `.docx`; later it drafts a tailored resume (and cover letter) for one job posting.
+> **The factory (model drafting) is planned, not built.** Don't write code for it until asked.
 > Root rules in `/CLAUDE.md` apply here too.
+
+## What Exists
+
+- `npm run resume:build [path/to/resume.md]` parses the Markdown (default `gold-resume.md`), checks it with Zod and writes `web/public/resume.docx`
+- Every build overwrites that file, including one from another path. The site serves it, so commit it only when it holds the public resume
+- CI deploys the committed `.docx`; it doesn't build it. After editing `gold-resume.md`, rebuild and commit both
+- TypeScript run directly by Node, with `docx` and `zod`, in `src/`. Check with `npm run resume:typecheck` and `npm run resume:lint`
+
+The rest of this file describes the planned factory.
 
 ## Purpose
 
@@ -16,17 +25,17 @@ history files         ├─► factory ─► tailored resume (.md, fixed templ
 job posting           ┘
 ```
 
-- Gold-standard resume: my best general resume. Sets voice, format, length and the default selection of content. The original `.docx` is in `private/`; its content is committed as `gold-resume.md`, and its shape and formatting are in `SCHEMA.md`
+- Gold-standard resume: my best general resume. Sets voice, format, length and the default selection of content. Its content is `gold-resume.md`, and its shape and formatting are in `SCHEMA.md`
 - History files: one Markdown file per role, project or experience, in full detail. The source of truth the factory selects and sharpens from
 - Job posting: pasted text, saved alongside the output
 - Output: Markdown in the exact shape my pre-made resume template expects. The AI only fills content, not layout or styling
 
 ## Privacy
 
-- Everything personal lives in `resume/private/` (gitignored): gold resume `.docx`, history files, saved postings, generated resumes and cover letters. Never commit any of it
-- One exception: `resume/gold-resume.md` is committed, without the email or phone number
-- Email and phone live only in `private/contact.json` and are filled in when a resume is generated (shape in `SCHEMA.md`)
-- Otherwise only the tool itself (schema, prompt, renderer) is committed. No real career data in code, examples or fixtures
+- `gold-resume.md` and `web/public/resume.docx` are public, email included
+- No phone number anywhere: not in the Markdown, the `.docx` or the schema
+- No real career data in code, examples or fixtures
+- History files, saved postings, tailored resumes and cover letters have no home yet (see Open TODOs). Don't create or commit any until one is decided
 - History files describe my own work at resume and interview level: no internal systems, client data or anything confidential
 
 ## Design Intent
@@ -57,5 +66,4 @@ Undecided. Ask before settling any of these.
 - TODO: history file shape (a heading per entry as the `sourceId`, or frontmatter)
 - TODO: model, API and per-run token limit
 - TODO: whether the gold resume also becomes the data the site renders (see `content/CLAUDE.md`)
-- TODO: where the resume template lives and how it is rendered (the format is in `SCHEMA.md`)
-- TODO: language, tooling, folder layout and commands
+- TODO: where history files, postings and tailored output live, and whether any are committed

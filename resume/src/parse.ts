@@ -2,10 +2,6 @@
 // lengths, counts and date formats are checked by the schema
 import type { Resume } from './schema.ts'
 
-type ParsedResume = Omit<Resume, 'header'> & {
-  header: Pick<Resume['header'], 'name' | 'location' | 'website'>
-}
-
 const SECTIONS = ['SUMMARY', 'TECHNICAL SKILLS', 'EXPERIENCE', 'PROJECTS', 'VOLUNTEER', 'EDUCATION']
 
 interface Line {
@@ -53,7 +49,7 @@ const parseEntries = (lines: Line[], pattern: string) => {
   return entries
 }
 
-export const parseResume = (markdown: string): ParsedResume => {
+export const parseResume = (markdown: string): Resume => {
   const lines = markdown
     .split(/\r?\n/)
     .map((text, index) => ({ number: index + 1, text: text.trimEnd() }))
@@ -66,7 +62,7 @@ export const parseResume = (markdown: string): ParsedResume => {
   if (!nameLine || !contactLine) throw new Error('the file needs a "# name" line and a contact line')
 
   const [name] = match(nameLine, /^#\s+(.+)$/, '"# name"')
-  const [location, website] = columns(contactLine, contactLine.text, 2, '"location | website"')
+  const [location, email, website] = columns(contactLine, contactLine.text, 3, '"location | email | website"')
 
   const sections: Line[][] = []
   for (const line of body) {
@@ -87,7 +83,7 @@ export const parseResume = (markdown: string): ParsedResume => {
   if (summary.length > 1) fail(summary[1], 'the summary as a single paragraph')
 
   return {
-    header: { name, location, website },
+    header: { name, location, email, website },
     summary: summary[0]?.text ?? '',
 
     skills: skills.map((line) => {
