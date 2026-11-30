@@ -6,7 +6,7 @@ import s from "./Summary.module.css"
 
 export default function Summary() {
   return (
-    <ResumeBlock title="Summary">
+    <ResumeBlock title="About me">
       <p className={s.text}>{resume.summary}</p>
     </ResumeBlock>
   )
