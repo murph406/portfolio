@@ -147,7 +147,7 @@ Enforcement (CLAUDE.md is guidance; these are the hard limits):
 - Build (web): `npm run web:build` (typechecks, then builds `web/dist/main/` and `web/dist/maintenance/`)
 - Typecheck (web): `npm --prefix web run typecheck`
 - Lint (web): `npm run web:lint`
-- Favicons (web): `npm run web:favicons` (regenerates them from `Logo`, needs Google Chrome)
+- Favicons (web): `npm run web:favicons` (builds the resume for the initials, then regenerates them from `Logo`; needs Google Chrome)
 - Lint (infra): `sam validate --lint --template-file infra/index.yaml --region us-east-1`
 - Install (api): `npm --prefix api install`
 - Dev (api): `npm run api:start` (serves `http://localhost:8000`, needs SAM CLI and Docker; restart after template changes)

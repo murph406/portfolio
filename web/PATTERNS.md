@@ -11,7 +11,7 @@
 - `pages/<Name>` holds a route's page, and `hooks/<useName>` holds a shared hook.
 - `components/features/<Name>` holds the UI and logic for one product feature, where `sections/` holds only a block of a page or layout.
 - `shared/pages/` and `shared/modals/` hold pages and modals reused by more than one build target or route.
-- `lib/` holds framework-free helpers and utilities.
+- `lib/<Topic>/` holds framework-free helpers and utilities grouped by topic (`lib/Name/`), one helper per file, imported directly (`@lib/Name/initials`). No files sit loose in `lib/`.
 - `store/` holds shared client state. It stays empty until a real feature needs it.
 - `api/` holds the browser's calls to the backend, not the Lambda code in the root `/api/`.
 - Each component, page and hook has its own folder, with an `index.ts` that re-exports its default export.

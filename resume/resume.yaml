@@ -1,5 +1,7 @@
 header:
-  name: Ryan Murphy
+  firstName: Ryan
+  lastName: Murphy
+  title: Full stack software engineer
   location: Seattle, WA
   email: ryanmurphy125@gmail.com
   website: www.ryanmurphy.dev

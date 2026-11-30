@@ -7,7 +7,7 @@ The content is `resume.yaml` and the Zod form of these rules is `src/schema.ts`.
 
 ```
 Resume
-  header:     { name, location, email, website }
+  header:     { firstName, lastName, title, location, email, website }
   summary:    string
   skills:     [{ label, items: string[] }]
   experience: [{ title, company, startDate, endDate, bullets: Bullet[] }]
@@ -26,7 +26,8 @@ heading marker). Parentheses in skill items must be matched.
 
 | Field | Type | Constraints | Zod |
 |---|---|---|---|
-| `header.name`, `header.location` | string | | `z.string().trim().min(1)` (`text` below) |
+| `header.firstName`, `header.lastName`, `header.location` | string | | `z.string().trim().min(1)` (`text` below) |
+| `header.title` | string | headline shown on the site; not in the `.docx` | `text` |
 | `header.email` | string | email address | `z.email()` |
 | `header.website` | string | host name, no protocol (`www.example.com`) | `text` |
 | `summary` | string | one paragraph, no line breaks | `text.max(n)` |

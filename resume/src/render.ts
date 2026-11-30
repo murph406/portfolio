@@ -36,8 +36,10 @@ const bulletList = (bullets: { text: string }[]) =>
 
 const dates = ({ startDate, endDate }: { startDate: string, endDate: string }) => `${startDate} – ${endDate}`
 
+const fullName = ({ firstName, lastName }: Resume['header']) => `${firstName} ${lastName}`
+
 const body = ({ header, summary, skills, experience, projects, volunteer, education }: Resume) => [
-  paragraph(0, 40, [run(header.name, DARK, SIZE.name, true)]),
+  paragraph(0, 40, [run(fullName(header), DARK, SIZE.name, true)]),
   paragraph(0, 20, [run(
     [header.location, header.email, header.website].join(SEPARATOR),
     GRAY,
@@ -91,10 +93,11 @@ const body = ({ header, summary, skills, experience, projects, volunteer, educat
 ]
 
 export const renderDocx = (resume: Resume): Promise<Buffer> => {
+  const name = fullName(resume.header)
   const document = new Document({
-    title: `${resume.header.name} Resume`,
-    creator: resume.header.name,
-    lastModifiedBy: resume.header.name,
+    title: `${name} Resume`,
+    creator: name,
+    lastModifiedBy: name,
     styles: {
       default: {
         document: {

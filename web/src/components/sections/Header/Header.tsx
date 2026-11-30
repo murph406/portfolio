@@ -1,10 +1,9 @@
 import { useRef } from "react"
 
-import resume from "@/generated/resume.json"
-
 import LogoField from "@components/composites/LogoField"
 import useHandleNavigate from "@hooks/useHandleNavigate"
 import useScrollShrink from "@hooks/useScrollShrink"
+import fullName from "@lib/Name/fullName"
 
 import s from "./Header.module.css"
 
@@ -22,7 +21,7 @@ export default function Header() {
           type="button"
           role="link"
           className={s.homeLink}
-          aria-label={`${resume.header.name} portfolio, home`}
+          aria-label={`${fullName} portfolio, home`}
           onClick={handleNavigate("/")}>
           <LogoField />
         </button>

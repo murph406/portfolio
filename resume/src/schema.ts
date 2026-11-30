@@ -37,7 +37,9 @@ const skill = z.strictObject({ label, items: z.array(item).min(1) }).refine(
 
 export const resumeSchema = z.strictObject({
   header: z.strictObject({
-    name: text,
+    firstName: text,
+    lastName: text,
+    title: text,
     location: text,
     email: z.email(),
     website
