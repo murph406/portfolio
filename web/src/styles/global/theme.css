@@ -5,6 +5,7 @@
 :root {
   /* Foundation: change this hex to re-theme */
   --primary: #1d7a4e;
+  --red: #ed4337;
 
   /* Content drawn on a --primary fill */
   --on-primary: white;
@@ -27,6 +28,12 @@
   --text-1: light-dark(hsl(from var(--primary) h s 10%), hsl(from var(--primary) h 20% 85%));
   --text-2: light-dark(hsl(from var(--primary) h 30% 30%), hsl(from var(--primary) h 10% 75%));
   --text-3: light-dark(hsl(from var(--primary) h 25% 38%), hsl(from var(--primary) h 3% 57%));
+
+  /* Resting border of a field on a --primary fill */
+  --field-on-primary-border: light-dark(var(--surface-5), var(--on-primary-2));
+
+  /* Errors: text and field borders */
+  --red-text: light-dark(hsl(from var(--red) h 70% 40%), hsl(from var(--red) h 80% 70%));
 
   /* Primary shades */
   --primary-surface-1: light-dark(hsl(from var(--primary) h s 55%), hsl(from var(--primary) h s 42%));

@@ -36,7 +36,7 @@
 .content small,
 .content cite,
 .content caption,
-.content ::placeholder {
+.content input::placeholder {
   color: var(--text-3);
 }
 
@@ -103,8 +103,7 @@
 }
 
 .content input[type="text"],
-.content select,
-.content textarea {
+.content select {
   display: block;
   box-sizing: border-box;
   width: 100%;

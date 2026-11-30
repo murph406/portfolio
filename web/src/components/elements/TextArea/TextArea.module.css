@@ -1,0 +1,95 @@
+/* Layered, so a passed className wins whatever order the files load in */
+@layer textarea {
+  .textarea {
+    /* Override these two from a className to change how far it grows */
+    --textarea-min-rows: 1;
+    --textarea-max-rows: 15;
+    /* Padding and border, added to the row limits */
+    --textarea-frame: calc(2 * var(--space-sm) + 2 * var(--border-width));
+
+    field-sizing: content;
+    resize: none;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    /* field-sizing also fits width to the text, which stretched parents: ignore the text for width */
+    contain: inline-size;
+    /* Used only where the parent shrinks to fit its contents */
+    contain-intrinsic-inline-size: 20ch;
+    /* Set by useAutoHeight only where field-sizing is unsupported */
+    height: var(--textarea-height, auto);
+    min-height: calc(var(--textarea-min-rows) * 1lh + var(--textarea-frame));
+    max-height: calc(var(--textarea-max-rows) * 1lh + var(--textarea-frame));
+    margin: 0;
+    padding: var(--space-sm) var(--unit);
+    border-width: var(--border-width);
+    border-style: solid;
+    border-radius: var(--radius);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--textarea-shadow, var(--shadow)) 85%, transparent);
+    font: inherit;
+    line-height: 1.5;
+  }
+
+  @media (hover: hover) {
+    .textarea:hover:not(:disabled) {
+      box-shadow: 0 2px 6px var(--textarea-shadow, var(--shadow));
+    }
+  }
+
+  /* Focus is shown by the border color alone */
+  .textarea:focus-visible {
+    outline: none;
+  }
+
+  /* Forced colors overrides border colors, so focus needs an outline there */
+  @media (forced-colors: active) {
+    .textarea:focus-visible {
+      outline: 2px solid;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .textarea {
+      transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+    }
+  }
+
+  .textarea:disabled {
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .primary {
+    border-color: var(--surface-5);
+    background-color: var(--surface-1);
+    color: var(--text-1);
+  }
+
+  .primary:focus-visible {
+    border-color: var(--primary);
+  }
+
+  .primary::placeholder {
+    color: var(--text-3);
+  }
+
+  /* For use on a --primary fill */
+  .onPrimary {
+    --textarea-shadow: color-mix(in srgb, var(--shadow) 50%, transparent);
+
+    border-color: var(--field-on-primary-border);
+    background-color: transparent;
+    color: var(--on-primary);
+  }
+
+  .onPrimary:focus-visible {
+    border-color: var(--on-primary);
+  }
+
+  .onPrimary::placeholder {
+    color: color-mix(in srgb, var(--on-primary) 85%, transparent);
+  }
+}

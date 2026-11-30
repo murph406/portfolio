@@ -1,8 +1,10 @@
 import CheckboxField from "@components/composites/CheckboxField"
 import RadioField from "@components/composites/RadioField"
+import TextAreaField from "@components/composites/TextAreaField"
 import Button from "@components/elements/Button"
 import Checkbox from "@components/elements/Checkbox"
 import Radio from "@components/elements/Radio"
+import TextArea from "@components/elements/TextArea"
 import fullName from "@lib/Name/fullName"
 
 import s from "./Theme.module.css"
@@ -83,10 +85,14 @@ export default function Theme() {
                 <option>Option two</option>
               </select>
             </label>
-            <label>
-              Textarea
-              <textarea placeholder="Placeholder" />
-            </label>
+            <TextAreaField
+              label="Textarea"
+              placeholder="Type to watch it grow"
+              description="A short description"
+              maxLength={500}
+            />
+            <TextAreaField label="Textarea with error" error="Something needs fixing" />
+            <TextArea aria-label="Disabled text area" defaultValue="Disabled" disabled />
 
             <CheckboxField label="Checkbox" defaultChecked />
             <RadioField label="Radio one" name="theme-radio" value="one" defaultChecked />
@@ -110,6 +116,7 @@ export default function Theme() {
             <Radio variant="on-primary" name="theme-radio-on-primary" aria-label="On primary two" />
             <Checkbox variant="on-primary" aria-label="On primary checked" defaultChecked />
             <Checkbox variant="on-primary" aria-label="On primary unchecked" />
+            <TextArea variant="on-primary" aria-label="On primary text area" placeholder="On primary" />
           </div>
 
         </div>

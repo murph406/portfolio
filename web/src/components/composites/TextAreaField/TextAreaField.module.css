@@ -1,0 +1,37 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  color: var(--text-1);
+}
+
+/* Red at rest only, so the focus color still shows */
+.control[aria-invalid="true"]:not(:focus-visible) {
+  border-color: var(--red-text);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: 0.875rem;
+}
+
+.description,
+.error {
+  display: block;
+}
+
+.description,
+.count {
+  color: var(--text-3);
+}
+
+.error {
+  color: var(--red-text);
+}
+
+/* Stays on the right when there's no description or error */
+.count {
+  margin-inline-start: auto;
+}
