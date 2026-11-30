@@ -1,6 +1,8 @@
 import CheckboxField from "@components/composites/CheckboxField"
 import RadioField from "@components/composites/RadioField"
 import Button from "@components/elements/Button"
+import Checkbox from "@components/elements/Checkbox"
+import Radio from "@components/elements/Radio"
 import fullName from "@lib/Name/fullName"
 
 import s from "./Theme.module.css"
@@ -91,18 +93,25 @@ export default function Theme() {
             <RadioField label="Radio two" name="theme-radio" value="two" />
           </fieldset>
 
-          <h2>Button component</h2>
+          <h2>Button Component</h2>
+
           <div className={s.buttons}>
             <Button>Primary</Button>
             <Button disabled>Disabled</Button>
             <Button className={s.pill}>Class override</Button>
           </div>
+
           <div className={`${s.buttons} ${s.primaryPanel}`}>
             <Button variant="on-primary">On primary</Button>
             <Button variant="on-primary" disabled>
               Disabled
             </Button>
+            <Radio variant="on-primary" name="theme-radio-on-primary" aria-label="On primary one" defaultChecked />
+            <Radio variant="on-primary" name="theme-radio-on-primary" aria-label="On primary two" />
+            <Checkbox variant="on-primary" aria-label="On primary checked" defaultChecked />
+            <Checkbox variant="on-primary" aria-label="On primary unchecked" />
           </div>
+
         </div>
       </section>
     </>

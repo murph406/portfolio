@@ -1,8 +1,63 @@
-.radio {
-  accent-color: var(--primary);
-  cursor: pointer;
-}
+/* Layered, so a passed className wins whatever order the files load in */
+@layer radio {
+  .radio {
+    appearance: none;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--radio-shadow, var(--shadow)) 85%, transparent);
+    cursor: pointer;
+  }
 
-.radio:disabled {
-  cursor: not-allowed;
+  /* A thick ring leaves the middle showing as the dot, which survives forced colors */
+  .radio:checked {
+    border-width: 0.3125rem;
+  }
+
+  @media (hover: hover) {
+    .radio:hover:not(:disabled) {
+      box-shadow: 0 2px 6px var(--radio-shadow, var(--shadow));
+    }
+  }
+
+  .radio:focus-visible {
+    outline-width: 2px;
+    outline-style: solid;
+    outline-offset: 2px;
+  }
+
+  .radio:disabled {
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .primary {
+    border-color: var(--text-3);
+    background-color: var(--surface-1);
+    outline-color: var(--primary);
+  }
+
+  .primary:checked {
+    border-color: var(--primary);
+    background-color: var(--on-primary);
+  }
+
+  /* For use on a --primary fill */
+  .onPrimary {
+    --radio-shadow: color-mix(in srgb, var(--shadow) 50%, transparent);
+
+    border-color: var(--on-primary);
+    background-color: transparent;
+    outline-color: var(--on-primary);
+  }
+
+  .onPrimary:checked {
+    background-color: var(--primary);
+  }
 }

@@ -6,6 +6,7 @@
 - `components/elements/` holds the bare control (`Radio`, `Checkbox`).
 - If a component in `elements/` or `composites/` covers an element, use it instead of the raw tag (`Button`, not `<button>`). If it can't do what's needed, ask before extending it.
 - `Button` owns the button look. Pick its color with `variant`: `primary` (green, the default) or `on-primary` (white, only on a `--primary` fill). A passed `className` wins over its styles; use it for placement and one-off changes. With an `href` it renders a link.
+- `Radio` and `Checkbox` take the same `variant` and `className` as `Button`. `RadioField` and `CheckboxField` are for page surfaces only: their labels use `--text-1`.
 - `components/composites/<Control>Field` holds one control with its label (`RadioField`, `CheckboxField`).
 - `components/layouts/<Name>` holds a route layout that renders its page through `<Outlet />`.
 - `components/sections/<Name>` holds a block of a page or layout (`Header`, `Hero`, `Footer`).
