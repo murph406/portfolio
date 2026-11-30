@@ -1,10 +1,12 @@
 import CheckboxField from "@components/composites/CheckboxField"
 import RadioField from "@components/composites/RadioField"
+import SelectField from "@components/composites/SelectField"
 import TextAreaField from "@components/composites/TextAreaField"
 import TextInputField from "@components/composites/TextInputField"
 import Button from "@components/elements/Button"
 import Checkbox from "@components/elements/Checkbox"
 import Radio from "@components/elements/Radio"
+import Select from "@components/elements/Select"
 import TextArea from "@components/elements/TextArea"
 import TextInput from "@components/elements/TextInput"
 import fullName from "@lib/Name/fullName"
@@ -84,13 +86,16 @@ export default function Theme() {
             />
             <TextInputField label="Text input with error" type="email" error="Something needs fixing" />
             <TextInput aria-label="Disabled text input" defaultValue="Disabled" disabled />
-            <label>
-              Select
-              <select>
-                <option>Option one</option>
-                <option>Option two</option>
-              </select>
-            </label>
+            <SelectField label="Select" placeholder="Choose an option" description="A short description">
+              <option value="one">Option one</option>
+              <option value="two">Option two</option>
+            </SelectField>
+            <SelectField label="Select with error" placeholder="Choose an option" error="Something needs fixing">
+              <option value="one">Option one</option>
+            </SelectField>
+            <Select aria-label="Disabled select" disabled>
+              <option>Disabled</option>
+            </Select>
             <TextAreaField
               label="Textarea"
               placeholder="Type to watch it grow"
@@ -124,6 +129,10 @@ export default function Theme() {
             <Checkbox variant="on-primary" aria-label="On primary unchecked" />
             <TextInput variant="on-primary" aria-label="On primary text input" placeholder="On primary" />
             <TextArea variant="on-primary" aria-label="On primary text area" placeholder="On primary" />
+            <Select variant="on-primary" aria-label="On primary select">
+              <option>On primary</option>
+              <option>Another option</option>
+            </Select>
           </div>
 
         </div>

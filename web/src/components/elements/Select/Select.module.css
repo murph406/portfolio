@@ -1,0 +1,52 @@
+/* Only what a select adds; the shared look is composed from textControl */
+@layer select {
+  .select {
+    composes: control from "../../../styles/custom/textControl.module.css";
+
+    --select-chevron: 0.375rem;
+
+    appearance: none;
+    /* Room for the chevron */
+    padding-inline-end: calc(2 * var(--unit) + 2 * var(--select-chevron));
+    /* Two diagonal strokes side by side, in the text color */
+    background-image:
+      linear-gradient(45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0),
+      linear-gradient(135deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0);
+    background-position:
+      right calc(var(--unit) + var(--select-chevron)) center,
+      right var(--unit) center;
+    background-size: var(--select-chevron) var(--select-chevron);
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+
+  .select:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Forced colors drops the gradients, so bring the native arrow back */
+  @media (forced-colors: active) {
+    .select {
+      appearance: auto;
+    }
+  }
+
+  .primary {
+    composes: primary from "../../../styles/custom/textControl.module.css";
+  }
+
+  /* The empty first option is the placeholder */
+  .primary:has(option[value=""]:checked) {
+    color: var(--text-3);
+  }
+
+  .onPrimary {
+    composes: onPrimary from "../../../styles/custom/textControl.module.css";
+  }
+
+  /* The open list is on the browser's own background, not the green fill */
+  .select option {
+    background-color: var(--surface-1);
+    color: var(--text-1);
+  }
+}

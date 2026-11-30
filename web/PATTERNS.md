@@ -3,14 +3,15 @@
 ## Components
 
 - `entries/<target>/` holds what boots one build: `index.tsx`, plus `router.ts` if it routes. Pages and everything else stay shared in `src/`.
-- `components/elements/` holds the bare control (`Radio`, `Checkbox`, `TextInput`, `TextArea`).
+- `components/elements/` holds the bare control (`Radio`, `Checkbox`, `TextInput`, `TextArea`, `Select`).
 - If a component in `elements/` or `composites/` covers an element, use it instead of the raw tag (`Button`, not `<button>`). If it can't do what's needed, ask before extending it.
 - `Button` owns the button look. Pick its color with `variant`: `primary` (green, the default) or `on-primary` (white, only on a `--primary` fill). A passed `className` wins over its styles; use it for placement and one-off changes. With an `href` it renders a link.
 - `Radio` and `Checkbox` take the same `variant` and `className` as `Button`. `RadioField` and `CheckboxField` are for page surfaces only: their labels use `--text-1`.
 - `TextInput` and `TextArea` take the same `variant` and `className`, and `compose` their shared look from `styles/custom/textControl.module.css`. `TextInput` takes only text-like `type`s.
 - `TextArea` grows with its text and can't be resized by hand; set `--textarea-min-rows` / `--textarea-max-rows` from a `className` to change the limits.
-- `TextInputField` and `TextAreaField` add a label, description, error and a character count (shown with `maxLength`), for page surfaces only.
-- `components/composites/<Control>Field` holds one control with its label (`RadioField`, `CheckboxField`, `TextInputField`, `TextAreaField`). `composites/Field` is the label and footer the text fields share; use it for a new text-like field.
+- `Select` is a native `<select>` with the same shared look; pass `<option>`s as children, and `placeholder` for an unpickable first option. The browser draws the open list.
+- `TextInputField`, `TextAreaField` and `SelectField` add a label, description and error, for page surfaces only. The two text fields also count characters (shown with `maxLength`).
+- `components/composites/<Control>Field` holds one control with its label (`RadioField`, `CheckboxField`, `TextInputField`, `TextAreaField`, `SelectField`). `composites/Field` is the label and footer the text and select fields share; use it for a new field of that kind.
 - `components/layouts/<Name>` holds a route layout that renders its page through `<Outlet />`.
 - `components/sections/<Name>` holds a block of a page or layout (`Header`, `Hero`, `Footer`).
 - `pages/<Name>` holds a route's page, and `hooks/<useName>` holds a shared hook.

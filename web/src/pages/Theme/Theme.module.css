@@ -101,17 +101,6 @@
   border-radius: var(--radius);
 }
 
-.content select {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--space-sm);
-  border: 1px solid var(--surface-5);
-  border-radius: calc(var(--radius) / 2);
-  background-color: var(--surface-1);
-  color: var(--text-1);
-}
-
 .buttons {
   display: flex;
   flex-wrap: wrap;
