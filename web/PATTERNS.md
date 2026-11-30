@@ -20,6 +20,7 @@
 - `components/layouts/<Name>` holds a route layout that renders its page through `<Outlet />`.
 - `components/sections/<Name>` holds a block of a page or layout (`Header`, `Hero`, `Footer`).
 - `pages/<Name>` holds a route's page, and `hooks/<useName>` holds a shared hook.
+- Route errors render `pages/RouteError`, set as the router's `ErrorBoundary`. It and `NotFound` share `sections/StatusCard`.
 - `components/features/<Name>` holds the UI and logic for one product feature, where `sections/` holds only a block of a page or layout.
 - `shared/pages/` and `shared/modals/` hold pages and modals reused by more than one build target or route.
 - `lib/<Topic>/` holds framework-free helpers and utilities grouped by topic (`lib/Name/`), one helper per file, imported directly (`@lib/Name/initials`). No files sit loose in `lib/`.
