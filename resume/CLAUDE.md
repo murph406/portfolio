@@ -24,7 +24,8 @@ job posting           ┘
 ## Privacy
 
 - Everything personal lives in `resume/private/` (gitignored): gold resume `.docx`, history files, saved postings, generated resumes and cover letters. Never commit any of it
-- One exception: `resume/gold-resume.md` is committed, without the phone number
+- One exception: `resume/gold-resume.md` is committed, without the email or phone number
+- Email and phone live only in `private/contact.json` and are filled in when a resume is generated (shape in `SCHEMA.md`)
 - Otherwise only the tool itself (schema, prompt, renderer) is committed. No real career data in code, examples or fixtures
 - History files describe my own work at resume and interview level: no internal systems, client data or anything confidential
 

@@ -26,8 +26,8 @@ Every field is required unless marked optional. Strings are trimmed and non-empt
 | Field | Type | Constraints | Zod |
 |---|---|---|---|
 | `header.name`, `header.location` | string | | `z.string().trim().min(1)` (`text` below) |
-| `header.phone` | string, optional | left out of committed copies | `text.optional()` |
-| `header.email` | string | email address | `z.email()` |
+| `header.phone` | string, optional | from the contact file | `text.optional()` |
+| `header.email` | string | email address, from the contact file | `z.email()` |
 | `header.website` | string | host name, no protocol (`www.example.com`) | `text` |
 | `summary` | string | one paragraph, no line breaks | `text.max(n)` |
 | `skills[].label` | string | no trailing colon | `text` |
@@ -40,6 +40,15 @@ Every field is required unless marked optional. Strings are trimmed and non-empt
 | `endDate` | string | `YYYY`, `Mon YYYY` or `Present` | `z.string().regex(...)` |
 | `bullets[].text` | string | one sentence, ends with a period | `text.max(n)` |
 | `bullets[].sourceId` | string, optional | will be required once history files have a shape | `text.optional()` |
+
+### Contact file
+
+`email` and `phone` are never written in the Markdown. They live in the gitignored `resume/private/contact.json` and
+are added to the header when the resume is generated. The Markdown contact line is `{location}␣␣|␣␣{website}`.
+
+```json
+{ "email": "name@example.com", "phone": "555-555-5555" }
+```
 
 ## Length limits
 
@@ -98,7 +107,7 @@ Spacing is before / after the paragraph.
 
 | Line | Pattern |
 |---|---|
-| Contact | `{location}␣␣\|␣␣{phone}␣␣\|␣␣{email}␣␣\|␣␣{website}` |
+| Contact (generated document) | `{location}␣␣\|␣␣{phone}␣␣\|␣␣{email}␣␣\|␣␣{website}` |
 | Skill | `{label}:␣␣{items joined by ", "}` |
 | Job | `{title}␣␣\|␣␣{company}␣␣\|␣␣{startDate} – {endDate}` |
 | Project | `{name}␣␣\|␣␣{descriptor}␣␣\|␣␣{startDate} – {endDate}` |
