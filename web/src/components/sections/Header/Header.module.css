@@ -1,6 +1,8 @@
 .header {
   /* How much height the bar loses when fully shrunk */
   --shrink: 2rem;
+  /* From 0 (full size) to 1 (fully shrunk); useScrollShrink overrides it on scroll */
+  --progress: 0;
 
   position: fixed;
   top: 0;
@@ -12,39 +14,28 @@
   pointer-events: none;
 }
 
-/*
- * Paused: useScrollShrink sets how far along these are.
- * Longhands on purpose: the build minifies a nameless `animation` shorthand to `none`.
- */
-.backdrop,
-.content,
-.homeLink {
-  animation-duration: 1s;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-  animation-play-state: paused;
-}
-
 .backdrop {
-  animation-name: shrinkUp, showBorder;
   position: absolute;
   inset: 0;
+  /* Moves only the bottom edge: sliding the blur above the viewport left a glow at the top */
+  bottom: calc(var(--progress) * var(--shrink));
   pointer-events: auto;
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid color-mix(in srgb, var(--glass-border) calc(var(--progress) * 100%), transparent);
   backdrop-filter: blur(14px);
 }
 
 .content {
-  animation-name: recenter;
   position: relative;
   display: flex;
   align-items: center;
   height: 100%;
   padding-inline: var(--page-inline);
+  transform: translateY(calc(var(--progress) * -0.5 * var(--shrink)));
 }
 
 .homeLink {
-  animation-name: scaleDown;
+  /* Ends at the natural LogoField size, so the shrunk header matches the footer */
+  transform: scale(calc(1.25 - 0.25 * var(--progress)));
   transform-origin: left center;
   pointer-events: auto;
   display: flex;
@@ -54,34 +45,4 @@
   background: none;
   font: inherit;
   cursor: pointer;
-}
-
-/* Moves only the bottom edge: sliding the blur above the viewport left a glow at the top */
-@keyframes shrinkUp {
-  to {
-    bottom: var(--shrink);
-  }
-}
-
-@keyframes showBorder {
-  to {
-    border-bottom-color: var(--glass-border);
-  }
-}
-
-@keyframes recenter {
-  to {
-    transform: translateY(calc(-0.5 * var(--shrink)));
-  }
-}
-
-/* Ends at the natural LogoField size, so the shrunk header matches the footer */
-@keyframes scaleDown {
-  from {
-    transform: scale(1.25);
-  }
-
-  to {
-    transform: scale(1);
-  }
 }

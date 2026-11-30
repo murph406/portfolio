@@ -42,7 +42,7 @@ The app imports `src/generated/resume.json`, which is gitignored. On a fresh clo
 - Folder layout and component patterns: `web/PATTERNS.md`
 - Import order and style rules are enforced by `eslint.config.js` (no semicolons)
 - Import across folders with the `@` aliases in `tsconfig.json`
-- Scope component styles with CSS Modules. No inline CSS (`style` props or attributes). Global styles belong only in `src/styles/global/`
+- Scope component styles with CSS Modules. No inline CSS (`style` props or attributes), except where JS is required to supply a runtime value, usually for animations: set a CSS custom property and keep the styling in the module (see `src/hooks/useScrollShrink/`). Global styles belong only in `src/styles/global/`
 - Use theme color tokens, not raw color values
 - No arrow functions in JSX. Declare handlers as hoisted functions and pass them by name
 - Each page sets its own `<title>` as `Page name | <full name>`, with the name from `@lib/Name/fullName` (React 19 document metadata; no helmet library)
@@ -52,7 +52,7 @@ The app imports `src/generated/resume.json`, which is gitignored. On a fresh clo
 
 - Accessibility: WCAG 2.2 AA. New and changed UI must meet it; existing code has not been fully checked yet
 - Don't use `--primary` as text color (about 3.35:1 on the dark `--surface-1`; normal text needs 4.5:1). Exception: a button with an `--on-primary` (white) fill on a `--primary` background (about 5.3:1)
-- Respect `prefers-reduced-motion` (see `src/hooks/useScrollShrink/`)
+- Respect `prefers-reduced-motion`
 - Browser support: roughly Chrome/Edge 123+, Firefox 128+, Safari 18+
 - TODO: SEO and link previews (meta description, Open Graph, `index.html` title, web manifest name)
 

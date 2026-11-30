@@ -20,7 +20,7 @@
 ## Styling
 
 - Each component or page that needs styles has a `<Name>.module.css` beside it, imported as `s`.
-- No inline CSS: no `style` props or attributes.
+- No inline CSS: no `style` props or attributes. Exception: when JS is required to supply a runtime value (usually animations), set a CSS custom property and keep the styling in the module.
 - Global styles live only in `web/src/styles/global/`.
 - Use theme tokens for color, not raw values.
 - Gap, padding and margin use the spacing scale in `layout.css`: `--space-xs`, `--space-sm`, `--unit`, `--space-md`, `--space-lg`, `--space-xl`. Corners use `--radius`.
