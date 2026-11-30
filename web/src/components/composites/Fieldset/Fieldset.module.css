@@ -1,0 +1,42 @@
+/* Layered, so a passed className wins whatever order the files load in */
+@layer fieldset {
+  /* Only a wrapper: the visible box is .group */
+  .fieldset {
+    /* A fieldset otherwise refuses to shrink below its widest content */
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--text-1);
+  }
+
+  /* Matches a field's label. A legend ignores flex gap, so it spaces itself */
+  .legend {
+    margin-bottom: var(--space-xs);
+    padding: 0;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit);
+    padding: var(--space-md);
+    border: var(--border-width) solid var(--surface-5);
+    border-radius: var(--radius);
+  }
+
+  .description,
+  .error {
+    display: block;
+    margin-top: var(--space-xs);
+    font-size: 0.875rem;
+  }
+
+  .description {
+    color: var(--text-3);
+  }
+
+  .error {
+    color: var(--red-text);
+  }
+}

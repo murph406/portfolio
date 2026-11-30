@@ -11,6 +11,7 @@
 - `TextArea` grows with its text and can't be resized by hand; set `--textarea-min-rows` / `--textarea-max-rows` from a `className` to change the limits.
 - `Select` is a native `<select>` with the same shared look; pass `<option>`s as children, and `placeholder` for an unpickable first option. The browser draws the open list.
 - `TextInputField`, `TextAreaField` and `SelectField` add a label, description and error, for page surfaces only. The two text fields also count characters (shown with `maxLength`).
+- Wrap controls that answer one question (a set of radios or checkboxes, an address) in `Fieldset`, with a `legend` that names the group. A single labelled control doesn't need one.
 - `components/composites/<Control>Field` holds one control with its label (`RadioField`, `CheckboxField`, `TextInputField`, `TextAreaField`, `SelectField`). `composites/Field` is the label and footer the text and select fields share; use it for a new field of that kind.
 - `components/layouts/<Name>` holds a route layout that renders its page through `<Outlet />`.
 - `components/sections/<Name>` holds a block of a page or layout (`Header`, `Hero`, `Footer`).

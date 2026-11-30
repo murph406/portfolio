@@ -1,4 +1,5 @@
 import CheckboxField from "@components/composites/CheckboxField"
+import Fieldset from "@components/composites/Fieldset"
 import RadioField from "@components/composites/RadioField"
 import SelectField from "@components/composites/SelectField"
 import TextAreaField from "@components/composites/TextAreaField"
@@ -76,8 +77,7 @@ export default function Theme() {
             </tbody>
           </table>
 
-          <fieldset>
-            <legend>Form elements</legend>
+          <Fieldset legend="Form elements">
             <TextInputField
               label="Text input"
               placeholder="Placeholder"
@@ -106,9 +106,11 @@ export default function Theme() {
             <TextArea aria-label="Disabled text area" defaultValue="Disabled" disabled />
 
             <CheckboxField label="Checkbox" defaultChecked />
-            <RadioField label="Radio one" name="theme-radio" value="one" defaultChecked />
-            <RadioField label="Radio two" name="theme-radio" value="two" />
-          </fieldset>
+            <Fieldset legend="Pick one" description="A short description" error="Something needs fixing">
+              <RadioField label="Radio one" name="theme-radio" value="one" defaultChecked />
+              <RadioField label="Radio two" name="theme-radio" value="two" />
+            </Fieldset>
+          </Fieldset>
 
           <h2>Button Component</h2>
 

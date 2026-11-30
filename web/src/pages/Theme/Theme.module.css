@@ -93,14 +93,6 @@
   background-color: var(--surface-3);
 }
 
-.content fieldset {
-  display: flex;
-  flex-direction: column;
-  gap: var(--unit);
-  border: 1px solid var(--surface-5);
-  border-radius: var(--radius);
-}
-
 .buttons {
   display: flex;
   flex-wrap: wrap;
