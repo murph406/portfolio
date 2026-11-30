@@ -3,3 +3,4 @@ dist
 /plans/
 .DS_Store
 .vscode/
+/web/public/resume.docx

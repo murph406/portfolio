@@ -7,8 +7,8 @@
 ## What Exists
 
 - `npm run resume:build [path/to/resume.yaml]` reads the YAML (default `resume.yaml`), checks it with Zod and writes `web/public/resume.docx`
-- Every build overwrites that file, including one from another path. The site serves it, so commit it only when it holds the public resume
-- CI deploys the committed `.docx`; it doesn't build it. After editing `resume.yaml`, rebuild and commit both
+- Every build overwrites that file, including one from another path. It is gitignored; never commit it
+- The web pipeline typechecks, lints and builds the `.docx` from `resume.yaml` before the web build, and the site serves it. After editing `resume.yaml`, commit only the YAML
 - TypeScript run directly by Node, with `docx`, `yaml` and `zod`, in `src/`. Check with `npm run resume:typecheck` and `npm run resume:lint`
 
 The rest of this file describes the planned factory.

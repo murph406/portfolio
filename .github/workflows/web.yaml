@@ -22,13 +22,27 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: |
+            web/package-lock.json
+            resume/package-lock.json
 
       - name: Install dependencies
         run: npm --prefix web ci
 
+      - name: Install resume dependencies
+        run: npm --prefix resume ci
+
       - name: Lint
         run: npm run web:lint
+
+      - name: Typecheck resume
+        run: npm run resume:typecheck
+
+      - name: Lint resume
+        run: npm run resume:lint
+
+      - name: Build resume
+        run: npm run resume:build
 
       - name: Build
         run: npm run web:build

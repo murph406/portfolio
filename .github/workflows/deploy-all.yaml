@@ -30,6 +30,7 @@ jobs:
               - '.github/workflows/infra.yaml'
             web:
               - 'web/**'
+              - 'resume/**'
               - 'package.json'
               - '.github/workflows/web.yaml'
 
