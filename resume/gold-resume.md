@@ -4,7 +4,7 @@ Seattle, WA  |  ryanmurphy125@gmail.com | www.ryanmurphy.dev
 
 ## SUMMARY
 
-Frontend-focused full stack engineer with 5+ years building and owning production applications across React, TypeScript, Node.js, and AWS. Architected and operated Hoopfest, the largest 3-on-3 basketball tournament app in the world, managing client, API, and infrastructure end to end through live event operations. Currently lead architect of a multi-tenant SaaS platform serving multiple government agency clients in production. Proven track record owning features from design through deployment with strong CI/CD and testing discipline. Thrives in collaborative, fast-paced environments where engineers are given real ownership and room to grow.
+Frontend-focused full stack engineer with 5+ years building and owning production applications across React, TypeScript, Node.js, and AWS. Architected and operated the app for Hoopfest, the largest 3-on-3 basketball tournament in the world, managing client, API, and infrastructure end to end through live event operations. Currently lead architect of a multi-tenant SaaS platform serving multiple government agency clients in production. Proven track record owning features from design through deployment with strong CI/CD and testing discipline. Thrives in collaborative, fast-paced environments where engineers are given real ownership and room to grow.
 
 ## TECHNICAL SKILLS
 

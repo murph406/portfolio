@@ -41,11 +41,11 @@ Every field is required unless marked optional. Strings are trimmed and non-empt
 | `bullets[].text` | string | one sentence, ends with a period | `text.max(n)` |
 | `bullets[].sourceId` | string, optional | will be required once history files have a shape | `text.optional()` |
 
-## Length limits (proposals, not yet decided)
+## Length limits
 
-| What | Gold resume | Proposed limit |
+| What | Gold resume | Limit |
 |---|---|---|
-| Summary | 648 characters | 700 |
+| Summary | 656 characters | 700 |
 | Bullet | 91 to 237 characters | 240 |
 | Bullets per experience or project entry | 3 to 5 | 2 to 5 |
 | Skill groups | 4 | exactly 4 |
