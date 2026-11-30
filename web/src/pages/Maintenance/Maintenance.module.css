@@ -1,12 +1,21 @@
-.page {
+/* Puts the logo where the site's Header has it, without the link */
+.header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-height: 100dvh;
-  text-align: center;
+  height: var(--header-height);
+  padding-inline: var(--page-inline);
 }
 
-.message {
-  color: var(--text-2);
+.logo {
+  scale: 1.25;
+  transform-origin: left center;
+}
+
+.page {
+  min-height: 100dvh;
+  align-content: center;
 }
