@@ -4,6 +4,7 @@
 
 - `entries/<target>/` holds what boots one build: `index.tsx`, plus `router.ts` if it routes. Pages and everything else stay shared in `src/`.
 - `components/elements/` holds the bare control (`Radio`, `Checkbox`).
+- If a component in `elements/` or `composites/` covers an element, use it instead of the raw tag (`Button`, not `<button>`). If it can't do what's needed, ask before extending it.
 - `components/composites/<Control>Field` holds one control with its label (`RadioField`, `CheckboxField`).
 - `components/layouts/<Name>` holds a route layout that renders its page through `<Outlet />`.
 - `components/sections/<Name>` holds a block of a page or layout (`Header`, `Hero`, `Footer`).
@@ -40,13 +41,13 @@ Reference: `web/src/styles/global/theme.css`.
 
 ### Layers
 
-1. **Foundation:** one hex per color (`--primary`), the value to change to re-theme. `--on-primary` is the color drawn on top of it. After re-theming, run `npm run web:favicons`.
-2. **Tokens:** named by role (`--surface-1`, `--text-2`), written once as `light-dark(<light>, <dark>)`. Each side takes its hue from the foundation with `hsl(from var(--primary) h <s> <l>)`; keep `s` or `l` to inherit it.
+1. **Foundation:** one hex per color (`--primary`), the value to change to re-theme. `--on-primary` is the color drawn on top of it, and `--on-primary-2` is a faint tint of it for secondary text. After re-theming, run `npm run web:favicons`.
+2. **Tokens:** named by role (`--surface-1`, `--text-2`), written once as `light-dark(<light>, <dark>)`. Each side takes its hue from the foundation with `hsl(from var(--primary) h <s> <l>)`; keep `s` or `l` to inherit it. Exception: tokens for content and gradients on a `--primary` fill (`--on-primary-*`, `--primary-fill-*`) are the same in light and dark, so they skip `light-dark()`.
 3. **Switch:** `color-scheme: light dark` on `:root` lets the system theme pick the side, live. No JavaScript.
 
 Components use tokens only, with no theme selectors of their own.
 
-Don't use `--primary` as text color: it's too low in contrast on the dark surface. Use a `--text-*` token.
+Don't use `--primary` as text color: it's too low in contrast on the dark surface. Use a `--text-*` token. Exception: a button with an `--on-primary` (white) fill on a `--primary` background (reference: the download button in `Hero`).
 
 ### Tuning
 

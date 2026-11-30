@@ -49,7 +49,7 @@ Vite + React SPA. Build-time prerendering can be added later if link previews/SE
 ## Quality Bars
 
 - Accessibility: WCAG 2.2 AA. New and changed UI must meet it; existing code has not been fully checked yet
-- Don't use `--primary` as text color (about 3.35:1 on the dark `--surface-1`; normal text needs 4.5:1)
+- Don't use `--primary` as text color (about 3.35:1 on the dark `--surface-1`; normal text needs 4.5:1). Exception: a button with an `--on-primary` (white) fill on a `--primary` background (about 5.3:1)
 - Respect `prefers-reduced-motion` (see `src/hooks/useScrollShrink/`)
 - Browser support: roughly Chrome/Edge 123+, Firefox 128+, Safari 18+
 - TODO: SEO and link previews (meta description, Open Graph, `index.html` title, web manifest name)
