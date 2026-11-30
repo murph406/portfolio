@@ -58,14 +58,16 @@ are added to the header when the resume is generated. The Markdown contact line 
 |---|---|---|
 | Summary | 656 characters | 700 |
 | Bullet | 91 to 237 characters | 240 |
-| Bullets per experience or project entry | 3 to 5 | 2 to 5 |
+| Bullets per experience or project entry | 3 to 5 | 1 to 6 |
 | Skill groups | 4 | exactly 4 |
 | Skill line, label included | up to 124 characters | 130 |
-| Experience entries | 3 | 2 to 3 |
-| Project entries | 2 | exactly 2 |
+| Experience entries | 3 | 1 to 5 |
+| Project entries | 2 | 0 to 4 |
 | Volunteer and education entries | 1 each | exactly 1 |
 
 Per-field limits do not guarantee the page count. Check that on the rendered document.
+
+With no projects, the document leaves out the `PROJECTS` heading. The Markdown still has `## PROJECTS`, left empty.
 
 ## Format
 

@@ -11,11 +11,12 @@ import { contactSchema, resumeSchema } from './schema.ts'
 const resumeDir = path.resolve(import.meta.dirname, '..')
 const contactPath = path.join(resumeDir, 'private', 'contact.json')
 const outputDir = path.join(resumeDir, 'private', 'output')
+const resumeFileName = 'gold-resume.md'
 
 // npm runs scripts from resume/. Through the root resume:build script, a relative path argument is from the repo root
 const inputPath = process.argv[2]
   ? path.resolve(process.env.INIT_CWD ?? process.cwd(), process.argv[2])
-  : path.join(resumeDir, 'gold-resume.md')
+  : path.join(resumeDir, resumeFileName)
 
 const check = <T>(schema: z.ZodType<T>, value: unknown, file: string): T => {
   const result = schema.safeParse(value)

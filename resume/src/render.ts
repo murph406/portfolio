@@ -64,7 +64,7 @@ const body = ({ header, summary, skills, experience, projects, volunteer, educat
     ...bulletList(job.bullets)
   ]),
 
-  heading('PROJECTS'),
+  ...(projects.length > 0 ? [heading('PROJECTS')] : []),
   ...projects.flatMap((project) => [
     paragraph(200, 40, [
       run(project.name, DARK, SIZE.large, true),

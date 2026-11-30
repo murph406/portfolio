@@ -28,7 +28,7 @@ const bullet = z.strictObject({
   text: text.max(MAX_BULLET).endsWith('.'),
   sourceId: text.optional()
 })
-const bullets = z.array(bullet).min(2).max(5)
+const bullets = z.array(bullet).min(1).max(6)
 
 const skill = z.strictObject({ label, items: z.array(item).min(1) }).refine(
   ({ label, items }) => `${label}:  ${items.join(', ')}`.length <= MAX_SKILL_LINE,
@@ -50,8 +50,8 @@ export const resumeSchema = z.strictObject({
   }),
   summary: text.max(MAX_SUMMARY),
   skills: z.array(skill).length(4),
-  experience: z.array(z.strictObject({ title: text, company: text, startDate, endDate, bullets })).min(2).max(3),
-  projects: z.array(z.strictObject({ name: text, descriptor: text, startDate, endDate, bullets })).length(2),
+  experience: z.array(z.strictObject({ title: text, company: text, startDate, endDate, bullets })).min(1).max(5),
+  projects: z.array(z.strictObject({ name: text, descriptor: text, startDate, endDate, bullets })).max(4),
   volunteer: z.array(z.strictObject({ organization: text, role: text, description: text })).length(1),
   education: z.array(z.strictObject({ school: text, degree: text, startDate, endDate })).length(1)
 })
