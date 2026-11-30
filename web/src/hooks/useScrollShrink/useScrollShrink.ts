@@ -1,9 +1,9 @@
 import { type RefObject, useEffect } from "react"
 
 
-const SCROLL_RANGE = 350 // Scroll distance, in px, to go from full size to fully shrunk
-const EASE_MS = 80 // Time constant of the easing, in ms
-const DURATION_MS = 1000 // Must match the animation-duration of the animations being scrubbed
+const SCROLL_RANGE = 150 // Scroll distance, in px, to go from full size to fully shrunk
+const EASE_MS = 15// Time constant of the easing, in ms
+const DURATION_MS = 150 // Must match the animation-duration of the animations being scrubbed
 
 function getScrollY() {
   // Clamped to ignore rubber-band bounce past either end of the page
