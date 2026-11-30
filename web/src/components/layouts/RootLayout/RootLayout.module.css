@@ -1,0 +1,12 @@
+/* Keeps the footer at the bottom of the screen on short pages */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* Takes the spare height, and centers a short page in it */
+.main {
+  flex: 1 0 auto;
+  align-content: center;
+}

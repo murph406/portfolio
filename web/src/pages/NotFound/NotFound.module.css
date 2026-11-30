@@ -1,21 +1,54 @@
 .page {
+  padding: var(--header-height) var(--page-inline) var(--space-xl);
+}
+
+.card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-height: 100dvh;
+  gap: var(--space-sm);
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: calc(1.5 * var(--space-xl)) var(--space-lg);
+  border-radius: calc(var(--radius) * 2);
+  background-color: var(--surface-2);
+  color: var(--text-1);
   text-align: center;
 }
 
+.code,
+.title,
+.message {
+  margin: 0;
+}
+
+/* Serif italic like the hero's highlight word, but not Georgia, whose figures are uneven */
 .code {
-  color: var(--text-1);
+  font-family: "Times New Roman", serif;
+  font-size: 4rem;
+  font-style: italic;
+  /* Trims the empty space around the figures, so the card's top and bottom look even */
+  line-height: 0.75;
+  margin-bottom: var(--space-xs);
+}
+
+.title {
+  font-size: 1.5rem;
+  line-height: 1.2;
 }
 
 .message {
+  max-width: 450px;
   color: var(--text-2);
+  line-height: 1.6;
+  text-wrap: balance;
 }
 
-.link {
-  color: var(--text-1);
-  text-decoration: underline;
+/* Sets the actions apart from the text above them */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--unit);
+  margin-top: var(--space-lg);
 }
