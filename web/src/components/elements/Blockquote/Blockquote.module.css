@@ -1,0 +1,27 @@
+/* Layered, so a passed className wins whatever order the files load in */
+@layer blockquote {
+  .blockquote {
+    margin: 0;
+    padding-inline-start: var(--space-md);
+    border-inline-start: 4px solid var(--primary);
+    color: var(--text-2);
+  }
+
+  .quote {
+    margin: 0;
+  }
+
+  .quote > * {
+    margin-block: 0 var(--space-sm);
+  }
+
+  .quote > :last-child {
+    margin-bottom: 0;
+  }
+
+  .source {
+    margin-top: var(--space-sm);
+    color: var(--text-3);
+    font-size: 0.875rem;
+  }
+}

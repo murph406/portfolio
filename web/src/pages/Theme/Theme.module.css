@@ -27,15 +27,11 @@
 }
 
 .content p,
-.content li,
-.content dd,
-.content td {
+.content dd {
   color: var(--text-2);
 }
 
-.content small,
-.content cite,
-.content caption {
+.content small {
   color: var(--text-3);
 }
 
@@ -53,44 +49,13 @@
   border-top: 1px solid var(--surface-5);
 }
 
-.content blockquote {
-  margin-inline: 0;
-  padding-left: var(--space-md);
-  border-left: 4px solid var(--primary);
-}
-
-.content code,
-.content kbd,
-.content pre {
+/* Inline code only; blocks are styled by CodeBlock */
+.content :not(pre) > code,
+.content kbd {
+  padding: var(--space-xs);
   border-radius: calc(var(--radius) / 2);
   background-color: var(--surface-4);
   color: var(--text-1);
-}
-
-.content code,
-.content kbd {
-  padding: var(--space-xs);
-}
-
-.content pre {
-  overflow-x: auto;
-  padding: var(--space-md);
-}
-
-.content table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.content th,
-.content td {
-  padding: var(--space-sm);
-  border: 1px solid var(--surface-5);
-  text-align: left;
-}
-
-.content th {
-  background-color: var(--surface-3);
 }
 
 .buttons {

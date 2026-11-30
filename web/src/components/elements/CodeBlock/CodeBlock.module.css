@@ -1,0 +1,22 @@
+/* Layered, so a passed className wins whatever order the files load in */
+@layer codeblock {
+  .codeBlock {
+    overflow-x: auto;
+    margin: 0;
+    padding: var(--space-md);
+    border-radius: var(--radius);
+    background-color: var(--surface-2);
+    color: var(--text-1);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .codeBlock:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .codeBlock code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+}

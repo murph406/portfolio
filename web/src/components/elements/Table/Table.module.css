@@ -1,0 +1,50 @@
+/* Layered, so a passed className wins whatever order the files load in */
+@layer table {
+  .wrapper {
+    /* Lets a flex or grid parent keep it narrow, so the box scrolls instead */
+    min-width: 0;
+    color: var(--text-1);
+  }
+
+  .caption {
+    margin-bottom: var(--space-xs);
+  }
+
+  .scroll {
+    overflow-x: auto;
+    border: var(--border-width) solid var(--surface-5);
+    border-radius: var(--radius);
+  }
+
+  .scroll:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .table th,
+  .table td {
+    padding: var(--space-sm) var(--unit);
+    text-align: inherit;
+  }
+
+  .table th {
+    background-color: var(--surface-3);
+    font-weight: 600;
+  }
+
+  .table td {
+    color: var(--text-2);
+  }
+
+  /* Lines between rows; the box draws the outer edge */
+  .table tr + tr > *,
+  .table tbody tr > * {
+    border-top: var(--border-width) solid var(--surface-5);
+  }
+}

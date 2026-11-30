@@ -1,0 +1,16 @@
+/* Layered, so a passed className wins whatever order the files load in */
+@layer list {
+  .list {
+    margin: 0;
+    padding-inline-start: var(--space-lg);
+    color: var(--text-2);
+  }
+
+  .list li + li {
+    margin-top: var(--space-xs);
+  }
+
+  .list li::marker {
+    color: var(--text-3);
+  }
+}

@@ -4,10 +4,14 @@ import RadioField from "@components/composites/RadioField"
 import SelectField from "@components/composites/SelectField"
 import TextAreaField from "@components/composites/TextAreaField"
 import TextInputField from "@components/composites/TextInputField"
+import Blockquote from "@components/elements/Blockquote"
 import Button from "@components/elements/Button"
 import Checkbox from "@components/elements/Checkbox"
+import CodeBlock from "@components/elements/CodeBlock"
+import List from "@components/elements/List"
 import Radio from "@components/elements/Radio"
 import Select from "@components/elements/Select"
+import Table from "@components/elements/Table"
 import TextArea from "@components/elements/TextArea"
 import TextInput from "@components/elements/TextInput"
 import fullName from "@lib/Name/fullName"
@@ -37,32 +41,23 @@ export default function Theme() {
             <kbd>Ctrl</kbd>.
           </p>
 
-          <blockquote>
+          <Blockquote source="Citation">
             <p>Blockquote text.</p>
-            <cite>Citation</cite>
-          </blockquote>
+          </Blockquote>
 
-          <pre>
-            <code>{"const preformatted = true"}</code>
-          </pre>
+          <CodeBlock>{"const preformatted = true"}</CodeBlock>
 
-          <ul>
+          <List>
             <li>Unordered item</li>
             <li>Another item</li>
-          </ul>
+          </List>
 
-          <ol>
+          <List ordered>
             <li>Ordered item</li>
             <li>Another item</li>
-          </ol>
+          </List>
 
-          <dl>
-            <dt>Term</dt>
-            <dd>Description</dd>
-          </dl>
-
-          <table>
-            <caption>Table caption</caption>
+          <Table caption="Table caption">
             <thead>
               <tr>
                 <th scope="col">Column A</th>
@@ -75,7 +70,7 @@ export default function Theme() {
                 <td>Cell 2</td>
               </tr>
             </tbody>
-          </table>
+          </Table>
 
           <Fieldset legend="Form elements">
             <TextInputField
