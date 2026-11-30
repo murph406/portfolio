@@ -35,8 +35,7 @@
 
 .content small,
 .content cite,
-.content caption,
-.content input::placeholder {
+.content caption {
   color: var(--text-3);
 }
 
@@ -102,7 +101,6 @@
   border-radius: var(--radius);
 }
 
-.content input[type="text"],
 .content select {
   display: block;
   box-sizing: border-box;

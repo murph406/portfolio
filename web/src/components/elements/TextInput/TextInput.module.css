@@ -1,0 +1,14 @@
+/* The shared look is composed from textControl; nothing is specific to an input yet */
+@layer textinput {
+  .textInput {
+    composes: control from "../../../styles/custom/textControl.module.css";
+  }
+
+  .primary {
+    composes: primary from "../../../styles/custom/textControl.module.css";
+  }
+
+  .onPrimary {
+    composes: onPrimary from "../../../styles/custom/textControl.module.css";
+  }
+}

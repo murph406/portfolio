@@ -5,6 +5,7 @@ import Button from "@components/elements/Button"
 import Checkbox from "@components/elements/Checkbox"
 import Radio from "@components/elements/Radio"
 import TextArea from "@components/elements/TextArea"
+import TextInput from "@components/elements/TextInput"
 import fullName from "@lib/Name/fullName"
 
 import s from "./Theme.module.css"
@@ -76,8 +77,9 @@ export default function Theme() {
             <legend>Form elements</legend>
             <label>
               Text input
-              <input type="text" placeholder="Placeholder" />
+              <TextInput placeholder="Placeholder" />
             </label>
+            <TextInput aria-label="Disabled text input" defaultValue="Disabled" disabled />
             <label>
               Select
               <select>
@@ -116,6 +118,7 @@ export default function Theme() {
             <Radio variant="on-primary" name="theme-radio-on-primary" aria-label="On primary two" />
             <Checkbox variant="on-primary" aria-label="On primary checked" defaultChecked />
             <Checkbox variant="on-primary" aria-label="On primary unchecked" />
+            <TextInput variant="on-primary" aria-label="On primary text input" placeholder="On primary" />
             <TextArea variant="on-primary" aria-label="On primary text area" placeholder="On primary" />
           </div>
 
