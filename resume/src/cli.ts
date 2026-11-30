@@ -41,7 +41,7 @@ const main = async () => {
   const resume = check(resumeSchema, { ...parsed, header: { ...parsed.header, ...contact } }, inputPath)
 
   await mkdir(outputDir, { recursive: true })
-  const docxPath = path.join(outputDir, `${path.parse(inputPath).name}.docx`)
+  const docxPath = path.join(outputDir, 'resume.docx')
   await writeFile(docxPath, await renderDocx(resume))
   console.log(`Wrote ${docxPath}`)
 }

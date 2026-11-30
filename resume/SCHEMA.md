@@ -21,7 +21,9 @@ Bullet = { text, sourceId? }
 ## Fields
 
 Every field is required unless marked optional. Strings are trimmed and non-empty, and objects reject unknown keys
-(`z.strictObject`).
+(`z.strictObject`). Values are plain text: no Markdown inside them (bold, italics, code, links or a leading list or
+heading marker). Parentheses in skill items must be matched, and no line may be indented. The Zod form is
+`src/schema.ts`.
 
 | Field | Type | Constraints | Zod |
 |---|---|---|---|

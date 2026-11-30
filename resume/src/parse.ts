@@ -56,8 +56,11 @@ const parseEntries = (lines: Line[], pattern: string) => {
 export const parseResume = (markdown: string): ParsedResume => {
   const lines = markdown
     .split(/\r?\n/)
-    .map((text, index) => ({ number: index + 1, text: text.trim() }))
+    .map((text, index) => ({ number: index + 1, text: text.trimEnd() }))
     .filter((line) => line.text !== '')
+
+  const indented = lines.find((line) => /^\s/.test(line.text))
+  if (indented) fail(indented, 'no indentation (nested lists are not supported)')
 
   const [nameLine, contactLine, ...body] = lines
   if (!nameLine || !contactLine) throw new Error('the file needs a "# name" line and a contact line')
