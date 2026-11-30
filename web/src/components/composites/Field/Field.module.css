@@ -5,11 +5,6 @@
   color: var(--text-1);
 }
 
-/* Red at rest only, so the focus color still shows */
-.control[aria-invalid="true"]:not(:focus-visible) {
-  border-color: var(--red-text);
-}
-
 .footer {
   display: flex;
   justify-content: space-between;

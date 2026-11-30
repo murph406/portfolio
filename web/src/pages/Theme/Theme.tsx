@@ -1,6 +1,7 @@
 import CheckboxField from "@components/composites/CheckboxField"
 import RadioField from "@components/composites/RadioField"
 import TextAreaField from "@components/composites/TextAreaField"
+import TextInputField from "@components/composites/TextInputField"
 import Button from "@components/elements/Button"
 import Checkbox from "@components/elements/Checkbox"
 import Radio from "@components/elements/Radio"
@@ -75,10 +76,13 @@ export default function Theme() {
 
           <fieldset>
             <legend>Form elements</legend>
-            <label>
-              Text input
-              <TextInput placeholder="Placeholder" />
-            </label>
+            <TextInputField
+              label="Text input"
+              placeholder="Placeholder"
+              description="A short description"
+              maxLength={50}
+            />
+            <TextInputField label="Text input with error" type="email" error="Something needs fixing" />
             <TextInput aria-label="Disabled text input" defaultValue="Disabled" disabled />
             <label>
               Select

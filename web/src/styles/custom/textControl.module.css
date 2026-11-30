@@ -58,6 +58,11 @@
     border-color: var(--primary);
   }
 
+  /* Red at rest only, so the focus color still shows */
+  .primary[aria-invalid="true"]:not(:focus-visible) {
+    border-color: var(--red-text);
+  }
+
   .primary::placeholder {
     color: var(--text-3);
   }

@@ -1,8 +1,9 @@
-import { type ChangeEvent, type ComponentProps, useId, useState } from "react"
+import { type ChangeEvent, type ComponentProps, useId } from "react"
 
+import Field from "@components/composites/Field"
 import TextArea from "@components/elements/TextArea"
-
-import s from "./TextAreaField.module.css"
+import useCharacterCount from "@hooks/useCharacterCount"
+import fieldDescribedBy from "@lib/Field/fieldDescribedBy"
 
 type TextAreaFieldProps = Omit<ComponentProps<typeof TextArea>, "variant" | "className"> & {
   label: string
@@ -13,63 +14,33 @@ type TextAreaFieldProps = Omit<ComponentProps<typeof TextArea>, "variant" | "cla
 export default function TextAreaField({ label, description, error, onChange, ...rest }: TextAreaFieldProps) {
   const generatedId = useId()
   const id = rest.id ?? generatedId
-  const descriptionId = `${id}-description`
-  const errorId = `${id}-error`
-  const countId = `${id}-count`
   const showCount = rest.maxLength !== undefined
-
-  // A controlled value is counted as given; otherwise the count follows typing
-  const [typedLength, setTypedLength] = useState(String(rest.defaultValue ?? "").length)
-  const length = rest.value === undefined ? typedLength : String(rest.value).length
-
-  const describedBy = [
-    rest["aria-describedby"],
-    description && descriptionId,
-    error && errorId,
-    showCount && countId,
-  ]
-    .filter(Boolean)
-    .join(" ")
+  const [length, countChange] = useCharacterCount(rest.value, rest.defaultValue)
 
   function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
-    setTypedLength(event.target.value.length)
+    countChange(event)
     onChange?.(event)
   }
 
   return (
-    <div className={s.field}>
-      <label className={s.label} htmlFor={id}>
-        {label}
-      </label>
+    <Field
+      id={id}
+      label={label}
+      description={description}
+      error={error}
+      count={showCount ? `${length}/${rest.maxLength}` : undefined}>
       <TextArea
         {...rest}
         id={id}
-        className={s.control}
         aria-invalid={error ? true : rest["aria-invalid"]}
-        aria-describedby={describedBy || undefined}
+        aria-describedby={fieldDescribedBy(id, {
+          description,
+          error,
+          showCount,
+          existing: rest["aria-describedby"],
+        })}
         onChange={handleChange}
       />
-      {(description || error || showCount) && (
-        <div className={s.footer}>
-          <div>
-            {description && (
-              <span id={descriptionId} className={s.description}>
-                {description}
-              </span>
-            )}
-            {error && (
-              <span id={errorId} className={s.error}>
-                {error}
-              </span>
-            )}
-          </div>
-          {showCount && (
-            <span id={countId} className={s.count}>
-              {length}/{rest.maxLength}
-            </span>
-          )}
-        </div>
-      )}
-    </div>
+    </Field>
   )
 }
