@@ -64,6 +64,7 @@ Undecided or not built. Ask before settling any of these.
 - TODO: error handling (an unhandled error returns API Gateway's 502, not the `ApiError` shape)
 - TODO: invalid JSON bodies (currently `null`, no 400) and input validation
 - TODO: auth, and closing off the raw `execute-api` URL
+- TODO: kill switch for the whole API (`/api/v1*` on `SiteDistribution` and the raw `execute-api` URL; the site maintenance switch covers neither)
 - TODO: endpoint type (none set, so SAM defaults to edge-optimized behind our own CloudFront)
 - TODO: CloudFront methods, headers and CORS preflight for write routes
 - TODO: shared types with web (`/shared` isn't created; the envelope lives in `src/lib/response`)
