@@ -2,8 +2,9 @@
 @layer button {
   .button {
     display: inline-block;
-    padding: var(--unit) var(--space-lg);
-    border: 0;
+    /* Every variant has a border, so filled and outlined buttons are the same size */
+    padding: calc(var(--unit) - var(--border-width)) var(--space-lg);
+    border: var(--border-width) solid transparent;
     border-radius: var(--radius);
     /* Resting shadow, so the hover lift grows from something instead of appearing */
     box-shadow: 0 2px 6px color-mix(in srgb, var(--button-shadow, var(--shadow)) 85%, transparent);
@@ -16,7 +17,7 @@
   /* Only where a pointer can hover, so the lift doesn't stick after a tap */
   @media (hover: hover) {
     .button:hover:not(:disabled) {
-      box-shadow: 0 4px 12px var(--button-shadow, var(--shadow));
+      box-shadow: 0 3px 9px var(--button-shadow, var(--shadow));
     }
   }
 
@@ -36,12 +37,12 @@
 
     @media (hover: hover) {
       .button:hover:not(:disabled) {
-        translate: 0 -1px;
+        translate: 0 -0.65px;
       }
     }
 
     .button:active:not(:disabled) {
-      scale: 0.985;
+      scale: 0.99;
     }
   }
 
@@ -70,6 +71,29 @@
 
     background-color: var(--on-primary);
     color: var(--primary);
+    outline-color: var(--on-primary);
+  }
+
+  /* Outlined: no fill or resting shadow; the hover shadow still applies */
+  .primaryOutline,
+  .onPrimaryOutline {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  /* For page surfaces. The text isn't --primary, which is too low in contrast on dark */
+  .primaryOutline {
+    border-color: var(--primary);
+    color: var(--text-1);
+    outline-color: var(--primary);
+  }
+
+  /* For use on a --primary fill */
+  .onPrimaryOutline {
+    --button-shadow: color-mix(in srgb, var(--shadow) 50%, transparent);
+
+    border-color: var(--on-primary-2);
+    color: var(--on-primary);
     outline-color: var(--on-primary);
   }
 }

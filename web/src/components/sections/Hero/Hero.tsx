@@ -8,6 +8,7 @@ import s from "./Hero.module.css"
 
 const { title, location } = resume.header
 const downloadName = `${fullName.replaceAll(" ", "-")}-Resume.docx`
+const repoUrl = "https://github.com/murph406/portfolio"
 
 export default function Hero() {
   return (
@@ -24,9 +25,14 @@ export default function Hero() {
           <h2 className={s.tagline}>
             I build it, ship it, and keep it <em>running</em>.
           </h2>
-          <Button variant="on-primary" className={s.download} href="/resume.docx" download={downloadName}>
-            Download Resume
-          </Button>
+          <div className={s.actions}>
+            <Button variant="on-primary" href="/resume.docx" download={downloadName}>
+              Download Resume
+            </Button>
+            <Button variant="on-primary-outline" href={repoUrl} target="_blank" rel="noreferrer">
+              View Code
+            </Button>
+          </div>
         </div>
       </div>
     </section>

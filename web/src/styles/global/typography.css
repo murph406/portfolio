@@ -1,0 +1,34 @@
+/*
+ * Defaults for plain text elements. In the `base` layer so any component class wins;
+ * that needs this file loaded before component styles, so entries import global CSS first.
+ */
+@layer base {
+  a {
+    color: var(--text-1);
+    text-underline-offset: 0.15em;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Inline code only; blocks are styled by CodeBlock */
+  :not(pre) > code,
+  kbd {
+    padding: var(--space-xs);
+    border-radius: calc(var(--radius) / 2);
+    background-color: var(--surface-4);
+    color: var(--text-1);
+  }
+
+  mark {
+    background-color: var(--primary-surface-3);
+    color: var(--text-1);
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--surface-5);
+  }
+}

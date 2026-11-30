@@ -5,8 +5,8 @@
 - `entries/<target>/` holds what boots one build: `index.tsx`, plus `router.ts` if it routes. Pages and everything else stay shared in `src/`.
 - `components/elements/` holds the bare control (`Radio`, `Checkbox`, `TextInput`, `TextArea`, `Select`).
 - If a component in `elements/` or `composites/` covers an element, use it instead of the raw tag (`Button`, not `<button>`). If it can't do what's needed, ask before extending it.
-- `Button` owns the button look. Pick its color with `variant`: `primary` (green, the default) or `on-primary` (white, only on a `--primary` fill). A passed `className` wins over its styles; use it for placement and one-off changes. With an `href` it renders a link.
-- `Radio` and `Checkbox` take the same `variant` and `className` as `Button`. `RadioField` and `CheckboxField` are for page surfaces only: their labels use `--text-1`.
+- `Button` owns the button look. Pick its look with `variant`: `primary` (green, the default) or `on-primary` (white, only on a `--primary` fill), each with an `-outline` form (no fill) for a secondary action. A passed `className` wins over its styles; use it for placement and one-off changes. With an `href` it renders a link.
+- `Radio` and `Checkbox` take `className` and the `primary` and `on-primary` variants, like `Button`; they have no outline forms. `RadioField` and `CheckboxField` are for page surfaces only: their labels use `--text-1`.
 - `TextInput` and `TextArea` take the same `variant` and `className`, and `compose` their shared look from `styles/custom/textControl.module.css`. `TextInput` takes only text-like `type`s.
 - `TextArea` grows with its text and can't be resized by hand; set `--textarea-min-rows` / `--textarea-max-rows` from a `className` to change the limits.
 - `Select` is a native `<select>` with the same shared look; pass `<option>`s as children, and `placeholder` for an unpickable first option. The browser draws the open list.
@@ -33,6 +33,7 @@
 - Each component or page that needs styles has a `<Name>.module.css` beside it, imported as `s`.
 - No inline CSS: no `style` props or attributes. Exception: when JS is required to supply a runtime value (usually animations), set a CSS custom property and keep the styling in the module.
 - Global styles live only in `web/src/styles/global/`.
+- Plain text elements (links, inline code, `kbd`, `mark`, `hr`) get their defaults from `styles/global/typography.css`, in `@layer base`. Entries import the global CSS before anything else, so component layers beat `base`.
 - `web/src/styles/custom/` holds modules shared by several components through `composes`. They are not global: wrap their classes in `@layer`.
 - Use theme tokens for color, not raw values.
 - Gap, padding and margin use the spacing scale in `layout.css`: `--space-xs`, `--space-sm`, `--unit`, `--space-md`, `--space-lg`, `--space-xl`. Corners use `--radius`, and form control borders use `--border-width`.

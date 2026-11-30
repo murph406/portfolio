@@ -1,71 +1,60 @@
-.themeSection {
-  padding: var(--space-xl) var(--space-md);
-  padding-top: calc(5.5rem + var(--space-xl));
-  color: var(--text-1);
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--space-xl));
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: calc(var(--header-height) + var(--space-md)) var(--space-md) var(--space-xl);
 }
 
-.content {
+.section {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  max-width: 40rem;
-  margin: 0 auto;
 }
 
-/* Flex items don't collapse margins, so gap alone sets the spacing */
-.content > * {
+/* Gap alone sets the spacing */
+.section h1,
+.section h2,
+.section h3,
+.section h4,
+.section h5,
+.section h6,
+.section p,
+.section hr {
   margin-block: 0;
 }
 
-.content h1,
-.content h2,
-.content h3,
-.content h4,
-.content h5,
-.content h6 {
-  color: var(--text-1);
+/* Labels each part of the showcase, apart from the sample headings */
+.section > .title {
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--surface-5);
+  color: var(--text-3);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.content p,
-.content dd {
+.section p {
   color: var(--text-2);
 }
 
-.content small {
+.section small {
   color: var(--text-3);
 }
 
-.content a {
-  color: var(--text-1);
-}
-
-.content mark {
-  background-color: var(--primary-surface-3);
-  color: var(--text-1);
-}
-
-.content hr {
-  border: 0;
-  border-top: 1px solid var(--surface-5);
-}
-
-/* Inline code only; blocks are styled by CodeBlock */
-.content :not(pre) > code,
-.content kbd {
-  padding: var(--space-xs);
-  border-radius: calc(var(--radius) / 2);
-  background-color: var(--surface-4);
-  color: var(--text-1);
-}
-
-.buttons {
+.row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--unit);
 }
 
 /* The on-primary variant needs a --primary fill behind it */
 .primaryPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
   padding: var(--space-md);
   border-radius: var(--radius);
   background-color: var(--primary);

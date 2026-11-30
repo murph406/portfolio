@@ -5,6 +5,8 @@ import s from "./Button.module.css"
 const variantClasses = {
   "primary": s.primary,
   "on-primary": s.onPrimary,
+  "primary-outline": s.primaryOutline,
+  "on-primary-outline": s.onPrimaryOutline,
 }
 
 // With an href it's a real link, so downloads and navigation keep native link behavior

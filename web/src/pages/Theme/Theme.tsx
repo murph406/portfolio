@@ -18,13 +18,15 @@ import fullName from "@lib/Name/fullName"
 
 import s from "./Theme.module.css"
 
-// Temporary: scratch space for testing component theming
+// Showcase of the theme and components
 export default function Theme() {
   return (
     <>
       <title>{`Theme | ${fullName}`}</title>
-      <section className={s.themeSection}>
-        <div className={s.content}>
+      <div id="theme" className={s.page}>
+        <section className={s.section}>
+          <h2 className={s.title}>Typography</h2>
+
           <h1>Heading 1</h1>
           <h2>Heading 2</h2>
           <h3>Heading 3</h3>
@@ -32,14 +34,18 @@ export default function Theme() {
           <h5>Heading 5</h5>
           <h6>Heading 6</h6>
 
-          <hr />
-
           <p>
             Paragraph with <a href="#theme">a link</a>, <strong>strong</strong>, <em>emphasis</em>,{" "}
             <small>small</small>, <mark>mark</mark>, <del>deleted</del>, <ins>inserted</ins>,{" "}
             <abbr title="Abbreviation">abbr</abbr>, H<sub>2</sub>O, x<sup>2</sup>, <code>inline code</code> and{" "}
             <kbd>Ctrl</kbd>.
           </p>
+
+          <hr />
+        </section>
+
+        <section className={s.section}>
+          <h2 className={s.title}>Content</h2>
 
           <Blockquote source="Citation">
             <p>Blockquote text.</p>
@@ -71,69 +77,101 @@ export default function Theme() {
               </tr>
             </tbody>
           </Table>
+        </section>
 
-          <Fieldset legend="Form elements">
-            <TextInputField
-              label="Text input"
-              placeholder="Placeholder"
-              description="A short description"
-              maxLength={50}
-            />
-            <TextInputField label="Text input with error" type="email" error="Something needs fixing" />
-            <TextInput aria-label="Disabled text input" defaultValue="Disabled" disabled />
-            <SelectField label="Select" placeholder="Choose an option" description="A short description">
-              <option value="one">Option one</option>
-              <option value="two">Option two</option>
-            </SelectField>
-            <SelectField label="Select with error" placeholder="Choose an option" error="Something needs fixing">
-              <option value="one">Option one</option>
-            </SelectField>
-            <Select aria-label="Disabled select" disabled>
-              <option>Disabled</option>
-            </Select>
-            <TextAreaField
-              label="Textarea"
-              placeholder="Type to watch it grow"
-              description="A short description"
-              maxLength={500}
-            />
-            <TextAreaField label="Textarea with error" error="Something needs fixing" />
-            <TextArea aria-label="Disabled text area" defaultValue="Disabled" disabled />
+        <section className={s.section}>
+          <h2 className={s.title}>Buttons</h2>
 
-            <CheckboxField label="Checkbox" defaultChecked />
-            <Fieldset legend="Pick one" description="A short description" error="Something needs fixing">
-              <RadioField label="Radio one" name="theme-radio" value="one" defaultChecked />
-              <RadioField label="Radio two" name="theme-radio" value="two" />
-            </Fieldset>
-          </Fieldset>
-
-          <h2>Button Component</h2>
-
-          <div className={s.buttons}>
+          <div className={s.row}>
             <Button>Primary</Button>
             <Button disabled>Disabled</Button>
-            <Button className={s.pill}>Class override</Button>
-          </div>
-
-          <div className={`${s.buttons} ${s.primaryPanel}`}>
-            <Button variant="on-primary">On primary</Button>
-            <Button variant="on-primary" disabled>
+            <Button variant="primary-outline">Primary outline</Button>
+            <Button variant="primary-outline" disabled>
               Disabled
             </Button>
-            <Radio variant="on-primary" name="theme-radio-on-primary" aria-label="On primary one" defaultChecked />
-            <Radio variant="on-primary" name="theme-radio-on-primary" aria-label="On primary two" />
-            <Checkbox variant="on-primary" aria-label="On primary checked" defaultChecked />
-            <Checkbox variant="on-primary" aria-label="On primary unchecked" />
-            <TextInput variant="on-primary" aria-label="On primary text input" placeholder="On primary" />
-            <TextArea variant="on-primary" aria-label="On primary text area" placeholder="On primary" />
+            <Button className={s.pill}>Class override</Button>
+          </div>
+        </section>
+
+        <section className={s.section}>
+          <h2 className={s.title}>Text fields</h2>
+
+          <TextInputField label="Text input" placeholder="Placeholder" description="A short description" maxLength={50} />
+          <TextInputField label="Text input with error" type="email" error="Something needs fixing" />
+          <TextInput aria-label="Disabled text input" defaultValue="Disabled" disabled />
+
+          <TextAreaField
+            label="Text area"
+            placeholder="Type to watch it grow"
+            description="A short description"
+            maxLength={500}
+          />
+          <TextAreaField label="Text area with error" error="Something needs fixing" />
+          <TextArea aria-label="Disabled text area" defaultValue="Disabled" disabled />
+        </section>
+
+        <section className={s.section}>
+          <h2 className={s.title}>Selects</h2>
+
+          <SelectField label="Select" placeholder="Choose an option" description="A short description">
+            <option value="one">Option one</option>
+            <option value="two">Option two</option>
+          </SelectField>
+          <SelectField label="Select with error" placeholder="Choose an option" error="Something needs fixing">
+            <option value="one">Option one</option>
+          </SelectField>
+          <Select aria-label="Disabled select" disabled>
+            <option>Disabled</option>
+          </Select>
+        </section>
+
+        <section className={s.section}>
+          <h2 className={s.title}>Choices</h2>
+
+          <Fieldset legend="Checkboxes">
+            <CheckboxField label="Checked" defaultChecked />
+            <CheckboxField label="Unchecked" />
+            <CheckboxField label="Disabled" disabled />
+          </Fieldset>
+
+          <Fieldset legend="Radios" description="A short description" error="Something needs fixing">
+            <RadioField label="Radio one" name="theme-radio" value="one" defaultChecked />
+            <RadioField label="Radio two" name="theme-radio" value="two" />
+            <RadioField label="Disabled" name="theme-radio" value="disabled" disabled />
+          </Fieldset>
+        </section>
+
+        <section className={s.section}>
+          <h2 className={s.title}>On primary</h2>
+
+          <div className={s.primaryPanel}>
+            <div className={s.row}>
+              <Button variant="on-primary">On primary</Button>
+              <Button variant="on-primary" disabled>
+                Disabled
+              </Button>
+              <Button variant="on-primary-outline">On primary outline</Button>
+              <Button variant="on-primary-outline" disabled>
+                Disabled
+              </Button>
+            </div>
+
+            <div className={s.row}>
+              <Checkbox variant="on-primary" aria-label="On primary checked" defaultChecked />
+              <Checkbox variant="on-primary" aria-label="On primary unchecked" />
+              <Radio variant="on-primary" name="theme-radio-on-primary" aria-label="On primary one" defaultChecked />
+              <Radio variant="on-primary" name="theme-radio-on-primary" aria-label="On primary two" />
+            </div>
+
+            <TextInput variant="on-primary" aria-label="On primary text input" placeholder="Text input" />
+            <TextArea variant="on-primary" aria-label="On primary text area" placeholder="Text area" />
             <Select variant="on-primary" aria-label="On primary select">
-              <option>On primary</option>
+              <option>Select</option>
               <option>Another option</option>
             </Select>
           </div>
-
-        </div>
-      </section>
+        </section>
+      </div>
     </>
   )
 }

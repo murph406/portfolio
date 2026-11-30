@@ -14,7 +14,7 @@ Vite + React SPA. Build-time prerendering can be added later if link previews/SE
 
 ## Stack
 
-- Routing: `react-router` v8. Routes live in `src/entries/main/router.ts`, pages in `src/pages/<Name>/`. `/theme` is a temporary scratch page that currently ships in the build
+- Routing: `react-router` v8. Routes live in `src/entries/main/router.ts`, pages in `src/pages/<Name>/`. `/theme` showcases the theme and components; it is kept and ships in the build
 - Styling: scoped CSS Modules (`<Name>.module.css` beside the component); color tokens in `src/styles/global/theme.css`
 - TODO: testing (unit, component, e2e)
 
