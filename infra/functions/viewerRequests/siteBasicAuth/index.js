@@ -1,11 +1,15 @@
 'use strict'
 
+const { createHash, timingSafeEqual } = require('node:crypto')
 const { SSMClient, GetParameterCommand } = require('@aws-sdk/client-ssm')
 
 const ssm = new SSMClient({ region: 'us-east-1' })
 const PARAM = '/portfolio/develop/basic-auth' // value: "Basic <base64 user:pass>"
 
 let expected // cached across warm invocations
+
+// Equal-length buffers for timingSafeEqual, whatever the input length
+const digest = (value) => createHash('sha256').update(value).digest()
 
 function deny() {
     return {
@@ -31,6 +35,6 @@ exports.handler = async (event) => {
         return deny()
     }
 
-    if (!auth || auth[0].value !== expected) return deny()
+    if (!auth || !timingSafeEqual(digest(auth[0].value), digest(expected))) return deny()
     return request
 }
