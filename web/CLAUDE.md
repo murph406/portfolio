@@ -55,7 +55,8 @@ The app imports `src/generated/resume.json`, which is gitignored. On a fresh clo
 - Don't use `--primary` as text color (about 3.35:1 on the dark `--surface-1`; normal text needs 4.5:1). Exception: a button with an `--on-primary` (white) fill on a `--primary` background (about 5.3:1)
 - Respect `prefers-reduced-motion`
 - Browser support: roughly Chrome/Edge 123+, Firefox 128+, Safari 18+
-- TODO: SEO and link previews (meta description, Open Graph, `index.html` title, web manifest name)
+- Link previews: the static title, meta description and Open Graph tags are in `index.html` (shared by both builds), and the app name is in `public/favicon/site.webmanifest`. Both hardcode the name, title and location, so update them when those change in `resume/resume.yaml`
+- TODO: preview image (`og:image`)
 
 ## SPA on CloudFront
 
