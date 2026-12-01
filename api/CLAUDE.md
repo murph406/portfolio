@@ -68,7 +68,6 @@ Undecided or not built. Ask before settling any of these.
 - TODO: endpoint type (none set, so SAM defaults to edge-optimized behind our own CloudFront)
 - TODO: CloudFront methods, headers and CORS preflight for write routes
 - TODO: shared types with web (`/shared` isn't created; the envelope lives in `src/lib/response`)
-- TODO: what `dataYear` means and where it should be set (hardcoded `'2026'` twice)
 - TODO: unit test framework and coverage
 - TODO: `sam validate --lint` in `api.yaml` (CI doesn't run it)
 - TODO: logging format, alarms and tracing

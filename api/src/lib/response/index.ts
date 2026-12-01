@@ -5,14 +5,12 @@ import { isLocal } from '@/lib/vars'
 export interface ApiSuccess<T> {
   success: true
   timestamp: string
-  dataYear: string
   data: T
 }
 
 export interface ApiError {
   success: false
   timestamp: string
-  dataYear: string
   error: string
 }
 
@@ -33,14 +31,12 @@ const buildResponse = (statusCode: number, body: ApiResponse<unknown>): APIGatew
 const success = <T>(data: T): ApiSuccess<T> => ({
   success: true,
   timestamp: new Date().toISOString(),
-  dataYear: '2026',
   data
 })
 
 const failure = (error: string): ApiError => ({
   success: false,
   timestamp: new Date().toISOString(),
-  dataYear: '2026',
   error
 })
 

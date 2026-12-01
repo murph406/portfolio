@@ -25,11 +25,10 @@ components:
   schemas:
     HealthResponse:
       type: object
-      required: [success, timestamp, dataYear, data]
+      required: [success, timestamp, data]
       properties:
         success: { const: true }
         timestamp: { type: string, format: date-time }
-        dataYear: { type: string }
         data:
           type: object
           required: [message]
