@@ -27,10 +27,35 @@
 .content {
   position: relative;
   display: flex;
+  justify-content: space-between;
   align-items: center;
   height: 100%;
   padding-inline: var(--page-inline);
   transform: translateY(calc(var(--progress) * -0.5 * var(--shrink)));
+}
+
+/* Hidden, and out of the tab order, until the Hero has scrolled away */
+.resume {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: auto;
+}
+
+.header[data-past-hero] .resume {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .resume {
+    transition:
+      opacity var(--transition),
+      visibility var(--transition);
+  }
+}
+
+.resumeButton {
+  padding: var(--space-sm) var(--space-md);
 }
 
 .homeLink {

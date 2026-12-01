@@ -4,14 +4,15 @@ import profile from "@assets/images/profile.jpg"
 import Button from "@components/elements/Button"
 import Icon from "@components/elements/Icon"
 import useRotatingIndex from "@hooks/useRotatingIndex"
+import heroId from "@lib/Hero/heroId"
 import fullName from "@lib/Name/fullName"
+import downloadName from "@lib/Resume/downloadName"
 
 import s from "./Hero.module.css"
 
 const { title, location } = resume.header
-const downloadName = `${fullName.replaceAll(" ", "-")}-Resume.docx`
 const repoUrl = "https://github.com/murph406/portfolio"
-const taglineDelay = 15000
+const taglineDelay = 9000
 
 const taglines = [
   <>
@@ -29,7 +30,7 @@ export default function Hero() {
   const activeTagline = useRotatingIndex(taglines.length, taglineDelay)
 
   return (
-    <section className={s.hero}>
+    <section id={heroId} className={s.hero}>
       <div className={s.inner}>
         <div>
           <h1 className={s.name}>{fullName}</h1>
