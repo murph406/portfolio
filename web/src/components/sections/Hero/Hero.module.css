@@ -12,11 +12,7 @@
   min-height: 25rem;
   padding: clamp(var(--space-lg), 5vw, 2.5rem);
   border-radius: calc(var(--radius) * 2);
-  background:
-    radial-gradient(80% 60% at 100% 0%, var(--on-primary-glow) 0%, transparent 70%),
-    linear-gradient(150deg, var(--primary-fill-light) 0%, var(--primary) 50%, var(--primary-fill-shade) 100%);
   box-shadow: inset 0 0 0 1px var(--on-primary-border);
-  color: var(--on-primary);
 }
 
 .photo {

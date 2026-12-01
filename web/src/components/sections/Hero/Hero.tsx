@@ -3,6 +3,7 @@ import resume from "@/generated/resume.json"
 import profile from "@assets/images/profile.jpg"
 import Button from "@components/elements/Button"
 import Icon from "@components/elements/Icon"
+import PrimaryFill from "@components/elements/PrimaryFill"
 import useRotatingIndex from "@hooks/useRotatingIndex"
 import heroId from "@lib/Hero/heroId"
 import fullName from "@lib/Name/fullName"
@@ -31,7 +32,7 @@ export default function Hero() {
 
   return (
     <section id={heroId} className={s.hero}>
-      <div className={s.inner}>
+      <PrimaryFill className={s.inner}>
         <div>
           <h1 className={s.name}>{fullName}</h1>
           <p className={s.role}>
@@ -62,7 +63,7 @@ export default function Hero() {
             </Button>
           </div>
         </div>
-      </div>
+      </PrimaryFill>
     </section>
   )
 }

@@ -1,0 +1,9 @@
+/* Layered, so a passed className wins whatever order the files load in */
+@layer primary-fill {
+  .fill {
+    background:
+      radial-gradient(80% 60% at 100% 0%, var(--on-primary-glow) 0%, transparent 70%),
+      linear-gradient(150deg, var(--primary-fill-light) 0%, var(--primary) 50%, var(--primary-fill-shade) 100%);
+    color: var(--on-primary);
+  }
+}
