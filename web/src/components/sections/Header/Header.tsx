@@ -21,6 +21,7 @@ export default function Header() {
 
   return (
     <header ref={headerRef} className={s.header}>
+      <div className={s.statusBar} />
       <div className={s.backdrop} />
       <div className={s.content}>
         <button

@@ -3,6 +3,8 @@
   --shrink: 2rem;
   /* From 0 (full size) to 1 (fully shrunk); useScrollShrink overrides it on scroll */
   --progress: 0;
+  /* Height of the strip covering the top of the header; set on iOS below */
+  --status-bar-height: 0px;
 
   position: fixed;
   top: 0;
@@ -24,12 +26,43 @@
   backdrop-filter: blur(14px);
 }
 
+.statusBar {
+  display: none;
+}
+
+/*
+ * iOS 26+ only: -webkit-touch-callout matches iOS WebKit, and animation-timeline arrived in Safari 26.
+ * Blurring behind the status bar didn't work, but Safari takes its color from a bar pinned here
+ */
+@supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
+  .header {
+    --status-bar-height: 10px;
+  }
+
+  .statusBar {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    /* Above the backdrop, which comes later in the markup */
+    z-index: 1;
+    /* Safari reportedly ignores bars 10px or thinner */
+    height: var(--status-bar-height);
+    background-color: var(--surface-1);
+    pointer-events: auto;
+  }
+}
+
 .content {
   position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 100%;
+  /* Centers the logo and button in the part the status bar strip leaves visible */
+  box-sizing: border-box;
+  padding-top: var(--status-bar-height);
   padding-inline: var(--page-inline);
   transform: translateY(calc(var(--progress) * -0.5 * var(--shrink)));
 }

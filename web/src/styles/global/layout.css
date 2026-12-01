@@ -7,7 +7,7 @@
   --gutter: clamp(1.25rem, 5vw, 3rem);
   --page-inline: max(var(--gutter), (100% - var(--content-max)) / 2);
   /* Full height of the fixed header, so content below it can leave room */
-  --header-height: 6rem;
+  --header-height: 6.5rem;
 
   /* Spacing scale */
   --space-xs: 0.25rem;
