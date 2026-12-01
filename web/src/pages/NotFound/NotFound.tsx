@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router"
 
 import Button from "@components/elements/Button"
+import Icon from "@components/elements/Icon"
 import StatusCard from "@components/sections/StatusCard"
 import fullName from "@lib/Name/fullName"
 
@@ -19,10 +20,14 @@ export default function NotFound() {
       <StatusCard code="404" title="Page Not Found" message="The link may be broken, or the page may have moved.">
         {canGoBack && (
           <Button variant="primary-outline" onClick={goBack}>
+            <Icon name="back" />
             Go back
           </Button>
         )}
-        <Button href="/">Go home</Button>
+        <Button href="/">
+          <Icon name="home" />
+          Go home
+        </Button>
       </StatusCard>
     </>
   )

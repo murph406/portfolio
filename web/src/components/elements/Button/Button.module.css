@@ -1,7 +1,10 @@
 /* Layered, so a passed className wins whatever order the files load in */
 @layer button {
   .button {
-    display: inline-block;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-sm);
     /* Every variant has a border, so filled and outlined buttons are the same size */
     padding: calc(var(--unit) - var(--border-width)) var(--space-lg);
     border: var(--border-width) solid transparent;

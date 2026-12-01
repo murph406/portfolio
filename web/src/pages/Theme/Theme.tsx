@@ -8,6 +8,7 @@ import Blockquote from "@components/elements/Blockquote"
 import Button from "@components/elements/Button"
 import Checkbox from "@components/elements/Checkbox"
 import CodeBlock from "@components/elements/CodeBlock"
+import Icon from "@components/elements/Icon"
 import List from "@components/elements/List"
 import Radio from "@components/elements/Radio"
 import Select from "@components/elements/Select"
@@ -85,11 +86,18 @@ export default function Theme() {
           <div className={s.row}>
             <Button>Primary</Button>
             <Button disabled>Disabled</Button>
-            <Button variant="primary-outline">Primary outline</Button>
+            <Button variant="primary-outline">
+              Primary outline
+              <Icon name="code" />
+            </Button>
             <Button variant="primary-outline" disabled>
               Disabled
             </Button>
             <Button className={s.pill}>Class override</Button>
+            <Button>
+              <Icon name="download" />
+              With icon
+            </Button>
           </div>
         </section>
 

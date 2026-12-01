@@ -1,0 +1,9 @@
+/* Layered, so a passed className wins whatever order the files load in */
+@layer icon {
+  /* Sized here, not with library props, so a swapped-in SVG matches */
+  .icon {
+    flex-shrink: 0;
+    width: 1.25em;
+    height: 1.25em;
+  }
+}
