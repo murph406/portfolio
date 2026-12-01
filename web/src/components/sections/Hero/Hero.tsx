@@ -3,6 +3,7 @@ import resume from "@/generated/resume.json"
 import profile from "@assets/images/profile.jpg"
 import Button from "@components/elements/Button"
 import Icon from "@components/elements/Icon"
+import useRotatingIndex from "@hooks/useRotatingIndex"
 import fullName from "@lib/Name/fullName"
 
 import s from "./Hero.module.css"
@@ -10,8 +11,23 @@ import s from "./Hero.module.css"
 const { title, location } = resume.header
 const downloadName = `${fullName.replaceAll(" ", "-")}-Resume.docx`
 const repoUrl = "https://github.com/murph406/portfolio"
+const taglineDelay = 15000
+
+const taglines = [
+  <>
+    I build it, ship it, and keep it <em>running</em>.
+  </>,
+  <>
+    From first <em>commit</em> to production.
+  </>,
+  <>
+    I build the interface and everything <em>behind</em> it.
+  </>,
+]
 
 export default function Hero() {
+  const activeTagline = useRotatingIndex(taglines.length, taglineDelay)
+
   return (
     <section className={s.hero}>
       <div className={s.inner}>
@@ -24,7 +40,15 @@ export default function Hero() {
         <img className={s.photo} src={profile} alt={`Portrait of ${fullName}`} width={634} height={640} />
         <div>
           <h2 className={s.tagline}>
-            I build it, ship it, and keep it <em>running</em>.
+            {/* Screen readers get one steady line; the changing ones are visual only */}
+            <span className={s.srOnly}>{taglines[0]}</span>
+            <span className={s.rotator} aria-hidden="true">
+              {taglines.map((tagline, index) => (
+                <span key={index} className={s.line} data-active={index === activeTagline}>
+                  {tagline}
+                </span>
+              ))}
+            </span>
           </h2>
           <div className={s.actions}>
             <Button variant="on-primary" href="/resume.docx" download={downloadName}>

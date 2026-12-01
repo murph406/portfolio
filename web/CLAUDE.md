@@ -51,6 +51,7 @@ The app imports `src/generated/resume.json`, which is gitignored. On a fresh clo
 ## Quality Bars
 
 - Accessibility: WCAG 2.2 AA. New and changed UI must meet it; existing code has not been fully checked yet
+- Accepted exception: the Hero's rotating tagline has no pause control, so it doesn't meet 2.2.2 (Pause, Stop, Hide). It doesn't rotate under `prefers-reduced-motion`. Don't add a button without asking
 - Don't use `--primary` as text color (about 3.35:1 on the dark `--surface-1`; normal text needs 4.5:1). Exception: a button with an `--on-primary` (white) fill on a `--primary` background (about 5.3:1)
 - Respect `prefers-reduced-motion`
 - Browser support: roughly Chrome/Edge 123+, Firefox 128+, Safari 18+
