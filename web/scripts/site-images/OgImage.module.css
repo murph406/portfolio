@@ -1,0 +1,46 @@
+/* Fixed sizes: it's only ever drawn at 1200x630 */
+.image {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xl);
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  padding-inline: calc(var(--space-xl) * 3);
+}
+
+.name,
+.role,
+.location {
+  margin: 0;
+}
+
+.name {
+  font-size: 5.25rem;
+  line-height: 1.1;
+}
+
+.role,
+.location {
+  color: var(--on-primary-2);
+  font-size: 2.25rem;
+  text-transform: capitalize;
+}
+
+.role {
+  margin-top: var(--space-lg);
+}
+
+.location {
+  margin-top: var(--space-sm);
+}
+
+.photo {
+  flex-shrink: 0;
+  width: 22rem;
+  height: 22rem;
+  object-fit: cover;
+  border: 2px solid var(--on-primary-glow);
+  border-radius: 50%;
+}

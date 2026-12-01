@@ -3,7 +3,7 @@
 ## Components
 
 - `entries/<target>/` holds what boots one build: `index.tsx`, plus `router.ts` if it routes. Pages and everything else stay shared in `src/`.
-- `components/elements/` holds single building blocks: bare controls (`Radio`, `Checkbox`, `TextInput`, `TextArea`, `Select`), `Button`, content blocks (`Table`, `List`, `CodeBlock`, `Blockquote`), `Icon` and `Logo`.
+- `components/elements/` holds single building blocks: bare controls (`Radio`, `Checkbox`, `TextInput`, `TextArea`, `Select`), `Button`, content blocks (`Table`, `List`, `CodeBlock`, `Blockquote`), `Icon`, `Logo` and `PrimaryFill` (the green gradient surface and its text color; layout and corners come from a passed `className`).
 - Icons go through `Icon` (`<Icon name="download" />`). It is the only file that imports `lucide-react`, so swapping an icon or the whole set happens in its name-to-component map; any SVG component fits. Name entries for what they're for, not how they look. Icons are decorative (`aria-hidden`), so always pair one with visible text. In a `Button`, pass it as a child beside the label.
 - If a component in `elements/` or `composites/` covers an element, use it instead of the raw tag (`Button`, not `<button>`). If it can't do what's needed, ask before extending it.
 - `Button` owns the button look. Pick its look with `variant`: `primary` (green, the default) or `on-primary` (white, only on a `--primary` fill), each with an `-outline` form (no fill) for a secondary action. A passed `className` wins over its styles; use it for placement and one-off changes. With an `href` it renders a link.
@@ -67,7 +67,7 @@ Reference: `web/src/styles/global/theme.css`.
 
 ### Layers
 
-1. **Foundation:** one hex per color (`--primary`), the value to change to re-theme. `--on-primary` is the color drawn on top of it, and `--on-primary-2` is a faint tint of it for secondary text. After re-theming, run `npm run web:favicons`.
+1. **Foundation:** one hex per color (`--primary`), the value to change to re-theme. `--on-primary` is the color drawn on top of it, and `--on-primary-2` is a faint tint of it for secondary text. After re-theming, run `npm run web:site-images` (favicons and preview image).
 2. **Tokens:** named by role (`--surface-1`, `--text-2`), written once as `light-dark(<light>, <dark>)`. Each side takes its hue from the foundation with `hsl(from var(--primary) h <s> <l>)`; keep `s` or `l` to inherit it. Exception: tokens for content and gradients on a `--primary` fill (`--on-primary-*`, `--primary-fill-*`) are the same in light and dark, so they skip `light-dark()`.
 3. **Switch:** `color-scheme: light dark` on `:root` lets the system theme pick the side, live. No JavaScript.
 

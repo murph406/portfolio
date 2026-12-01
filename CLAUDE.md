@@ -146,7 +146,7 @@ Enforcement (CLAUDE.md is guidance; these are the hard limits):
 - Build (web): `npm run web:build` (typechecks, then builds `web/dist/main/` and `web/dist/maintenance/`)
 - Typecheck (web): `npm --prefix web run typecheck`
 - Lint (web): `npm run web:lint`
-- Favicons (web): `npm run web:favicons` (builds the resume for the initials, then regenerates them from `Logo`; needs Google Chrome)
+- Site images (web): `npm run web:site-images` (builds the resume, then regenerates the favicons from `Logo` and the link preview image from `OgImage`; needs Google Chrome)
 - Lint (infra): `sam validate --lint --template-file infra/index.yaml --region us-east-1`
 - Install (api): `npm --prefix api install`
 - Dev (api): `npm run api:start` (serves `http://localhost:8000`, needs SAM CLI and Docker; restart after template changes)
@@ -181,7 +181,7 @@ Solo repo, no PRs required
 
 ## Claude Assets (`/.claude`)
 
-- `skills/`: `favicons`
+- `skills/`: `site-images`
 - `rules/`: `templates.md` (one block at a time for template YAML)
 - `settings.json`: asks before any template edit, denies `aws` commands
 - No custom agents. Any agents used will be pre-built and integrated, never defined in this repo; agent rules stay locked down until I decide otherwise

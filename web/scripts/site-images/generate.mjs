@@ -1,6 +1,7 @@
 /*
- * Renders the Logo component in the installed Google Chrome and writes the favicon files.
- * Usage: npm run favicons [-- <output dir>]
+ * Renders components in the installed Google Chrome: the Logo for the favicon files, and OgImage for the link
+ * preview image.
+ * Usage: npm run site-images [-- <output dir>]  (an output dir gets every file, preview image included)
  */
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
@@ -13,6 +14,10 @@ import { createServer } from "vite"
 const webDir = fileURLToPath(new URL("../..", import.meta.url))
 const outDir = path.resolve(process.argv[2] ?? path.join(webDir, "public/favicon"))
 
+// At the site root by default, beside the favicon folder
+const ogFile = path.join(process.argv[2] ? outDir : path.join(webDir, "public"), "og-image.png")
+const OG_SIZE = { width: 1200, height: 630 }
+
 const PNG_FILES = {
   "favicon-16x16.png": 16,
   "favicon-32x32.png": 32,
@@ -23,16 +28,18 @@ const PNG_FILES = {
 const ICO_SIZES = [16, 32, 48]
 
 // A fresh page per size: resizing one page can screenshot a half-repainted frame
-async function renderPng(browser, url, size) {
-  const page = await browser.newPage({ viewport: { width: size, height: size } })
+async function renderPng(browser, url, { width, height }, selector) {
+  const page = await browser.newPage({ viewport: { width, height } })
   const errors = []
   page.on("pageerror", (error) => errors.push(error))
 
   await page.goto(url)
-  await page.waitForSelector("svg", { timeout: 10_000 }).catch((error) => {
+  await page.waitForSelector(selector, { timeout: 10_000 }).catch((error) => {
     throw errors[0] ?? error
   })
   await page.evaluate(() => document.fonts.ready)
+  // A screenshot doesn't wait for photos on its own; decode() also fails on a broken one
+  await page.evaluate(() => Promise.all(Array.from(document.images, (image) => image.decode())))
 
   const png = await page.screenshot({ type: "png" })
   await page.close()
@@ -68,21 +75,24 @@ async function main() {
     await server.listen()
     browser = await chromium.launch({ channel: "chrome" })
 
-    const url = new URL("scripts/favicons/index.html", server.resolvedUrls.local[0]).href
+    const url = new URL("scripts/site-images/index.html", server.resolvedUrls.local[0]).href
 
     await mkdir(outDir, { recursive: true })
 
     for (const [file, size] of Object.entries(PNG_FILES)) {
-      await writeFile(path.join(outDir, file), await renderPng(browser, url, size))
+      await writeFile(path.join(outDir, file), await renderPng(browser, url, { width: size, height: size }, "svg"))
     }
 
     const icoImages = []
     for (const size of ICO_SIZES) {
-      icoImages.push({ size, png: await renderPng(browser, url, size) })
+      icoImages.push({ size, png: await renderPng(browser, url, { width: size, height: size }, "svg") })
     }
     await writeFile(path.join(outDir, "favicon.ico"), toIco(icoImages))
 
+    await writeFile(ogFile, await renderPng(browser, `${url}?asset=og`, OG_SIZE, "img"))
+
     console.log(`Wrote ${Object.keys(PNG_FILES).length + 1} files to ${outDir}`)
+    console.log(`Wrote ${ogFile}`)
   } finally {
     await browser?.close()
     await server.close()

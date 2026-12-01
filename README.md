@@ -77,7 +77,7 @@ To send requests from [Bruno](https://www.usebruno.com) instead, open the `api/b
 | `npm run web:start:maintenance` | Run the maintenance page locally      |
 | `npm run web:build`             | Typecheck and build both targets      |
 | `npm run web:lint`              | Lint the web app                      |
-| `npm run web:favicons`          | Regenerate favicons (needs Chrome)    |
+| `npm run web:site-images`       | Regenerate site images (needs Chrome) |
 | `npm run api:start`             | Run the API locally (needs Docker)    |
 | `npm run api:docs`              | Serve the API docs locally            |
 | `npm run api:build`             | Build the API with SAM                |

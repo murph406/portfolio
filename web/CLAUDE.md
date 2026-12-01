@@ -32,10 +32,10 @@ Vite + React SPA. Build-time prerendering can be added later if link previews/SE
 - Preview: `npm run preview` (main); maintenance: `VITE_BUILD_TARGET=maintenance npm run preview`
 - Typecheck: `npm run typecheck`
 - Lint: `npm run lint` (autofix: `npm run lint:fix`)
-- Favicons: `npm run favicons`
+- Favicons and preview image: `npm run site-images`
 - Test: TODO
 
-The app imports `src/generated/resume.json`, which is gitignored. On a fresh clone, or after editing `resume/resume.yaml`, run `npm run resume:build` from the root before dev, lint, typecheck or build. The root `web:start:*` and `web:favicons` scripts do it for you; `web:lint`, `web:build` and the commands above don't.
+The app imports `src/generated/resume.json`, which is gitignored. On a fresh clone, or after editing `resume/resume.yaml`, run `npm run resume:build` from the root before dev, lint, typecheck or build. The root `web:start:*` and `web:site-images` scripts do it for you; `web:lint`, `web:build` and the commands above don't.
 
 ## Conventions
 
@@ -56,7 +56,7 @@ The app imports `src/generated/resume.json`, which is gitignored. On a fresh clo
 - Respect `prefers-reduced-motion`
 - Browser support: roughly Chrome/Edge 123+, Firefox 128+, Safari 18+
 - Link previews: the static title, meta description and Open Graph tags are in `index.html` (shared by both builds), and the app name is in `public/favicon/site.webmanifest`. Both hardcode the name, title and location, so update them when those change in `resume/resume.yaml`
-- TODO: preview image (`og:image`)
+- Preview image: `public/og-image.png` is generated from `scripts/site-images/OgImage.tsx` (see the `site-images` skill). Never edit it by hand; regenerate it when the name, title, location, photo or colors change
 
 ## SPA on CloudFront
 
