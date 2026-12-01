@@ -7,7 +7,7 @@
   --gutter: clamp(1.25rem, 5vw, 3rem);
   --page-inline: max(var(--gutter), (100% - var(--content-max)) / 2);
   /* Full height of the fixed header, so content below it can leave room */
-  --header-height: 6.5rem;
+  --header-height: 5.5rem;
 
   /* Spacing scale */
   --space-xs: 0.25rem;
@@ -21,4 +21,10 @@
   /* Borders of form controls */
   --border-width: 1.5px;
   --transition: 0.25s ease-out;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --header-height: 6.5rem;
+  }
 }

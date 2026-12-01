@@ -36,6 +36,8 @@
         translate var(--transition),
         box-shadow var(--transition),
         opacity var(--transition);
+      /* Keeps the button on its own layer, so the icon doesn't shift as a transition starts and ends */
+      will-change: scale, translate, opacity;
     }
 
     @media (hover: hover) {
