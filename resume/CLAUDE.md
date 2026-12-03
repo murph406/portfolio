@@ -6,7 +6,7 @@
 
 ## Career Data Rules
 
-These apply to `resume.yaml`, today's source of career facts.
+These apply to `site/resume.yaml`, today's source of career facts.
 
 - Only I add or change facts here. Claude may propose edits but must not apply them without approval
 - Every claim must be true and defensible in an interview
@@ -14,7 +14,7 @@ These apply to `resume.yaml`, today's source of career facts.
 
 ## What Exists
 
-- `npm run resume:build [path/to/resume.yaml]` reads the YAML (default `resume.yaml`), checks it with Zod and writes `web/public/resume.docx` and `web/src/generated/resume.json`
+- `npm run resume:build [path/to/resume.yaml]` reads the YAML (default `site/resume.yaml`), checks it with Zod and writes `web/public/resume.docx` and `web/src/generated/resume.json`
 - Every build overwrites both files, including a build from another path. They are gitignored; never commit them
 - The web pipeline builds both from `resume.yaml` before linting and building the web app, and typechecks and lints this tool. The site serves the `.docx` and renders from the JSON: the home page's resume blocks, the Hero, the footer, the name in page titles and the logo initials. A change to the shape in `src/schema.ts` can break the web build. After editing `resume.yaml`, commit only the YAML
 - TypeScript run directly by Node, with `docx`, `yaml` and `zod`, in `src/`. Check with `npm run resume:typecheck` and `npm run resume:lint`
@@ -40,7 +40,7 @@ job posting           ┘
 
 ## Privacy
 
-- `resume.yaml`, `web/public/resume.docx` and `web/src/generated/resume.json` are public, email included
+- `site/resume.yaml`, `web/public/resume.docx` and `web/src/generated/resume.json` are public, email included
 - No phone number anywhere: not in the YAML, the `.docx`, the JSON or the schema
 - No real career data in code, examples or fixtures
 - History files, saved postings, tailored resumes and cover letters have no home yet (see Open TODOs). Don't create or commit any until one is decided

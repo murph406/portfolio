@@ -9,6 +9,7 @@ import { renderDocx } from './render.ts'
 import { resumeSchema } from './schema.ts'
 
 const resumeDir = path.resolve(import.meta.dirname, '..')
+const siteDir = path.resolve(resumeDir, '..', 'site')
 const webDir = path.resolve(resumeDir, '..', 'web')
 const docxPath = path.join(webDir, 'public', 'resume.docx')
 const jsonPath = path.join(webDir, 'src', 'generated', 'resume.json')
@@ -17,7 +18,7 @@ const resumeFileName = 'resume.yaml'
 // npm runs scripts from resume/. Through the root resume:build script, a relative path argument is from the repo root
 const inputPath = process.argv[2]
   ? path.resolve(process.env.INIT_CWD ?? process.cwd(), process.argv[2])
-  : path.join(resumeDir, resumeFileName)
+  : path.join(siteDir, resumeFileName)
 
 const check = <T>(schema: z.ZodType<T>, value: unknown, file: string): T => {
   const result = schema.safeParse(value)

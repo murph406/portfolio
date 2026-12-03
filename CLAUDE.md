@@ -49,7 +49,7 @@ Part first, then what it is. The same part word is used in folders, scripts, wor
 - **Web:** TypeScript, React, Vite SPA. react-router, CSS Modules (see web/CLAUDE.md)
 - **API:** API Gateway + Lambda, TypeScript on Node 24, bundled with esbuild by SAM, one Lambda per route. Only the health check (`GET /api/v1`) so far. Deployed as its own stack and served by the site's CloudFront distribution at `/api/v1*`. Docs are OpenAPI + Swagger UI, served locally and never deployed. Requests are tried with the Bruno collection in `api/bruno/`
 - **Infra:** AWS CloudFormation, CloudFront + S3 for static hosting
-- **Resume:** local TypeScript CLI that builds `web/public/resume.docx` and `web/src/generated/resume.json` from `resume/resume.yaml` (the gold-standard resume), checked with Zod. Tailoring a draft to a job posting with a model is planned, not built (see `resume/CLAUDE.md`)
+- **Resume:** local TypeScript CLI that builds `web/public/resume.docx` and `web/src/generated/resume.json` from `site/resume.yaml` (the gold-standard resume), checked with Zod. Tailoring a draft to a job posting with a model is planned, not built (see `resume/CLAUDE.md`)
 - **Monorepo:** npm, no workspaces; root scripts call each package with `npm --prefix`
 - **CI/CD:** GitHub Actions. `deploy-all.yaml` holds the triggers and calls the others for changed parts in the order api, infra, web. `api.yaml` typechecks, lints, builds and deploys the API stack. `web.yaml` builds `resume.docx` and `resume.json`, lints the web app, typechecks and lints the resume tool, builds the web app, uploads the main and maintenance builds to their S3 buckets and invalidates CloudFront; `infra.yaml` creates the SAM CLI bucket if missing, reads the API ID from the API stack's output, then packages and deploys the stack. `site-maintenance.yaml` is run by hand to turn a stage's maintenance page on or off (see `infra/CLAUDE.md`)
 - **CI AWS auth:** access keys in GitHub secrets (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`). This is my chosen standard for now; OIDC may replace it later, so don't switch without asking
@@ -83,7 +83,7 @@ Part first, then what it is. The same part word is used in folders, scripts, wor
 
 ## Core Principles
 
-- **Sharpen, never invent.** AI improves what is true; it never fabricates experience, metrics, titles, dates or skills. Any career claim must trace back to `resume/resume.yaml`; in resume factory output, to the history files (location undecided). If a fact is missing, ask. Do not fill the gap.
+- **Sharpen, never invent.** AI improves what is true; it never fabricates experience, metrics, titles, dates or skills. Any career claim must trace back to `site/resume.yaml`; in resume factory output, to the history files (location undecided). If a fact is missing, ask. Do not fill the gap.
 - **Ask before acting outside the code.** Proposing is free; deploying, deleting and spending money are not (see Guardrails).
 - **Small, reviewable changes.** One concern per change. Explain the why, not just the what.
 - **Types end to end.** Shared contracts between web and API; no `any` without a comment explaining why.

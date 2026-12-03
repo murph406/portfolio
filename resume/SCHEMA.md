@@ -1,7 +1,7 @@
 # Resume shape and format
 
 The structure and formatting of the gold-standard resume. Content changes; these rules do not.
-The content is `resume.yaml` and the Zod form of these rules is `src/schema.ts`. Values here are placeholders only.
+The content is `site/resume.yaml` and the Zod form of these rules is `src/schema.ts`. Values here are placeholders only.
 
 ## Object shape
 

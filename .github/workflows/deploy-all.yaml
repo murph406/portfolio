@@ -31,6 +31,7 @@ jobs:
             web:
               - 'web/**'
               - 'resume/**'
+              - 'site/**'
               - 'package.json'
               - '.github/workflows/web.yaml'
 

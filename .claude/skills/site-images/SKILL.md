@@ -8,7 +8,7 @@ description: Regenerate the favicon files in web/public/favicon and the link pre
 The components are the source of truth. Never edit the images by hand.
 
 - Favicons: `web/src/components/elements/Logo`
-- Preview image (`og:image`): `web/scripts/site-images/OgImage.tsx`, on `web/src/components/elements/PrimaryFill`, with the name, title and location from `resume/resume.yaml`
+- Preview image (`og:image`): `web/scripts/site-images/OgImage.tsx`, on `web/src/components/elements/PrimaryFill`, with the name, title and location from `site/resume.yaml`
 
 1. From the repo root, run `npm run web:site-images`. It writes both, and needs Google Chrome installed.
 2. Open every PNG in `web/public/favicon/` and `web/public/og-image.png`, not a sample. Favicons must match the Logo: one centered copy of the letters, nothing clipped, expected colors. The preview image must be 1200x630, with all its text and the photo drawn and nothing clipped or wrapped badly.
