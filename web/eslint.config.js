@@ -83,6 +83,8 @@ export default defineConfig([
             { pattern: "react", group: "builtin", position: "before" },
             { pattern: "react-dom{,/**}", group: "builtin", position: "before" },
             { pattern: "@/**", group: "internal", position: "before" },
+            // Resolves to ../site, outside the project, so the plugin would otherwise file it under external
+            { pattern: "@site/**", group: "internal", position: "before" },
           ],
           pathGroupsExcludedImportTypes: ["react", "react-dom"],
           "newlines-between": "always",

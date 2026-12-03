@@ -35,7 +35,7 @@ Vite + React SPA. Build-time prerendering can be added later if link previews/SE
 - Favicons and preview image: `npm run site-images`
 - Test: TODO
 
-The app imports `src/generated/resume.json`, which is gitignored. On a fresh clone, or after editing `site/resume.yaml`, run `npm run resume:build` from the root before dev, lint, typecheck or build. The root `web:start:*` and `web:site-images` scripts do it for you; `web:lint`, `web:build` and the commands above don't.
+The app imports `src/generated/resume.json`, and `theme.css` imports `src/generated/primary.css` (`--primary`, from `site/site.yaml`). Both are gitignored. The profile photo is `site/profile.jpg`, imported as `@site/profile.jpg`. On a fresh clone, or after editing `site/resume.yaml` or `site/site.yaml`, run `npm run resume:build` from the root before dev, lint, typecheck or build. The root `web:start:*` and `web:site-images` scripts do it for you; `web:lint`, `web:build` and the commands above don't.
 
 ## Conventions
 

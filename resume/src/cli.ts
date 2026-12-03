@@ -6,14 +6,16 @@ import { parse } from 'yaml'
 import { z } from 'zod'
 
 import { renderDocx } from './render.ts'
-import { resumeSchema } from './schema.ts'
+import { resumeSchema, siteSchema } from './schema.ts'
 
 const resumeDir = path.resolve(import.meta.dirname, '..')
 const siteDir = path.resolve(resumeDir, '..', 'site')
 const webDir = path.resolve(resumeDir, '..', 'web')
 const docxPath = path.join(webDir, 'public', 'resume.docx')
 const jsonPath = path.join(webDir, 'src', 'generated', 'resume.json')
+const cssPath = path.join(webDir, 'src', 'generated', 'primary.css')
 const resumeFileName = 'resume.yaml'
+const siteFileName = 'site.yaml'
 
 // npm runs scripts from resume/. Through the root resume:build script, a relative path argument is from the repo root
 const inputPath = process.argv[2]
@@ -31,13 +33,19 @@ const main = async () => {
   const data: unknown = parse(await readFile(inputPath, 'utf8'), { schema: 'failsafe' })
   const resume = check(resumeSchema, data, inputPath)
 
+  const sitePath = path.join(siteDir, siteFileName)
+  const site = check(siteSchema, parse(await readFile(sitePath, 'utf8'), { schema: 'failsafe' }), sitePath)
+
   await mkdir(path.dirname(docxPath), { recursive: true })
-  await writeFile(docxPath, await renderDocx(resume))
+  await writeFile(docxPath, await renderDocx(resume, site))
   console.log(`Wrote ${docxPath}`)
 
   await mkdir(path.dirname(jsonPath), { recursive: true })
   await writeFile(jsonPath, `${JSON.stringify(resume, null, 2)}\n`)
   console.log(`Wrote ${jsonPath}`)
+
+  await writeFile(cssPath, `:root {\n  --primary: ${site.primaryColor};\n}\n`)
+  console.log(`Wrote ${cssPath}`)
 }
 
 main().catch((error: unknown) => {

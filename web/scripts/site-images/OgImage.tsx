@@ -1,7 +1,8 @@
 // The link preview image (og:image), laid out for a 1200x630 viewport
 import resume from "@/generated/resume.json"
 
-import profile from "@assets/images/profile.jpg"
+import profile from "@site/profile.jpg"
+
 import PrimaryFill from "@components/elements/PrimaryFill"
 import fullName from "@lib/Name/fullName"
 

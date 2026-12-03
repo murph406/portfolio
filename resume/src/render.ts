@@ -3,13 +3,12 @@
 import { AlignmentType, BorderStyle, Document, LevelFormat, Packer, Paragraph, TextRun } from 'docx'
 import type { IParagraphOptions } from 'docx'
 
-import type { Resume } from './schema.ts'
+import type { Resume, Site } from './schema.ts'
 
 const FONT = 'Calibri'
 const BLACK = '000000'
 const DARK = '222222'
 const GRAY = '555555'
-const GREEN = '1d7a4e'
 
 const SIZE = { name: 40, contact: 18, heading: 22, large: 22, body: 20 }
 
@@ -22,9 +21,9 @@ const run = (text: string, color = BLACK, size = SIZE.body, bold = false) =>
 const paragraph = (before: number, after: number, children: TextRun[], options: IParagraphOptions = {}) =>
   new Paragraph({ ...options, spacing: { before, after }, children })
 
-const heading = (title: string) =>
-  paragraph(320, 80, [run(title, GREEN, SIZE.heading, true)], {
-    border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: GREEN, space: 0 } }
+const heading = (title: string, color: string) =>
+  paragraph(320, 80, [run(title, color, SIZE.heading, true)], {
+    border: { bottom: { style: BorderStyle.SINGLE, size: 4, color, space: 0 } }
   })
 
 const bulletList = (bullets: { text: string }[]) =>
@@ -38,7 +37,7 @@ const dates = ({ startDate, endDate }: { startDate: string, endDate: string }) =
 
 const fullName = ({ firstName, lastName }: Resume['header']) => `${firstName} ${lastName}`
 
-const body = ({ header, summary, skills, experience, projects, volunteer, education }: Resume) => [
+const body = ({ header, summary, skills, experience, projects, volunteer, education }: Resume, color: string) => [
   paragraph(0, 40, [run(fullName(header), DARK, SIZE.name, true)]),
   paragraph(0, 20, [run(
     [header.location, header.email, header.website].join(SEPARATOR),
@@ -46,10 +45,10 @@ const body = ({ header, summary, skills, experience, projects, volunteer, educat
     SIZE.contact
   )]),
 
-  heading('SUMMARY'),
+  heading('SUMMARY', color),
   paragraph(0, 0, [run(summary)]),
 
-  heading('TECHNICAL SKILLS'),
+  heading('TECHNICAL SKILLS', color),
   ...skills.map(({ label, items }, index) =>
     paragraph(index === 0 ? 80 : 40, 40, [
       run(`${label}:  `, DARK, SIZE.body, true),
@@ -57,7 +56,7 @@ const body = ({ header, summary, skills, experience, projects, volunteer, educat
     ])
   ),
 
-  heading('EXPERIENCE'),
+  heading('EXPERIENCE', color),
   ...experience.flatMap((job) => [
     paragraph(200, 40, [
       run(job.title, BLACK, SIZE.body, true),
@@ -66,7 +65,7 @@ const body = ({ header, summary, skills, experience, projects, volunteer, educat
     ...bulletList(job.bullets)
   ]),
 
-  ...(projects.length > 0 ? [heading('PROJECTS')] : []),
+  ...(projects.length > 0 ? [heading('PROJECTS', color)] : []),
   ...projects.flatMap((project) => [
     paragraph(200, 40, [
       run(project.name, DARK, SIZE.large, true),
@@ -75,7 +74,7 @@ const body = ({ header, summary, skills, experience, projects, volunteer, educat
     ...bulletList(project.bullets)
   ]),
 
-  heading('VOLUNTEER'),
+  heading('VOLUNTEER', color),
   ...volunteer.map(({ organization, role, description }) =>
     paragraph(80, 0, [
       run(organization, BLACK, SIZE.body, true),
@@ -83,7 +82,7 @@ const body = ({ header, summary, skills, experience, projects, volunteer, educat
     ])
   ),
 
-  heading('EDUCATION'),
+  heading('EDUCATION', color),
   ...education.map((entry) =>
     paragraph(80, 0, [
       run(entry.school, DARK, SIZE.large, true),
@@ -92,7 +91,7 @@ const body = ({ header, summary, skills, experience, projects, volunteer, educat
   )
 ]
 
-export const renderDocx = (resume: Resume): Promise<Buffer> => {
+export const renderDocx = (resume: Resume, { primaryColor }: Site): Promise<Buffer> => {
   const name = fullName(resume.header)
   const document = new Document({
     title: `${name} Resume`,
@@ -128,7 +127,8 @@ export const renderDocx = (resume: Resume): Promise<Buffer> => {
           margin: { top: 1080, bottom: 1080, left: 1260, right: 1260, header: 708, footer: 708 }
         }
       },
-      children: body(resume)
+      // docx wants the hex without the leading #
+      children: body(resume, primaryColor.slice(1))
     }]
   })
 

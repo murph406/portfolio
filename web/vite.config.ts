@@ -14,5 +14,7 @@ if (!targets.includes(target)) {
 export default defineConfig({
   plugins: [react()],
   resolve: { tsconfigPaths: true },
+  // site/ sits outside the web root; the dev server refuses to serve files from it otherwise
+  server: { fs: { allow: [".."] } },
   build: { outDir: `dist/${target}` },
 })

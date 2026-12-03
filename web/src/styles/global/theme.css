@@ -1,10 +1,11 @@
+@import "../../generated/primary.css";
+
 /*
  * Color theme. Pattern: web/PATTERNS.md
  * Each token is light-dark(<light>, <dark>), following the element's color-scheme.
  */
 :root {
-  /* Foundation: change this hex to re-theme */
-  --primary: #1d7a4e;
+  /* Foundation: --primary comes from site/site.yaml (generated/primary.css) */
   --red: #ed4337;
 
   /* Content drawn on a --primary fill */

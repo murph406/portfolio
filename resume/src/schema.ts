@@ -53,3 +53,9 @@ export const resumeSchema = z.strictObject({
 })
 
 export type Resume = z.infer<typeof resumeSchema>
+
+export const siteSchema = z.strictObject({
+  primaryColor: z.string().regex(/^#[0-9a-f]{6}$/i, 'expected a 6-digit hex color such as "#1d7a4e"')
+})
+
+export type Site = z.infer<typeof siteSchema>

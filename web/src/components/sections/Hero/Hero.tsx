@@ -1,6 +1,7 @@
 import resume from "@/generated/resume.json"
 
-import profile from "@assets/images/profile.jpg"
+import profile from "@site/profile.jpg"
+
 import Button from "@components/elements/Button"
 import Icon from "@components/elements/Icon"
 import PrimaryFill from "@components/elements/PrimaryFill"

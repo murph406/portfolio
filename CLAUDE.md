@@ -28,6 +28,7 @@ Methodology follows [*Job Hunting in the Age of AI* (Jerome Hardaway, master.dev
 /web/                   TypeScript React SPA → S3 + CloudFront        (see web/CLAUDE.md)
 /api/                   API Gateway + Lambda (no VPC), own stack       (see api/CLAUDE.md)
 /infra/                 CloudFormation stacks                          (see infra/CLAUDE.md)
+/site/                  Site content, all in one place: resume.yaml, site.yaml (primary color), profile.jpg
 /resume/                YAML → .docx; tailoring factory planned       (see resume/CLAUDE.md)
 /shared/                Shared types / API contracts                   (not created)
 /plans/                 Feature plans, local only (gitignored)
@@ -38,7 +39,7 @@ Methodology follows [*Job Hunting in the Age of AI* (Jerome Hardaway, master.dev
 
 Part first, then what it is. The same part word is used in folders, scripts, workflows and AWS.
 
-- Parts: `Web` (browser app, `web/`), `Api` (backend, `api/`), `Site` (shared by everything on the domain, no folder), `Resume` (local tool, `resume/`; no AWS resources or workflow). A new part gets its own word
+- Parts: `Web` (browser app, `web/`), `Api` (backend, `api/`), `Site` (shared by everything on the domain; its content lives in `site/`), `Resume` (local tool, `resume/`; no AWS resources or workflow). A new part gets its own word
 - AWS logical ID: `<Part><Thing>` (`WebCachePolicy`). Physical name: `${Project}-${Stage}-<part>-<thing>`
 - Root script: `<part>:<task>` (`web:build`). Workflow: `<part>.yaml` (`deploy-all.yaml` calls them)
 - A resource tied to no single part keeps a descriptive name (`LambdaEdgeRole`)
@@ -49,7 +50,7 @@ Part first, then what it is. The same part word is used in folders, scripts, wor
 - **Web:** TypeScript, React, Vite SPA. react-router, CSS Modules (see web/CLAUDE.md)
 - **API:** API Gateway + Lambda, TypeScript on Node 24, bundled with esbuild by SAM, one Lambda per route. Only the health check (`GET /api/v1`) so far. Deployed as its own stack and served by the site's CloudFront distribution at `/api/v1*`. Docs are OpenAPI + Swagger UI, served locally and never deployed. Requests are tried with the Bruno collection in `api/bruno/`
 - **Infra:** AWS CloudFormation, CloudFront + S3 for static hosting
-- **Resume:** local TypeScript CLI that builds `web/public/resume.docx` and `web/src/generated/resume.json` from `site/resume.yaml` (the gold-standard resume), checked with Zod. Tailoring a draft to a job posting with a model is planned, not built (see `resume/CLAUDE.md`)
+- **Resume:** local TypeScript CLI that builds `web/public/resume.docx` and `web/src/generated/resume.json` from `site/resume.yaml` (the gold-standard resume), checked with Zod. It also reads `site/site.yaml` for the primary color: the `.docx` uses it and the web app gets it as `web/src/generated/primary.css`. The profile photo is `site/profile.jpg` (imported in web as `@site/profile.jpg`). Tailoring a draft to a job posting with a model is planned, not built (see `resume/CLAUDE.md`)
 - **Monorepo:** npm, no workspaces; root scripts call each package with `npm --prefix`
 - **CI/CD:** GitHub Actions. `deploy-all.yaml` holds the triggers and calls the others for changed parts in the order api, infra, web. `api.yaml` typechecks, lints, builds and deploys the API stack. `web.yaml` builds `resume.docx` and `resume.json`, lints the web app, typechecks and lints the resume tool, builds the web app, uploads the main and maintenance builds to their S3 buckets and invalidates CloudFront; `infra.yaml` creates the SAM CLI bucket if missing, reads the API ID from the API stack's output, then packages and deploys the stack. `site-maintenance.yaml` is run by hand to turn a stage's maintenance page on or off (see `infra/CLAUDE.md`)
 - **CI AWS auth:** access keys in GitHub secrets (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`). This is my chosen standard for now; OIDC may replace it later, so don't switch without asking

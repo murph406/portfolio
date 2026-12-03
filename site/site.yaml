@@ -1,0 +1,2 @@
+# Site settings that aren't resume content. Read by `npm run resume:build`
+primaryColor: "#1d7a4e"
