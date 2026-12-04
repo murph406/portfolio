@@ -1,27 +1,25 @@
 header:
   firstName: Ryan
   lastName: Murphy
-  title: Full stack software engineer
+  title: Full Stack Software Engineer
   location: Seattle, WA
   email: ryanmurphy125@gmail.com
   website: www.ryanmurphy.dev
 
 summary: >-
-  Frontend-focused full stack engineer with 5+ years building and owning production applications across React,
-  TypeScript, Node.js, and AWS. Architected and operated the app for Hoopfest, the largest 3-on-3 basketball
-  tournament in the world, managing client, API, and infrastructure end to end through live event operations.
-  Currently lead architect of a multi-tenant SaaS platform serving multiple government agency clients in
-  production. Proven track record owning features from design through deployment with strong CI/CD and testing
-  discipline. Thrives in collaborative, fast-paced environments where engineers are given real ownership and room
-  to grow.
+  Frontend-focused full stack engineer with 5+ years of experience building and owning production applications across
+  React, TypeScript, Node.js, and AWS. Currently lead architect of a multi-tenant SaaS platform serving government
+  agencies, and sole architect/operator of the mobile app for Hoopfest (the world's largest 3-on-3 basketball
+  tournament), managing client, API, and infrastructure end to end through live event spikes. Proven track record
+  owning systems from initial architecture through deployment with strong CI/CD and testing discipline.
 
 skills:
   - label: Frontend
     items: [React, React Native, Next.js, Vue, Nuxt, TypeScript, JavaScript, CSS/SCSS]
   - label: Backend
-    items: [Node.js, REST APIs, GraphQL]
-  - label: Infrastructure
-    items: ["AWS (CloudFormation, SAM, Lambda, API Gateway, S3, DynamoDB, CloudFront, Route 53)", Docker, CI/CD Pipelines]
+    items: [Node.js, REST APIs, GraphQL, Jest]
+  - label: Cloud & DevOps
+    items: ["AWS (CloudFormation, SAM, Lambda, ECS, ECR, API Gateway, S3, DynamoDB, CloudFront, Route 53)", Docker, CI/CD Pipelines]
   - label: Tools
     items: [Git, Xcode, Android Studio, Figma, Postman, Illustrator]
 
@@ -32,15 +30,15 @@ experience:
     endDate: 2026
     bullets:
       - text: >-
-          Architected and built a multi-tenant SaaS video platform from the ground up — including real-time video
+          Architected and built a multi-tenant SaaS video platform from the ground up, delivering real-time video
           playback, timeline scrubbing, event handling, multi-camera grid views, and live streaming across a hybrid
           VMS and cloud architecture.
       - text: >-
-          Designed and maintained CI/CD pipelines for frontend deployments across staging and production
-          environments.
+          Designed and built a custom component library from scratch, establishing platform-wide UI standards,
+          accessibility patterns, and technical conventions.
       - text: >-
-          Designed and built a custom component library from scratch, defining platform-wide UI standards and
-          technical conventions.
+          Engineered and maintained CI/CD pipelines for automated frontend deployments across staging and production
+          environments.
 
   - title: Senior Full Stack Engineer
     company: 14Four
@@ -48,16 +46,17 @@ experience:
     endDate: 2023
     bullets:
       - text: >-
-          Developed client-side applications using React (Next.js) and Vue (Nuxt) for brands including General
-          Mills, Pepsi, and Nike.
+          Developed responsive client-side applications using React (Next.js) and Vue (Nuxt) for enterprise brands
+          including General Mills, Pepsi, and Nike.
       - text: >-
-          Built scalable GraphQL APIs with AWS, Node.js, and Docker serving 50,000+ users across promotional
-          campaigns.
+          Built scalable GraphQL APIs with AWS, Node.js, and Docker serving 50,000+ users across high-traffic
+          promotional campaigns.
       - text: >-
-          Wrote integration tests with Jest covering core API functionality across GraphQL endpoints.
+          Rapidly provisioned and decommissioned cloud infrastructure and CI/CD pipelines across concurrent client
+          projects, delivering backend endpoints to frontend teams on tight campaign timelines.
       - text: >-
-          Rapidly provisioned and decommissioned cloud infrastructure and CI/CD pipelines across multiple
-          simultaneous client projects, delivering backend endpoints to frontend teams on tight campaign timelines.
+          Authored integration test suites with Jest to ensure reliability and prevent regressions across core GraphQL
+          API endpoints.
 
   - title: Frontend Engineer
     company: Gravity Jack
@@ -65,51 +64,48 @@ experience:
     endDate: Mar 2022
     bullets:
       - text: >-
-          Developed mobile-first iOS and Android applications and web apps for multiple clients simultaneously in a
+          Developed mobile-first iOS, Android, and web applications for multiple clients simultaneously in a
           fast-paced agency environment.
       - text: >-
-          Built and deployed AR-focused web applications using 8th Wall for multiple client projects.
+          Built and deployed augmented reality (AR) web experiences using 8th Wall for client campaigns.
       - text: >-
-          Contributed to front-end delivery across active projects including effort estimates and client-facing
-          status updates.
+          Owned frontend delivery milestones across active projects, providing technical effort estimates and
+          client-facing status updates.
 
 projects:
   - name: Hovi
-    descriptor: Case Management Platform — Full Stack
+    descriptor: Multi-Tenant Case Management Platform — Lead Architect
     startDate: 2023
     endDate: Present
     bullets:
       - text: >-
-          Architected and built a production multi-tenant case management platform serving real government agencies
-          across multiple social service programs (BRS, CPA, LifeSet, and others).
+          Architected and built a production multi-tenant SaaS platform serving government agencies across multiple
+          social service programs (BRS, CPA, LifeSet).
       - text: >-
           Designed a horizontally scalable micro-frontend architecture where each program runs as an independent SPA
-          under a shared root, enabling new programs to be onboarded without platform changes.
+          under a shared root, enabling new program onboarding with zero core platform changes.
       - text: >-
-          Built a shared component library from scratch consumed across all program frontends, balancing shared UI
+          Built a shared UI component library consumed across all program frontends, balancing design system
           consistency with per-program customization.
       - text: >-
-          Maintained isolated development, staging, and production environments with independent infrastructure and
-          deployment pipelines.
-      - text: >-
-          Defined all infrastructure as code in AWS CloudFormation — containerizing the API with Docker, deploying
-          through ECR and ECS, and serving each program frontend through independent S3 buckets and CloudFront
-          origins.
+          Defined all infrastructure as code in AWS CloudFormation—containerizing APIs with Docker (deployed via
+          ECR/ECS), serving program frontends via isolated S3 buckets and CloudFront origins, and maintaining
+          independent dev, staging, and production pipelines.
 
   - name: Hoopfest
-    descriptor: Mobile App — Full Stack
+    descriptor: Tournament Mobile App & Serverless Backend — Sole Architect
     startDate: 2019
     endDate: Present
     bullets:
       - text: >-
-          Built end-to-end cross-platform mobile app (iOS & Android) for the world's largest 3-on-3 basketball
-          tournament, driving 30K+ iOS downloads in a single event weekend.
+          Built and operated the end-to-end cross-platform mobile app (iOS & Android) for the world's largest
+          3-on-3 basketball tournament, driving 30,000+ iOS downloads in a single event weekend.
       - text: >-
-          Designed a serverless REST API on AWS (SAM, CloudFormation, API Gateway, Lambda, DynamoDB) with per-route
-          Lambda handlers for isolated, auto-scaling execution during live tournament operations.
+          Architected a serverless REST API on AWS (SAM, CloudFormation, API Gateway, Lambda, DynamoDB) using
+          per-route Lambda handlers for isolated, auto-scaling execution during live event traffic spikes.
       - text: >-
-          Implemented client-side caching, throttling, and CDNs to maintain performance under heavy load during
-          events.
+          Implemented client-side caching, request throttling, and CDN distribution to maintain low latency and
+          uptime under heavy concurrent load.
 
 volunteer:
   - organization: Camp Make-A-Dream
@@ -119,6 +115,6 @@ volunteer:
 
 education:
   - school: Seattle University
-    degree: B.A. Kinesiology
+    degree: B.A. in Kinesiology
     startDate: 2016
     endDate: 2020
