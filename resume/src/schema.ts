@@ -2,8 +2,7 @@
 import { z } from 'zod'
 
 const MAX_SUMMARY = 700
-const MAX_BULLET = 240
-const MAX_SKILL_LINE = 130
+const MAX_BULLET = 500
 
 // Values are written into the document as they are, so leftover Markdown would show up on the page
 const MARKDOWN = /^(#{1,6}|[-+*>])\s|\*[^*]+\*|\*\*|`|\[[^\]]*\]\([^)]*\)/
@@ -30,10 +29,7 @@ const bullet = z.strictObject({
 })
 const bullets = z.array(bullet).min(1).max(6)
 
-const skill = z.strictObject({ label, items: z.array(item).min(1) }).refine(
-  ({ label, items }) => `${label}:  ${items.join(', ')}`.length <= MAX_SKILL_LINE,
-  `skill line is over ${MAX_SKILL_LINE} characters`
-)
+const skill = z.strictObject({ label, items: z.array(item).min(1) })
 
 export const resumeSchema = z.strictObject({
   header: z.strictObject({

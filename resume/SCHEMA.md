@@ -56,10 +56,9 @@ Every value is read as a string, so years need no quotes.
 | What | Gold resume | Limit |
 |---|---|---|
 | Summary | 656 characters | 700 |
-| Bullet | 91 to 237 characters | 240 |
+| Bullet | 91 to 237 characters | 500 |
 | Bullets per experience or project entry | 3 to 5 | 1 to 6 |
 | Skill groups | 4 | exactly 4 |
-| Skill line, label included | up to 124 characters | 130 |
 | Experience entries | 3 | 1 to 5 |
 | Project entries | 2 | 0 to 4 |
 | Volunteer and education entries | 1 each | exactly 1 |
